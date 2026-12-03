@@ -190,19 +190,19 @@ public partial class EFXAttributeTypeBillboard3DMaterialExpression : EFXAttribut
 		[7] = nameof(size),
 	} };
 	public ExpressionAssignType color;
-	public ExpressionAssignType ukn2;
-	public ExpressionAssignType ukn3;
-	public ExpressionAssignType ukn4;
-	public ExpressionAssignType ukn5;
-	public ExpressionAssignType ukn6;
+	public ExpressionAssignType Alpha;
+	public ExpressionAssignType ColorRange;
+	public ExpressionAssignType AlphaRange;
+	public ExpressionAssignType Rotation;
+	public ExpressionAssignType RotationRange;
 	public ExpressionAssignType size;
-	public ExpressionAssignType ukn8;
-	public ExpressionAssignType ukn9;
-	public ExpressionAssignType ukn10;
-	public ExpressionAssignType ukn11;
-	public ExpressionAssignType ukn12;
+	public ExpressionAssignType SizeScalarRange;
+	public ExpressionAssignType SizeX;
+	public ExpressionAssignType SizeXRange;
+	public ExpressionAssignType SizeY;
+	public ExpressionAssignType SizeYRange;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
-	public ExpressionAssignType ukn13;
+	public uint MaterialFlags;
 	public uint materialExpressionCount;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXMaterialExpressionList? materialExpressions;
 }
@@ -311,12 +311,12 @@ public partial class EFXAttributeTypeNodeBillboardExpression : EFXAttribute, IEx
 		[31] = nameof(color_4),
 		[32] = nameof(alpha_4),
 
-		[35] = nameof(sizeUnkn),
-		[36] = nameof(sizeUnknRand),
-		[37] = nameof(scaleUnkn),
-		[38] = nameof(scaleUnknRand),
-		[39] = nameof(speedUnkn),
-		[40] = nameof(speedUnknRand),
+		[35] = nameof(Size),
+		[36] = nameof(SizeRange),
+		[37] = nameof(StretchSize),
+		[38] = nameof(StretchSizeRange),
+		[39] = nameof(Speed),
+		[40] = nameof(SpeedRange),
 	} };
 
 	public ExpressionAssignType posX_1;
@@ -351,16 +351,16 @@ public partial class EFXAttributeTypeNodeBillboardExpression : EFXAttribute, IEx
 	public ExpressionAssignType rangeZ_4;
 	public ExpressionAssignType color_4;
 	public ExpressionAssignType alpha_4;
-	public ExpressionAssignType unkn33;
-	public ExpressionAssignType unkn34;
-	public ExpressionAssignType sizeUnkn;
-	public ExpressionAssignType sizeUnknRand;
-	public ExpressionAssignType scaleUnkn;
-	public ExpressionAssignType scaleUnknRand;
-	public ExpressionAssignType speedUnkn;
-	public ExpressionAssignType speedUnknRand;
-	public ExpressionAssignType unkn41;
-	public ExpressionAssignType unkn42;
+	public ExpressionAssignType Rotation;
+	public ExpressionAssignType RotationRange;
+	public ExpressionAssignType Size;
+	public ExpressionAssignType SizeRange;
+	public ExpressionAssignType StretchSize;
+	public ExpressionAssignType StretchSizeRange;
+	public ExpressionAssignType Speed;
+	public ExpressionAssignType SpeedRange;
+	public ExpressionAssignType IntervalFrame;
+	public ExpressionAssignType IntervalFrameRange;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
 
@@ -389,7 +389,7 @@ public partial class EFXAttributeTypeGpuBillboard : EFXAttribute
     public uint ParticleNum;
     public uint Flags;
 	[RszVersion("==", EfxVersion.RE4)] // TODO verify
-    public uint re4Ukn;
+    public int BufferType;
 
     public via.Range Rotation;
     public via.Range SizeScalar;

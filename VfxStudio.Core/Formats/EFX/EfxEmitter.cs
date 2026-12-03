@@ -139,8 +139,8 @@ public partial class EFXAttributeScreenSpaceEmitter : EFXAttribute
 {
 	public EFXAttributeScreenSpaceEmitter() : base(EfxAttributeType.ScreenSpaceEmitter) { }
 
-    public uint unkn0;
-    public uint unkn1;
+    public uint Flags;
+    public int Mask;
 }
 
 
@@ -252,25 +252,34 @@ public partial class EFXAttributeMeshEmitterExpression : ReeLib.Efx.EFXAttribute
 
     public EFXAttributeMeshEmitterExpression() : base(EfxAttributeType.MeshEmitterExpression) { }
 
-	[RszClassInstance] public BitSet expressionBits = new BitSet(16) { BitNameDict = new () {
-		[1] = nameof(emitRate),
-	} };
-    public ExpressionAssignType emitRate;
-    public ExpressionAssignType unkn2;
-    public ExpressionAssignType unkn3;
-    public ExpressionAssignType unkn4;
-    public ExpressionAssignType unkn5;
-    public ExpressionAssignType unkn6;
-    public ExpressionAssignType unkn7;
-    public ExpressionAssignType unkn8;
-    public ExpressionAssignType unkn9;
-    public ExpressionAssignType unkn10;
-    public ExpressionAssignType unkn11;
-    public ExpressionAssignType unkn12;
-    public ExpressionAssignType unkn13;
-    public ExpressionAssignType unkn14;
-    public ExpressionAssignType unkn15;
-    public ExpressionAssignType unkn16;
+	// Slots and their order per version from REasy (resources/data/efx/items.json): 16 up to RERT, 20 from SF6 / RE4,
+	// 25 from MHWilds (UseMaskUVIndex and EmissionMaskMapColorChannel come in between). Bit i = the i-th slot present.
+	[RszClassInstance] public BitSet expressionBits = new BitSet(25) { BitNames = [ nameof(YNormalRange), nameof(LocalScaleX), nameof(LocalScaleY), nameof(LocalScaleZ), nameof(LocalRotationX), nameof(LocalRotationY), nameof(LocalRotationZ), nameof(ColorUTilingCount), nameof(ColorVTilingCount), nameof(ColorUOffset), nameof(ColorVOffset), nameof(MaskUTilingCount), nameof(MaskVTilingCount), nameof(MaskUOffset), nameof(MaskVOffset), nameof(UseMaskUVIndex), nameof(EmissionThreshold), nameof(EmissionVertexColorThreshold), nameof(EmissionVertexColorChannel), nameof(EmissionMaskMapColorChannel), nameof(MeshPartNumber), nameof(MeshClusterNumber), nameof(MeshPartName), nameof(MeshClusterName), nameof(TargetGameObjectName) ] };
+	public ExpressionAssignType YNormalRange;
+	public ExpressionAssignType LocalScaleX;
+	public ExpressionAssignType LocalScaleY;
+	public ExpressionAssignType LocalScaleZ;
+	public ExpressionAssignType LocalRotationX;
+	public ExpressionAssignType LocalRotationY;
+	public ExpressionAssignType LocalRotationZ;
+	public ExpressionAssignType ColorUTilingCount;
+	public ExpressionAssignType ColorVTilingCount;
+	public ExpressionAssignType ColorUOffset;
+	public ExpressionAssignType ColorVOffset;
+	public ExpressionAssignType MaskUTilingCount;
+	public ExpressionAssignType MaskVTilingCount;
+	public ExpressionAssignType MaskUOffset;
+	public ExpressionAssignType MaskVOffset;
+	[RszVersion(EfxVersion.MHWilds)] public ExpressionAssignType UseMaskUVIndex;
+	public ExpressionAssignType EmissionThreshold;
+	[RszVersion(EfxVersion.SF6, EndAt = nameof(EmissionVertexColorChannel))] public ExpressionAssignType EmissionVertexColorThreshold;
+	public ExpressionAssignType EmissionVertexColorChannel;
+	[RszVersion(EfxVersion.MHWilds)] public ExpressionAssignType EmissionMaskMapColorChannel;
+	[RszVersion(EfxVersion.SF6, EndAt = nameof(MeshClusterNumber))] public ExpressionAssignType MeshPartNumber;
+	public ExpressionAssignType MeshClusterNumber;
+	[RszVersion(EfxVersion.MHWilds, EndAt = nameof(TargetGameObjectName))] public ExpressionAssignType MeshPartName;
+	public ExpressionAssignType MeshClusterName;
+	public ExpressionAssignType TargetGameObjectName;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
 
@@ -298,30 +307,29 @@ public partial class EFXAttributeEmitterHSVExpression : ReeLib.Efx.EFXAttribute,
 
     public EFXAttributeEmitterHSVExpression() : base(EfxAttributeType.EmitterHSVExpression) { }
 
-	[RszClassInstance] public BitSet expressionBits = new BitSet(16) { BitNameDict = new () {
-		[1] = nameof(emitRate),
-	} };
-    public ExpressionAssignType emitRate;
-    public ExpressionAssignType unkn2;
-    public ExpressionAssignType unkn3;
-    public ExpressionAssignType unkn4;
-    public ExpressionAssignType unkn5;
-    public ExpressionAssignType unkn6;
-    public ExpressionAssignType unkn7;
-    public ExpressionAssignType unkn8;
-    public ExpressionAssignType unkn9;
-    public ExpressionAssignType unkn10;
-    public ExpressionAssignType unkn11;
-    public ExpressionAssignType unkn12;
-    public ExpressionAssignType unkn13;
-    public ExpressionAssignType unkn14;
-    public ExpressionAssignType unkn15;
-    public ExpressionAssignType unkn16;
-    public ExpressionAssignType unkn17;
-    public ExpressionAssignType unkn18;
-    public ExpressionAssignType unkn19;
-    public ExpressionAssignType unkn20;
-    public ExpressionAssignType unkn21;
+	// Layout from REasy (https://github.com/seifhassine/REasy, MIT): a flags word, then the enable bits and 20 slots.
+	public uint Flags;
+	[RszClassInstance] public BitSet expressionBits = new BitSet(20) { BitNames = [ nameof(Hue), nameof(Saturate), nameof(Value), nameof(Alpha), nameof(EdgeOuterHue), nameof(EdgeOuterSaturate), nameof(EdgeOuterValue), nameof(EdgeOuterAlpha), nameof(HeadHue), nameof(HeadSaturate), nameof(HeadValue), nameof(HeadAlpha), nameof(Place1Hue), nameof(Place1Saturate), nameof(Place1Value), nameof(Place1Alpha), nameof(Place2Hue), nameof(Place2Saturate), nameof(Place2Value), nameof(Place2Alpha) ] };
+    public ExpressionAssignType Hue;
+    public ExpressionAssignType Saturate;
+    public ExpressionAssignType Value;
+    public ExpressionAssignType Alpha;
+    public ExpressionAssignType EdgeOuterHue;
+    public ExpressionAssignType EdgeOuterSaturate;
+    public ExpressionAssignType EdgeOuterValue;
+    public ExpressionAssignType EdgeOuterAlpha;
+    public ExpressionAssignType HeadHue;
+    public ExpressionAssignType HeadSaturate;
+    public ExpressionAssignType HeadValue;
+    public ExpressionAssignType HeadAlpha;
+    public ExpressionAssignType Place1Hue;
+    public ExpressionAssignType Place1Saturate;
+    public ExpressionAssignType Place1Value;
+    public ExpressionAssignType Place1Alpha;
+    public ExpressionAssignType Place2Hue;
+    public ExpressionAssignType Place2Saturate;
+    public ExpressionAssignType Place2Value;
+    public ExpressionAssignType Place2Alpha;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
 
@@ -331,5 +339,5 @@ public partial class EFXAttributePointCloudEmitter : EFXAttribute
 	public EFXAttributePointCloudEmitter() : base(EfxAttributeType.PointCloudEmitter) { }
 
 	public uint Flags;
-	public uint Unkn1;
+	public int PointListID;
 }

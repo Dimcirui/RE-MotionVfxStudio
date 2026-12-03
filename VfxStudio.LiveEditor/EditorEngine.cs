@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+﻿using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
@@ -497,7 +497,7 @@ internal sealed partial class EditorEngine : IDisposable
 
     /// <summary>A new attribute with default values, then the optional initial "fields" ([{path, value}] as in
     /// set_fields). Every given path must exist and be editable.</summary>
-    /// <param name="behavior">For PtBehavior: {class, unkn1?, parameters: [{name, type, value}]}, the script class and its
+    /// <param name="behavior">For PtBehavior: {class, flags?, parameters: [{name, type, value}]}, the script class and its
     /// parameter list (type = PtBehaviorPropType name, value as PtBehaviorVariable.Create reads it). A PtBehavior
     /// without it has no class and no parameters, which the game cannot use.</param>
     private EFXAttribute NewAttribute(EfxVersion version, string name, JsonArray? fields, JsonObject? behavior = null)
@@ -512,7 +512,8 @@ internal sealed partial class EditorEngine : IDisposable
             if (attribute is not ReeLib.Efx.Structs.Pt.EFXAttributePtBehavior script) throw new ArgumentException("behavior applies only to PtBehavior.");
             if (version != EfxVersion.RE4) throw new NotSupportedException("PtBehavior parameters can be created for RE4 only.");
             script.behaviorString = Text(behavior, "class");
-            script.unkn1 = behavior["unkn1"] is JsonValue u && u.TryGetValue(out uint unkn) ? unkn : 2;   // 2 in 2189 of 2193 RE4 instances
+            // bit 0 enableUpdate, bit 1 enableUpdateParticle; 2 in 2189 of 2193 RE4 instances. "unkn1" is the old key.
+            script.Flags = (behavior["flags"] ?? behavior["unkn1"]) is JsonValue u && u.TryGetValue(out uint flags) ? flags : 2;
             var parameters = behavior["parameters"] as JsonArray ?? throw new ArgumentException("behavior needs a parameters array.");
             script.properties = parameters.Select((item, index) =>
             {

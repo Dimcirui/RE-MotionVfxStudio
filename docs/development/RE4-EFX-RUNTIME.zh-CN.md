@@ -1210,7 +1210,7 @@ GPU 类型的出生、运动、动画都在计算着色器里完成；CPU 只把
 | `ShadowColor` | RGB ÷ 255 上传为 cbShadowColor，alpha 不上传。像素着色器的 Mie 散射分支按 `lerp(LitRGB, ShadowColor.rgb, t)` 混向阴影色，`t` 由密度相关量算出并夹到 [0, 1] | 已确认（Mie 散射分支）；其余分支未读 | SS；两代都读到使用 cbShadowColor 的像素着色器（MHWilds `primitiveVfx_Billboard3DLighting.vsdf` 块 0x699F1）。语料非黑：RE4 45 条（白 6、`FF050514` 39），MHWilds 32 条全为白 |
 | `RayleighCoeff`、`MieCoeff`、`MieShadowRatio` | 仅 ScatteringMode ≠ 0 时读取，否则用默认 0.15 / 0.15 / 0.2；RE4 从不开启 | 已确认 | SS |
 | `MieDropoff`、`AlphaScale`、`DensityScale`、`DensityMax`、`DensityMin`、`VolumeDepth`、`VolumetricIntensityBlend` | 体积参数；Density* 为百分数（×0.01） | 已确认（去向） | SS |
-| `unkn13` | 只读位 0 → 发射器标志 `+0x168` 位 13（3d26236），读取方与作用未知 | 部分待确认 | SS；加载器 3d27990 → attr+0x5c。RE4 置位 750 条，MHWilds 全为 0 |
+| `LifeDecayType`（原 `unkn13`） | 只读位 0 → 发射器标志 `+0x168` 位 13（3d26236），读取方与作用未知 | 部分待确认 | SS；加载器 3d27990 → attr+0x5c。RE4 置位 750 条，MHWilds 全为 0 |
 | `ScatteringMode` | 0 关、1..6 | 门控已确认 | SS |
 | `LightShadowRatio` | 阴影使受光粒子变暗的程度 → cbLightShadowRatio | 已确认 | SS |
 | `BackfaceLightRatio` | 背光透射；运行时 = 文件值 × 8 | 已确认 | SS |
@@ -1222,7 +1222,7 @@ GPU 类型的出生、运动、动画都在计算着色器里完成；CPU 只把
 | `AlphaCoverage` | 随机透明覆盖缩放 | 已确认（去向） | SS |
 | `SSRAlphaThreshold` | alpha 超过此值写入屏幕空间反射；0 = 不写 | 已确认 | SS |
 | `StencilTarget` | 只读低字节，需 Flags 位 13 | 已确认 | SS |
-| `unkn24` | 3d28480 用粒子位置和发射器变换生成打包的逐粒子方向向量（一个 dword）：1、3 每次调用时刷新，2、4 只在出生时写；3、4 另用 EmitterShape3D 的轴校正方向；0 不写 | RE4 已确认；MHWilds 四档是否相同待确认 | SS；RE4 语料全为 0；MHWilds 1/2/3/4 = 208/6/433/105，同样上传这个 dword |
+| `NormalFromEmitter`（原 `unkn24`） | 3d28480 用粒子位置和发射器变换生成打包的逐粒子方向向量（一个 dword）：1、3 每次调用时刷新，2、4 只在出生时写；3、4 另用 EmitterShape3D 的轴校正方向；0 不写 | RE4 已确认；MHWilds 四档是否相同待确认 | SS；RE4 语料全为 0；MHWilds 1/2/3/4 = 208/6/433/105，同样上传这个 dword |
 | `*ShadingRate` ×5 | 可变速率着色，低 3 位：0..6 = 1×1、1×2、2×1、2×2、2×4、4×2、4×4，7 = 默认（文件写 255）。这是引擎文本解析器的编号，不是 D3D12_SHADING_RATE 的编码。MHWilds 合成一个 u16 `ShadingRates`：从低位起每 3 位依次为 Particle、Lighting、Shadow、ZPrepass、Stochastic，渲染状态函数 0xB05CFE0 逐档解包，7 取默认 | 已确认 | SS；RE4 3d26070、MHWilds 0xADB3E20 同一套编号。RE4 36824 条全为 255；MHWilds 0x7FFF ×67553（全默认）、0x7FFB ×86（Particle 2×2）、0x7FDB ×2（Particle、Lighting 2×2，见 11_em0100_51_006 / 11_em0100_51_701 的 E1） |
 
 ShaderSettings 不改变 CPU 模拟；离线预览器只需处理软粒子、深度偏移与 DetonemapRatio。没有雾相关字段。
@@ -1452,8 +1452,8 @@ PtBehavior 把一个引擎脚本类（`behaviorString`，如 `via.effect.script.
 
 | 项 | 内容 | 状态 | 依据 |
 |---|---|---|---|
-| 加载 | 槽 5（3d3aba0）：首个 dword（C# `unkn1`）存入属性 `+0x20`；脚本名经资源查找 39ef530 解析，句柄存 `+0x28` | 已确认 | re4.exe 3d3aba0 |
-| `unkn1` | 语料 2190/2193 为 2，WaterObstacle 3 个、Fluid2DObstacle 1 个为 3；构建器 3d3ad70 不读它 | 作用未读 | 语料；re4.exe 3d3ad70 |
+| 加载 | 槽 5（3d3aba0）：首个 dword（C# `Flags`，原 `unkn1`）存入属性 `+0x20`；脚本名经资源查找 39ef530 解析，句柄存 `+0x28` | 已确认 | re4.exe 3d3aba0 |
+| `Flags`（原 `unkn1`；REasy：位 0 enableUpdate、位 1 enableUpdateParticle） | 语料 2190/2193 为 2，WaterObstacle 3 个、Fluid2DObstacle 1 个为 3；构建器 3d3ad70 不读它 | 作用未读 | 语料；re4.exe 3d3ad70 |
 | 调用时机 | 逐粒子循环第 7 步，3d05350 之后每个存活粒子每 tick 调用 3d3a760；击杀检查（第 1 步）也调用一次。3d3a760 遍历 `ctx+0x278` 的脚本链表，对每个节点调 3d38470 | 已确认 | ORD 3d09250、3d08dd1 |
 | 回调 | 脚本基类的 OnUpdate、OnUpdateParticle、OnTerminate、OnFinish；`UpdateType`（`via.attribute.EffectEventInfoAttribute`）选择更新方式 | 名字已确认，选择规则未读 | 字符串 7a0c808..7a0c958 |
 
@@ -1649,7 +1649,7 @@ EdgeBlend 不用贴图 RGB：内侧是顶点颜色 × ColorRate，外缘是 Colo
 | 23 | FixRandomGenerator 分组键 `[effectInstance+0x148]` 在两次播放间是否变化；E+0x118 / E+0x11c 的用途 | 分组发射器的变体选择 | | FRG |
 | 24 | Distortion 混合状态与是否存在第二遍 Blur；cbEffect3DFlags2 位 11-12、15 与 cbInterleaveScale 的来源 | 扭曲强度 | | SFD |
 | 25 | AlphaCorrection 模式 3 的 z 身份；模式 0 是否直通 | 未在语料中出现，影响小 | | AC |
-| 26 | Billboard3D 位域位 0-2、4-5，Polygon Flags2，Mesh 其余 Flags 位，ShaderSettings unkn13 | 少数文件 | | TA, TD, SS |
+| 26 | Billboard3D 位域位 0-2、4-5，Polygon Flags2，Mesh 其余 Flags 位，ShaderSettings LifeDecayType | 少数文件 | | TA, TD, SS |
 
 ### 8.1 笔记之间的矛盾
 

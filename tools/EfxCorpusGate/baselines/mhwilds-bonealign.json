@@ -2,11 +2,11 @@
   "corpus": "E:\\Program\\Steam\\steamapps\\common\\MonsterHunterWilds\\MHWILDS_EXTRACT\\natives\\STM\\Art\\VFX",
   "extraConsumerTypes": [],
   "filesTotal": 9225,
-  "filesScanned": 9179,
-  "filesFailed": 46,
-  "scopes": 11932,
+  "filesScanned": 9225,
+  "filesFailed": 0,
+  "scopes": 12016,
   "countMismatchScopes": 0,
-  "nameAgree": 95254,
+  "nameAgree": 96450,
   "nameDisagree": 2,
   "mismatched": [
     {

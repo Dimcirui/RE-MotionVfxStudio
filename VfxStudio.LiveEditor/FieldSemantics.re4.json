@@ -215,10 +215,10 @@
         ] }
       },
       "ShadowColor": { "help": "阴影颜色，只用 RGB。体积散射着色时，粒子颜色按密度向这个颜色混合。", "status": "其他着色路径" },
-      "unkn13": { "help": "只看最低位。", "status": "作用未知" },
+      "LifeDecayType": { "help": "只看最低位。", "status": "作用未知" },
       "toggle_re4": { "help": "1 = 打开 DetonemapRatio；其他值等于关闭。关闭时颜色走普通色调映射。" },
       "DeinterlaceDistance": { "help": "交错或低分辨率绘制的距离阈值。", "status": "作用" },
-      "unkn24": { "help": "逐粒子方向的计算方式。0 不用；1 每帧按位置算；2 只在出生时算；3 每帧算并按 EmitterShape3D 的轴校正；4 出生时算并校正。" },
+      "NormalFromEmitter": { "help": "逐粒子方向的计算方式。0 不用；1 每帧按位置算；2 只在出生时算；3 每帧算并按 EmitterShape3D 的轴校正；4 出生时算并校正。" },
       "ScatteringMode": { "help": "0 = RayleighCoeff、MieCoeff、MieShadowRatio 不读文件值，改用默认 0.15 / 0.15 / 0.2；RE4 从不打开。" },
       "DensityMax": { "help": "百分数，运行时 ×0.01。" },
       "DensityMin": { "help": "百分数，运行时 ×0.01。" },
@@ -1038,7 +1038,7 @@
       "AlphaRate": {"help": "槽「AlphaRate」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"}
     },
     "PtBehavior": {
-      "unkn1": {"help": "官方 2190/2193 为 2（WaterObstacle、Fluid2DObstacle 有几个 3）。加载后存起来，构建器不读，照抄即可。", "status": "作用"},
+      "Flags": {"help": "官方 2190/2193 为 2（WaterObstacle、Fluid2DObstacle 有几个 3）。加载后存起来，构建器不读，照抄即可。", "status": "作用"},
       "behaviorString": {"help": "脚本类全名，如 via.effect.script.EffectDecal（贴花）、chainsaw.EffectLight1500lm（点光源）、via.effect.script.EffectRadialBlur（径向模糊）、EffectLensFlare、chainsaw.EffectShakeCameraCustom（震屏）、SoundEffectEvent、EffectRecord（痕迹系统贴花）。存活粒子每帧调用一次脚本，所以载体发几个粒子就有几份效果；官方几乎都挂在只发 1 个粒子的 TypeNoDraw 载体上。"},
       "properties": {"help": "参数表：参数名 + 类型码 + 值，按名字写进脚本的同名字段；只写与默认值不同的项。引擎另外每帧把载体粒子的世界矩阵、颜色（含寿命 alpha 与 EmitterColor）、寿命进度 0→1、Life 阶段、UVSequence 当前格写进脚本，所以载体粒子的运动和颜色会带着效果走。各脚本参数的含义见 skill re-efx-authoring/references/ptbehavior.md。", "status": "各脚本如何使用颜色、寿命（EffectDecal 以外未实机）"}
     }

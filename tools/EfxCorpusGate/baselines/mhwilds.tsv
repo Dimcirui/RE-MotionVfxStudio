@@ -1,9 +1,9 @@
 # EfxCorpusGate roundtrip v1
 # corpus	E:\Program\Steam\steamapps\common\MonsterHunterWilds\MHWILDS_EXTRACT\natives\STM\Art\VFX
 # files	9225
-# same	9179
+# same	9225
 # diff	0
-# read-error	46
+# read-error	0
 # write-error	0
 # status	path	detail
 same	EffectEditor/Common/grassburn/11_cm_grassburn_fire.efx.5571972	
@@ -648,7 +648,7 @@ same	EffectEditor/Enemy/em0078/11_em0078_00_002.efx.5571972
 same	EffectEditor/Enemy/em0078/11_em0078_00_005.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_008.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_009.efx.5571972	
-read-error	EffectEditor/Enemy/em0078/11_em0078_00_020.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Enemy/em0078/11_em0078_00_020.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_021.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_023.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_024.efx.5571972	
@@ -668,7 +668,7 @@ same	EffectEditor/Enemy/em0078/11_em0078_00_063.efx.5571972
 same	EffectEditor/Enemy/em0078/11_em0078_00_064.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_065.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_068.efx.5571972	
-read-error	EffectEditor/Enemy/em0078/11_em0078_00_069.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Enemy/em0078/11_em0078_00_069.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_100.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_101.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_102.efx.5571972	
@@ -692,11 +692,11 @@ same	EffectEditor/Enemy/em0078/11_em0078_00_310.efx.5571972
 same	EffectEditor/Enemy/em0078/11_em0078_00_500.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_501.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_502.efx.5571972	
-read-error	EffectEditor/Enemy/em0078/11_em0078_00_503.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Enemy/em0078/11_em0078_00_503.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_504.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_510.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_511.efx.5571972	
-read-error	EffectEditor/Enemy/em0078/11_em0078_00_512.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Enemy/em0078/11_em0078_00_512.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_513.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_514.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_515.efx.5571972	
@@ -711,12 +711,12 @@ same	EffectEditor/Enemy/em0078/11_em0078_00_526.efx.5571972
 same	EffectEditor/Enemy/em0078/11_em0078_00_531.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_532.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_533.efx.5571972	
-read-error	EffectEditor/Enemy/em0078/11_em0078_00_534.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Enemy/em0078/11_em0078_00_534.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_535.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_536.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_540.efx.5571972	
-read-error	EffectEditor/Enemy/em0078/11_em0078_00_541.efx.5571972	Exception: charCount 3735584 too large
-read-error	EffectEditor/Enemy/em0078/11_em0078_00_542.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Enemy/em0078/11_em0078_00_541.efx.5571972	
+same	EffectEditor/Enemy/em0078/11_em0078_00_542.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_550.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_551.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_555.efx.5571972	
@@ -728,21 +728,21 @@ same	EffectEditor/Enemy/em0078/11_em0078_00_600.efx.5571972
 same	EffectEditor/Enemy/em0078/11_em0078_00_601.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_602.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_603.efx.5571972	
-read-error	EffectEditor/Enemy/em0078/11_em0078_00_700.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Enemy/em0078/11_em0078_00_700.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_701.efx.5571972	
-read-error	EffectEditor/Enemy/em0078/11_em0078_00_702.efx.5571972	Exception: charCount 3735584 too large
-read-error	EffectEditor/Enemy/em0078/11_em0078_00_703.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Enemy/em0078/11_em0078_00_702.efx.5571972	
+same	EffectEditor/Enemy/em0078/11_em0078_00_703.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_704.efx.5571972	
-read-error	EffectEditor/Enemy/em0078/11_em0078_00_705.efx.5571972	Exception: charCount 3735584 too large
-read-error	EffectEditor/Enemy/em0078/11_em0078_00_706.efx.5571972	Exception: charCount 3735584 too large
-read-error	EffectEditor/Enemy/em0078/11_em0078_00_707.efx.5571972	Exception: charCount 3735584 too large
-read-error	EffectEditor/Enemy/em0078/11_em0078_00_708.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Enemy/em0078/11_em0078_00_705.efx.5571972	
+same	EffectEditor/Enemy/em0078/11_em0078_00_706.efx.5571972	
+same	EffectEditor/Enemy/em0078/11_em0078_00_707.efx.5571972	
+same	EffectEditor/Enemy/em0078/11_em0078_00_708.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_709.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_710.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_711.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_712.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_713.efx.5571972	
-read-error	EffectEditor/Enemy/em0078/11_em0078_00_714.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Enemy/em0078/11_em0078_00_714.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_800.efx.5571972	
 same	EffectEditor/Enemy/em0078/11_em0078_00_collision.efx.5571972	
 same	EffectEditor/Enemy/em0082/11_em0082_00_000.efx.5571972	
@@ -916,7 +916,7 @@ same	EffectEditor/Enemy/em0151/11_em0151_00_110.efx.5571972
 same	EffectEditor/Enemy/em0151/11_em0151_00_112.efx.5571972	
 same	EffectEditor/Enemy/em0151/11_em0151_00_200.efx.5571972	
 same	EffectEditor/Enemy/em0151/11_em0151_00_210.efx.5571972	
-read-error	EffectEditor/Enemy/em0151/11_em0151_00_211.efx.5571972	Exception: EFX attribute (TypeGpuMeshTrail) was not properly read. Expected: 568 Actual: 572 Start:545 End:1113
+same	EffectEditor/Enemy/em0151/11_em0151_00_211.efx.5571972	
 same	EffectEditor/Enemy/em0151/11_em0151_00_212.efx.5571972	
 same	EffectEditor/Enemy/em0151/11_em0151_00_213.efx.5571972	
 same	EffectEditor/Enemy/em0151/11_em0151_00_214.efx.5571972	
@@ -1182,10 +1182,10 @@ same	EffectEditor/Enemy/em0158/11_em0158_00_714.efx.5571972
 same	EffectEditor/Enemy/em0158/11_em0158_00_720.efx.5571972	
 same	EffectEditor/Enemy/em0158/11_em0158_00_730.efx.5571972	
 same	EffectEditor/Enemy/em0158/11_em0158_00_750.efx.5571972	
-read-error	EffectEditor/Enemy/em0158/11_em0158_00_751.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Enemy/em0158/11_em0158_00_751.efx.5571972	
 same	EffectEditor/Enemy/em0158/11_em0158_00_752.efx.5571972	
 same	EffectEditor/Enemy/em0158/11_em0158_00_753.efx.5571972	
-read-error	EffectEditor/Enemy/em0158/11_em0158_00_754.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Enemy/em0158/11_em0158_00_754.efx.5571972	
 same	EffectEditor/Enemy/em0158/11_em0158_00_755.efx.5571972	
 same	EffectEditor/Enemy/em0158/11_em0158_00_756.efx.5571972	
 same	EffectEditor/Enemy/em0158/11_em0158_00_800.efx.5571972	
@@ -1771,12 +1771,12 @@ same	EffectEditor/Enemy/em_cm/em_state/11_em_anger.efx.5571972
 same	EffectEditor/Enemy/em_cm/em_state/11_em_crystal.efx.5571972	
 same	EffectEditor/Enemy/em_cm/em_state/11_em_exhaust.efx.5571972	
 same	EffectEditor/Enemy/em_cm/em_state/11_em_fallivy_00.efx.5571972	
-read-error	EffectEditor/Enemy/em_cm/em_state/11_em_fallivy_01.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Enemy/em_cm/em_state/11_em_fallivy_01.efx.5571972	
 same	EffectEditor/Enemy/em_cm/em_state/11_em_fallivy_02.efx.5571972	
-read-error	EffectEditor/Enemy/em_cm/em_state/11_em_fallivy_03.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Enemy/em_cm/em_state/11_em_fallivy_03.efx.5571972	
 same	EffectEditor/Enemy/em_cm/em_state/11_em_fallivy_04.efx.5571972	
-read-error	EffectEditor/Enemy/em_cm/em_state/11_em_fallivy_05.efx.5571972	Exception: charCount 3735584 too large
-read-error	EffectEditor/Enemy/em_cm/em_state/11_em_ivytrap_00.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Enemy/em_cm/em_state/11_em_fallivy_05.efx.5571972	
+same	EffectEditor/Enemy/em_cm/em_state/11_em_ivytrap_00.efx.5571972	
 same	EffectEditor/Enemy/em_cm/em_state/11_em_koyashi.efx.5571972	
 same	EffectEditor/Enemy/em_cm/em_state/11_em_lead.efx.5571972	
 same	EffectEditor/Enemy/em_cm/em_state/11_em_molded.efx.5571972	
@@ -1871,7 +1871,7 @@ same	EffectEditor/EnvCreature/em5206/11_em5206_002.efx.5571972
 same	EffectEditor/EnvCreature/em5206/11_em5206_003.efx.5571972	
 same	EffectEditor/EnvCreature/em5209/11_em5209_000.efx.5571972	
 same	EffectEditor/EnvCreature/em5209/11_em5209_001.efx.5571972	
-read-error	EffectEditor/EnvCreature/em5210/11_em5210_000.efx.5571972	NotImplementedException: Unhandled switch case
+same	EffectEditor/EnvCreature/em5210/11_em5210_000.efx.5571972	
 same	EffectEditor/EnvCreature/em5210/11_em5210_001.efx.5571972	
 same	EffectEditor/EnvCreature/em5210/11_em5210_002.efx.5571972	
 same	EffectEditor/EnvCreature/em5210/11_em5210_003.efx.5571972	
@@ -4297,7 +4297,7 @@ same	EffectEditor/Event/evc0034/evc0034_50/11_evc0034_50_010.efx.5571972
 same	EffectEditor/Event/evc0034/evc0034_50/11_evc0034_50_011.efx.5571972	
 same	EffectEditor/Event/evc0034/evc0034_50/11_evc0034_50_100.efx.5571972	
 same	EffectEditor/Event/evc0034/evc0034_50/11_evc0034_50_500.efx.5571972	
-read-error	EffectEditor/Event/evc0034/evc0034_50/11_evc0034_50_501.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Event/evc0034/evc0034_50/11_evc0034_50_501.efx.5571972	
 same	EffectEditor/Event/evc0034/evc0034_50/11_evc0034_50_600.efx.5571972	
 same	EffectEditor/Event/evc0034/evc0034_50/11_evc0034_50_601.efx.5571972	
 same	EffectEditor/Event/evc0034/evc0034_50/11_evc0034_50_602.efx.5571972	
@@ -6578,25 +6578,25 @@ same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_005.efx.5571972
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_006.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_007.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_008.efx.5571972	
-read-error	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_009.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_009.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_011.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_012.efx.5571972	
-read-error	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_013.efx.5571972	Exception: charCount 3735584 too large
-read-error	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_014.efx.5571972	Exception: charCount 3735584 too large
-read-error	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_015.efx.5571972	Exception: charCount 3735584 too large
-read-error	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_016.efx.5571972	Exception: charCount 3735584 too large
-read-error	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_017.efx.5571972	Exception: charCount 3735584 too large
-read-error	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_018.efx.5571972	Exception: charCount 3735584 too large
-read-error	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_019.efx.5571972	Exception: charCount 3735584 too large
-read-error	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_021.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_013.efx.5571972	
+same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_014.efx.5571972	
+same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_015.efx.5571972	
+same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_016.efx.5571972	
+same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_017.efx.5571972	
+same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_018.efx.5571972	
+same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_019.efx.5571972	
+same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_021.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_022.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_023.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_024.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_025.efx.5571972	
-read-error	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_026.efx.5571972	Exception: charCount 3735584 too large
-read-error	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_027.efx.5571972	Exception: charCount 3735584 too large
-read-error	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_028.efx.5571972	Exception: charCount 3735584 too large
-read-error	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_029.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_026.efx.5571972	
+same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_027.efx.5571972	
+same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_028.efx.5571972	
+same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_029.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_030.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_032.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_034.efx.5571972	
@@ -6604,9 +6604,9 @@ same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_036.efx.5571972
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_037.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_039.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_040.efx.5571972	
-read-error	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_100.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_100.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_101.efx.5571972	
-read-error	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_102.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_102.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_103.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_104.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_105.efx.5571972	
@@ -6661,8 +6661,8 @@ same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_49.efx.5571972
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_50.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_51.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_52.efx.5571972	
-read-error	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_53.efx.5571972	Exception: charCount 3735584 too large
-read-error	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_54.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_53.efx.5571972	
+same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_54.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_55.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_56.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_57.efx.5571972	
@@ -6690,7 +6690,7 @@ same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_81.efx.5571972
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_82.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_83.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_84.efx.5571972	
-read-error	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_85.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_85.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_86.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_87.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_88.efx.5571972	
@@ -6703,7 +6703,7 @@ same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_94.efx.5571972
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_95.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_96.efx.5571972	
 same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_98.efx.5571972	
-read-error	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_99.efx.5571972	Exception: charCount 3735584 too large
+same	EffectEditor/Event/evc1006/evc1006_50/11_evc1006_50_000_99.efx.5571972	
 same	EffectEditor/Event/evc2001/evc2001_50/11_evc2001_50_000.efx.5571972	
 same	EffectEditor/Event/evc2003/evc2003_50/11_evc2003_50_000.efx.5571972	
 same	EffectEditor/Event/evc2003/evc2003_50/11_evc2003_50_001.efx.5571972	
@@ -7194,7 +7194,7 @@ same	EffectEditor/Otomo/otm_acc/11_otm_acc_067.efx.5571972
 same	EffectEditor/Otomo/otm_acc/11_otm_acc_068.efx.5571972	
 same	EffectEditor/Otomo/otm_cm/otm_etc/11_otm_JPOP,Dance.efx.5571972	
 same	EffectEditor/Otomo/otm_cm/otm_etc/11_otm_Kpop_dance.efx.5571972	
-read-error	EffectEditor/Otomo/otm_cm/otm_etc/11_otm_NumbTrapMaintenance.efx.5571972	Exception: EFX attribute (TypeLightningExpensive) was not properly read. Expected: 244 Actual: 188 Start:26699 End:26883
+same	EffectEditor/Otomo/otm_cm/otm_etc/11_otm_NumbTrapMaintenance.efx.5571972	
 same	EffectEditor/Otomo/otm_cm/otm_etc/11_otm_dig_000.efx.5571972	
 same	EffectEditor/Otomo/otm_cm/otm_etc/11_otm_equipchange_000.efx.5571972	
 same	EffectEditor/Otomo/otm_cm/otm_etc/11_otm_flowerBlizzard.efx.5571972	
@@ -7913,10 +7913,10 @@ same	EffectEditor/Props/gm/gm201/gm201_000/11_gm201_000_04.efx.5571972
 same	EffectEditor/Props/gm/gm201/gm201_000/11_gm201_000_05.efx.5571972	
 same	EffectEditor/Props/gm/gm201/gm201_000/11_gm201_000_06.efx.5571972	
 same	EffectEditor/Props/gm/gm202/gm202_000/11_gm202_000_00.efx.5571972	
-read-error	EffectEditor/Props/gm/gm202/gm202_000/11_gm202_000_01.efx.5571972	Exception: EFX attribute (TypeLightningExpensive) was not properly read. Expected: 244 Actual: 188 Start:17424 End:17608
+same	EffectEditor/Props/gm/gm202/gm202_000/11_gm202_000_01.efx.5571972	
 same	EffectEditor/Props/gm/gm202/gm202_000/11_gm202_000_02.efx.5571972	
 same	EffectEditor/Props/gm/gm203/gm203_000/11_gm203_000_00.efx.5571972	
-read-error	EffectEditor/Props/gm/gm203/gm203_000/11_gm203_000_01.efx.5571972	Exception: EFX attribute (TypeLightningExpensive) was not properly read. Expected: 244 Actual: 188 Start:18807 End:18991
+same	EffectEditor/Props/gm/gm203/gm203_000/11_gm203_000_01.efx.5571972	
 same	EffectEditor/Props/gm/gm203/gm203_000/11_gm203_000_02.efx.5571972	
 same	EffectEditor/Props/gm/gm205/gm205_001/11_gm205_001_00.efx.5571972	
 same	EffectEditor/Props/gm/gm206/gm206_000/11_otm_gm206_00.efx.5571972	

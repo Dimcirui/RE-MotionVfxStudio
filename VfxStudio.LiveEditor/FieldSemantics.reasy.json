@@ -1,0 +1,3317 @@
+{
+ "_comment": "RE4（EFX 3539837）字段的位名与枚举值，由 tools/EfxNames/reasy_semantics.py 从 REasy （https://github.com/seifhassine/REasy，MIT，Copyright (c) 2025 Battlezone）的 resources/data/efx 生成。FieldSemantics.re4.json 优先，本文件只补它没写的部分。",
+ "attributes": {
+  "Transform2DClip": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：localPosition.x"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：localPosition.y"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：localRotation"
+      },
+      {
+       "shift": 3,
+       "width": 1,
+       "label": "位 3：localScale.x"
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：localScale.y"
+      }
+     ]
+    }
+   }
+  },
+  "Transform3D": {
+   "RotationOrder": {
+    "help": "取值（REasy RotationOrder）：0 XYZ、1 YZX、2 ZXY、3 ZYX、4 YXZ、5 XZY"
+   }
+  },
+  "Transform3DModifier": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：translationModifier"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：rotationModifier"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：scaleModifier"
+      },
+      {
+       "shift": 3,
+       "width": 1,
+       "label": "位 3：reverseTranslationRandom"
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：reverseRotationRandom"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：reverseScaleRandom"
+      },
+      {
+       "shift": 6,
+       "width": 1,
+       "label": "位 6：translationRandomizer"
+      },
+      {
+       "shift": 7,
+       "width": 1,
+       "label": "位 7：rotationRandomizer"
+      },
+      {
+       "shift": 8,
+       "width": 1,
+       "label": "位 8：scaleRandomizer"
+      }
+     ]
+    }
+   }
+  },
+  "EmitterColor": {
+   "ColorOperator": {
+    "help": "取值（REasy EmitterColorOperator）：0 Overwrite、1 Multiply"
+   },
+   "AlphaOperator": {
+    "help": "取值（REasy EmitterColorOperator）：0 Overwrite、1 Multiply"
+   }
+  },
+  "PtSort": {
+   "SortType": {
+    "help": "取值（REasy SortType）：0 ByPosition、1 ByAlpha、2 None"
+   }
+  },
+  "TypeBillboard2D": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：blendParam.flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 4,
+       "label": "位 0–3：blendParam.blendType",
+       "options": [
+        "AlphaBlend",
+        "Physical",
+        "AddContrast",
+        "EdgeBlend",
+        "Multiply"
+       ]
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：blendParam.enableColorRange"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：blendParam.usePhysicalAlphaBlend"
+      }
+     ]
+    }
+   },
+   "Repeat": {
+    "bits": {
+     "summary": "REasy：flags2D",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 2,
+       "label": "位 0–1：repeatFlags",
+       "options": [
+        "None",
+        "U",
+        "V"
+       ]
+      },
+      {
+       "shift": 2,
+       "width": 30,
+       "label": "位 2–31：reserve"
+      }
+     ]
+    }
+   }
+  },
+  "TypeBillboard3D": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：blendParam.flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 4,
+       "label": "位 0–3：blendParam.blendType",
+       "options": [
+        "AlphaBlend",
+        "Physical",
+        "AddContrast",
+        "EdgeBlend",
+        "Multiply"
+       ]
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：blendParam.enableColorRange"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：blendParam.usePhysicalAlphaBlend"
+      }
+     ]
+    }
+   }
+  },
+  "TypeBillboard3DMaterial": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：enableColorRange"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：enableSceneColor"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：enableSceneDepth"
+      },
+      {
+       "shift": 3,
+       "width": 1,
+       "label": "位 3：solid"
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：enableGroupColor"
+      }
+     ]
+    }
+   }
+  },
+  "TypeMesh": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：enableColorRange"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：enableFrontDirection"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：onlyInitFrontDirection"
+      },
+      {
+       "shift": 3,
+       "width": 1,
+       "label": "位 3：enableParticleMaterialClip"
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：enableWriteDepth"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：particleIgnoreRotation"
+      },
+      {
+       "shift": 6,
+       "width": 1,
+       "label": "位 6：particleIgnoreScale"
+      },
+      {
+       "shift": 7,
+       "width": 1,
+       "label": "位 7：particleShadowCast"
+      },
+      {
+       "shift": 8,
+       "width": 2,
+       "label": "位 8–9：shadowCastMode",
+       "options": [
+        "0",
+        "A",
+        "B"
+       ]
+      },
+      {
+       "shift": 10,
+       "width": 1,
+       "label": "位 10：instantiable"
+      },
+      {
+       "shift": 11,
+       "width": 2,
+       "label": "位 11–12：materialType",
+       "options": [
+        "Default",
+        "VertexAnimation"
+       ]
+      },
+      {
+       "shift": 13,
+       "width": 1,
+       "label": "位 13：deformable"
+      },
+      {
+       "shift": 14,
+       "width": 10,
+       "label": "位 14–23：jointCount"
+      },
+      {
+       "shift": 24,
+       "width": 1,
+       "label": "位 24：startNoInOrder"
+      },
+      {
+       "shift": 25,
+       "width": 1,
+       "label": "位 25：calculateBillboard"
+      },
+      {
+       "shift": 26,
+       "width": 1,
+       "label": "位 26：hasOutputBillboard"
+      },
+      {
+       "shift": 27,
+       "width": 1,
+       "label": "位 27：enableEmissive"
+      },
+      {
+       "shift": 28,
+       "width": 1,
+       "label": "位 28：enableGroupColor"
+      },
+      {
+       "shift": 29,
+       "width": 1,
+       "label": "位 29：usePrimitiveMeshInstances"
+      },
+      {
+       "shift": 30,
+       "width": 1,
+       "label": "位 30：recalculateNormals"
+      },
+      {
+       "shift": 31,
+       "width": 1,
+       "label": "位 31：receiveDecal"
+      }
+     ]
+    }
+   },
+   "Flags2": {
+    "bits": {
+     "summary": "REasy：flags2",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：useParticleRandom"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：useAlphaBlend"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：prelitBaseColor"
+      }
+     ]
+    }
+   },
+   "PlayType": {
+    "help": "取值（REasy PlayType）：0 Pause、1 Loop、2 Finish、3 Play"
+   },
+   "PlayOrder": {
+    "help": "取值（REasy PlayOrder）：0 Forward、1 Reverse、2 RandomReverse"
+   },
+   "RotationOrder": {
+    "help": "取值（REasy RotationOrder）：0 XYZ、1 YZX、2 ZXY、3 ZYX、4 YXZ、5 XZY"
+   },
+   "FrontAxis": {
+    "help": "取值（REasy AxisXYZ）：0 X、1 Y、2 Z"
+   },
+   "OrientDirectionUpVector": {
+    "help": "取值（REasy AxisXYZ）：0 X、1 Y、2 Z"
+   }
+  },
+  "TypeRibbonFollow": {
+   "BlendFlags": {
+    "bits": {
+     "summary": "REasy：blendTypeParams.flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 4,
+       "label": "位 0–3：blendTypeParams.blendType",
+       "options": [
+        "AlphaBlend",
+        "Physical",
+        "AddContrast",
+        "EdgeBlend",
+        "Multiply"
+       ]
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：blendTypeParams.enableColorRange"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：blendTypeParams.usePhysicalAlphaBlend"
+      }
+     ]
+    }
+   },
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：textureRepeatFlag"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：frontDirType（0 ParallelCamera、1 ToCamera）"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：particleIgnoreScale"
+      },
+      {
+       "shift": 3,
+       "width": 3,
+       "label": "位 3–5：shadowType",
+       "options": [
+        "None",
+        "Enable",
+        "ShadowOnly",
+        "Translucent",
+        "TranslucentShadowOnly"
+       ]
+      },
+      {
+       "shift": 6,
+       "width": 1,
+       "label": "位 6：enableGroupColor"
+      },
+      {
+       "shift": 7,
+       "width": 1,
+       "label": "位 7：lengthUV"
+      },
+      {
+       "shift": 8,
+       "width": 1,
+       "label": "位 8：lengthUVBasePoint（0 First、1 Last、2 FirstCarried、3 LastCarried、4 PerParticle）"
+      },
+      {
+       "shift": 9,
+       "width": 1,
+       "label": "位 9：lengthUVLocalCoord"
+      },
+      {
+       "shift": 10,
+       "width": 1,
+       "label": "位 10：occlusionByParticleShadow"
+      },
+      {
+       "shift": 11,
+       "width": 1,
+       "label": "位 11：quadPolygonRibbon"
+      },
+      {
+       "shift": 12,
+       "width": 20,
+       "label": "位 12–31：flags.unused"
+      }
+     ]
+    }
+   },
+   "FollowFlags": {
+    "bits": {
+     "summary": "REasy：flagsFollow",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：stretchType"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：calculateInLocalCoordinate"
+      },
+      {
+       "shift": 2,
+       "width": 2,
+       "label": "位 2–3：colorPlaceType",
+       "options": [
+        "NONE",
+        "HP",
+        "HPP"
+       ]
+      },
+      {
+       "shift": 4,
+       "width": 2,
+       "label": "位 4–5：scalePlaceType",
+       "options": [
+        "NONE",
+        "HP",
+        "HPP"
+       ]
+      },
+      {
+       "shift": 6,
+       "width": 1,
+       "label": "位 6：useGhost"
+      },
+      {
+       "shift": 7,
+       "width": 25,
+       "label": "位 7–31：flagsFollow.unused"
+      }
+     ]
+    }
+   }
+  },
+  "TypeRibbonLength": {
+   "BlendFlags": {
+    "bits": {
+     "summary": "REasy：blendTypeParams.flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 4,
+       "label": "位 0–3：blendTypeParams.blendType",
+       "options": [
+        "AlphaBlend",
+        "Physical",
+        "AddContrast",
+        "EdgeBlend",
+        "Multiply"
+       ]
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：blendTypeParams.enableColorRange"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：blendTypeParams.usePhysicalAlphaBlend"
+      }
+     ]
+    }
+   },
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：textureRepeatFlag"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：frontDirType（0 ParallelCamera、1 ToCamera）"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：particleIgnoreScale"
+      },
+      {
+       "shift": 3,
+       "width": 3,
+       "label": "位 3–5：shadowType",
+       "options": [
+        "None",
+        "Enable",
+        "ShadowOnly",
+        "Translucent",
+        "TranslucentShadowOnly"
+       ]
+      },
+      {
+       "shift": 6,
+       "width": 1,
+       "label": "位 6：enableGroupColor"
+      },
+      {
+       "shift": 7,
+       "width": 1,
+       "label": "位 7：lengthUV"
+      },
+      {
+       "shift": 8,
+       "width": 1,
+       "label": "位 8：lengthUVBasePoint（0 First、1 Last、2 FirstCarried、3 LastCarried、4 PerParticle）"
+      },
+      {
+       "shift": 9,
+       "width": 1,
+       "label": "位 9：lengthUVLocalCoord"
+      },
+      {
+       "shift": 10,
+       "width": 1,
+       "label": "位 10：occlusionByParticleShadow"
+      },
+      {
+       "shift": 11,
+       "width": 1,
+       "label": "位 11：quadPolygonRibbon"
+      },
+      {
+       "shift": 12,
+       "width": 20,
+       "label": "位 12–31：flags.unused"
+      }
+     ]
+    }
+   },
+   "LengthFlags": {
+    "bits": {
+     "summary": "REasy：flagsLength",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：orientDirection"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：orientInitialFrame"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：localCoordinate"
+      },
+      {
+       "shift": 3,
+       "width": 1,
+       "label": "位 3：fixEnd"
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：particleIgnoreRotation"
+      },
+      {
+       "shift": 5,
+       "width": 2,
+       "label": "位 5–6：colorPlaceType",
+       "options": [
+        "NONE",
+        "HP",
+        "HPP"
+       ]
+      },
+      {
+       "shift": 7,
+       "width": 2,
+       "label": "位 7–8：scalePlaceType",
+       "options": [
+        "NONE",
+        "HP",
+        "HPP"
+       ]
+      },
+      {
+       "shift": 9,
+       "width": 1,
+       "label": "位 9：fixEndToWorld"
+      },
+      {
+       "shift": 10,
+       "width": 1,
+       "label": "位 10：useGhost"
+      },
+      {
+       "shift": 11,
+       "width": 21,
+       "label": "位 11–31：flagsLength.unused"
+      }
+     ]
+    }
+   }
+  },
+  "TypeRibbonChain": {
+   "BlendFlags": {
+    "bits": {
+     "summary": "REasy：blendTypeParams.flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 4,
+       "label": "位 0–3：blendTypeParams.blendType",
+       "options": [
+        "AlphaBlend",
+        "Physical",
+        "AddContrast",
+        "EdgeBlend",
+        "Multiply"
+       ]
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：blendTypeParams.enableColorRange"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：blendTypeParams.usePhysicalAlphaBlend"
+      }
+     ]
+    }
+   },
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：textureRepeatFlag"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：frontDirType（0 ParallelCamera、1 ToCamera）"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：particleIgnoreScale"
+      },
+      {
+       "shift": 3,
+       "width": 3,
+       "label": "位 3–5：shadowType",
+       "options": [
+        "None",
+        "Enable",
+        "ShadowOnly",
+        "Translucent",
+        "TranslucentShadowOnly"
+       ]
+      },
+      {
+       "shift": 6,
+       "width": 1,
+       "label": "位 6：enableGroupColor"
+      },
+      {
+       "shift": 7,
+       "width": 1,
+       "label": "位 7：lengthUV"
+      },
+      {
+       "shift": 8,
+       "width": 1,
+       "label": "位 8：lengthUVBasePoint（0 First、1 Last、2 FirstCarried、3 LastCarried、4 PerParticle）"
+      },
+      {
+       "shift": 9,
+       "width": 1,
+       "label": "位 9：lengthUVLocalCoord"
+      },
+      {
+       "shift": 10,
+       "width": 1,
+       "label": "位 10：occlusionByParticleShadow"
+      },
+      {
+       "shift": 11,
+       "width": 1,
+       "label": "位 11：quadPolygonRibbon"
+      },
+      {
+       "shift": 12,
+       "width": 20,
+       "label": "位 12–31：flags.unused"
+      }
+     ]
+    }
+   },
+   "ChainFlags": {
+    "bits": {
+     "summary": "REasy：flagsChain",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 2,
+       "label": "位 0–1：orientDirection",
+       "options": [
+        "None",
+        "Forward",
+        "Backward"
+       ]
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：orientInitialFrame"
+      },
+      {
+       "shift": 3,
+       "width": 1,
+       "label": "位 3：calculateInLocalCoordinate"
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：particleIgnoreRotation"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：enableBlendAxis"
+      },
+      {
+       "shift": 6,
+       "width": 2,
+       "label": "位 6–7：colorPlaceType",
+       "options": [
+        "NONE",
+        "HP",
+        "HPP"
+       ]
+      },
+      {
+       "shift": 8,
+       "width": 2,
+       "label": "位 8–9：scalePlaceType",
+       "options": [
+        "NONE",
+        "HP",
+        "HPP"
+       ]
+      },
+      {
+       "shift": 10,
+       "width": 2,
+       "label": "位 10–11：blendPlaceType",
+       "options": [
+        "NONE",
+        "HP",
+        "HPP"
+       ]
+      },
+      {
+       "shift": 12,
+       "width": 1,
+       "label": "位 12：fixEnd"
+      },
+      {
+       "shift": 13,
+       "width": 1,
+       "label": "位 13：createTailOnParticlePos"
+      },
+      {
+       "shift": 14,
+       "width": 1,
+       "label": "位 14：disableFrameSkip"
+      },
+      {
+       "shift": 15,
+       "width": 17,
+       "label": "位 15–31：flagsChain.unused"
+      }
+     ]
+    }
+   }
+  },
+  "TypeRibbonFixEnd": {
+   "BlendFlags": {
+    "bits": {
+     "summary": "REasy：blendTypeParams.flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 4,
+       "label": "位 0–3：blendTypeParams.blendType",
+       "options": [
+        "AlphaBlend",
+        "Physical",
+        "AddContrast",
+        "EdgeBlend",
+        "Multiply"
+       ]
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：blendTypeParams.enableColorRange"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：blendTypeParams.usePhysicalAlphaBlend"
+      }
+     ]
+    }
+   },
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：textureRepeatFlag"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：frontDirType（0 ParallelCamera、1 ToCamera）"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：particleIgnoreScale"
+      },
+      {
+       "shift": 3,
+       "width": 3,
+       "label": "位 3–5：shadowType",
+       "options": [
+        "None",
+        "Enable",
+        "ShadowOnly",
+        "Translucent",
+        "TranslucentShadowOnly"
+       ]
+      },
+      {
+       "shift": 6,
+       "width": 1,
+       "label": "位 6：enableGroupColor"
+      },
+      {
+       "shift": 7,
+       "width": 1,
+       "label": "位 7：lengthUV"
+      },
+      {
+       "shift": 8,
+       "width": 1,
+       "label": "位 8：lengthUVBasePoint（0 First、1 Last、2 FirstCarried、3 LastCarried、4 PerParticle）"
+      },
+      {
+       "shift": 9,
+       "width": 1,
+       "label": "位 9：lengthUVLocalCoord"
+      },
+      {
+       "shift": 10,
+       "width": 1,
+       "label": "位 10：occlusionByParticleShadow"
+      },
+      {
+       "shift": 11,
+       "width": 1,
+       "label": "位 11：quadPolygonRibbon"
+      },
+      {
+       "shift": 12,
+       "width": 20,
+       "label": "位 12–31：flags.unused"
+      }
+     ]
+    }
+   },
+   "FixEndFlags": {
+    "bits": {
+     "summary": "REasy：flagsFixEnd",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：holdOnRelease"
+      },
+      {
+       "shift": 1,
+       "width": 2,
+       "label": "位 1–2：colorPlaceType",
+       "options": [
+        "NONE",
+        "HP",
+        "HPP"
+       ]
+      },
+      {
+       "shift": 3,
+       "width": 2,
+       "label": "位 3–4：scalePlaceType",
+       "options": [
+        "NONE",
+        "HP",
+        "HPP"
+       ]
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：newMovement"
+      },
+      {
+       "shift": 6,
+       "width": 26,
+       "label": "位 6–31：flagsFixEnd.unused"
+      }
+     ]
+    }
+   }
+  },
+  "TypePolygon": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：belndTypeParams.flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 4,
+       "label": "位 0–3：belndTypeParams.blendType",
+       "options": [
+        "AlphaBlend",
+        "Physical",
+        "AddContrast",
+        "EdgeBlend",
+        "Multiply"
+       ]
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：belndTypeParams.enableColorRange"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：belndTypeParams.usePhysicalAlphaBlend"
+      }
+     ]
+    }
+   },
+   "Flags2": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：simulatorInheritRotation"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：particleIgnoreRotation"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：particleIgnoreScale"
+      },
+      {
+       "shift": 3,
+       "width": 3,
+       "label": "位 3–5：shadowType",
+       "options": [
+        "None",
+        "Enable",
+        "ShadowOnly",
+        "Translucent",
+        "TranslucentShadowOnly"
+       ]
+      },
+      {
+       "shift": 6,
+       "width": 1,
+       "label": "位 6：enableOrientDirection"
+      },
+      {
+       "shift": 7,
+       "width": 1,
+       "label": "位 7：onlyInitialFrame"
+      },
+      {
+       "shift": 8,
+       "width": 1,
+       "label": "位 8：enableGroupColor"
+      },
+      {
+       "shift": 9,
+       "width": 1,
+       "label": "位 9：occlusionByParticleShadow"
+      },
+      {
+       "shift": 10,
+       "width": 1,
+       "label": "位 10：constrainAngularVelocityPlane"
+      }
+     ]
+    }
+   },
+   "RotationOrder": {
+    "help": "取值（REasy RotationOrder）：0 XYZ、1 YZX、2 ZXY、3 ZYX、4 YXZ、5 XZY"
+   },
+   "OrientDirectionUpVector": {
+    "help": "取值（REasy AxisXYZ）：0 X、1 Y、2 Z"
+   }
+  },
+  "TypeRibbonTrail": {
+   "BlendFlags": {
+    "bits": {
+     "summary": "REasy：blendTypeParams.flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 4,
+       "label": "位 0–3：blendTypeParams.blendType",
+       "options": [
+        "AlphaBlend",
+        "Physical",
+        "AddContrast",
+        "EdgeBlend",
+        "Multiply"
+       ]
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：blendTypeParams.enableColorRange"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：blendTypeParams.usePhysicalAlphaBlend"
+      }
+     ]
+    }
+   },
+   "AlphaRate": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 3,
+       "label": "位 0–2：shadowType",
+       "options": [
+        "None",
+        "Enable",
+        "ShadowOnly",
+        "Translucent",
+        "TranslucentShadowOnly"
+       ]
+      },
+      {
+       "shift": 3,
+       "width": 1,
+       "label": "位 3：occlusionByParticleShadow"
+      }
+     ]
+    }
+   }
+  },
+  "TypePolygonTrail": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：blendTypeParams.flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 4,
+       "label": "位 0–3：blendTypeParams.blendType",
+       "options": [
+        "AlphaBlend",
+        "Physical",
+        "AddContrast",
+        "EdgeBlend",
+        "Multiply"
+       ]
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：blendTypeParams.enableColorRange"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：blendTypeParams.usePhysicalAlphaBlend"
+      }
+     ]
+    }
+   },
+   "TrailFlags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 3,
+       "label": "位 0–2：shadowType",
+       "options": [
+        "None",
+        "Enable",
+        "ShadowOnly",
+        "Translucent",
+        "TranslucentShadowOnly"
+       ]
+      },
+      {
+       "shift": 3,
+       "width": 1,
+       "label": "位 3：stretchType"
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：enableDebugDraw"
+      },
+      {
+       "shift": 5,
+       "width": 2,
+       "label": "位 5–6：colorPlaceType",
+       "options": [
+        "NONE",
+        "HP",
+        "HPP"
+       ]
+      },
+      {
+       "shift": 7,
+       "width": 1,
+       "label": "位 7：enableGroupColor"
+      },
+      {
+       "shift": 8,
+       "width": 1,
+       "label": "位 8：occlusionByParticleShadow"
+      }
+     ]
+    }
+   },
+   "Axis": {
+    "help": "取值（REasy AxisType）：0 PositiveX、1 PositiveY、2 PositiveZ、3 NegativeX、4 NegativeY、5 NegativeZ"
+   }
+  },
+  "TypePolygonTrailMaterial": {
+   "HeadColor": {
+    "bits": {
+     "summary": "REasy：materialFlags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：enableParticleMaterial"
+      }
+     ]
+    }
+   }
+  },
+  "TypeNoDraw": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：enableColorRange"
+      }
+     ]
+    }
+   },
+   "RotationOrder": {
+    "help": "取值（REasy RotationOrder）：0 XYZ、1 YZX、2 ZXY、3 ZYX、4 YXZ、5 XZY"
+   }
+  },
+  "Velocity2D": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：enableDelayFrameSpeed"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：enableDelayFrameGravity"
+      },
+      {
+       "shift": 2,
+       "width": 30,
+       "label": "位 2–31：reserve"
+      }
+     ]
+    }
+   },
+   "VelocityType": {
+    "help": "取值（REasy VelocityType）：0 Direction、1 Normal、2 Radial、3 Spread、4 ScreenSpace、5 Max"
+   }
+  },
+  "Velocity3D": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：enableInherit"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：enableUseLocal"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：useWorldCoordinates"
+      },
+      {
+       "shift": 3,
+       "width": 1,
+       "label": "位 3：useLegacyAccel"
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：useLegacyWorldCoordinates"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：enableDelayFrameSpeed"
+      },
+      {
+       "shift": 6,
+       "width": 1,
+       "label": "位 6：enableDelayFrameGravity"
+      },
+      {
+       "shift": 7,
+       "width": 25,
+       "label": "位 7–31：reserve"
+      }
+     ]
+    }
+   },
+   "VelocityType": {
+    "help": "取值（REasy VelocityType）：0 Direction、1 Normal、2 Radial、3 Spread、4 ScreenSpace、5 Max"
+   }
+  },
+  "Velocity3DExpression": {
+   "AxisType": {
+    "help": "取值（REasy AxisType）：0 PositiveX、1 PositiveY、2 PositiveZ、3 NegativeX、4 NegativeY、5 NegativeZ"
+   },
+   "RotationOrder": {
+    "help": "取值（REasy RotationOrder）：0 XYZ、1 YZX、2 ZXY、3 ZYX、4 YXZ、5 XZY"
+   }
+  },
+  "RotateAnim": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：enableReverseRandom"
+      }
+     ]
+    }
+   }
+  },
+  "VanishArea3D": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 2,
+       "label": "位 0–1：areaType",
+       "options": [
+        "Box",
+        "Sphere",
+        "Cylinder"
+       ]
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：targetDir（0 Inside、1 Outside）"
+      },
+      {
+       "shift": 3,
+       "width": 2,
+       "label": "位 3–4：areaPosType",
+       "options": [
+        "Offset",
+        "Joint",
+        "World"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Life": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 2,
+       "label": "位 0–1：vanishEvent",
+       "options": [
+        "SelfTimer",
+        "KeepHold",
+        "FinishKeep"
+       ]
+      },
+      {
+       "shift": 2,
+       "width": 30,
+       "label": "位 2–31：reserve"
+      }
+     ]
+    }
+   }
+  },
+  "UVSequence": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 2,
+       "label": "位 0–1：playType",
+       "options": [
+        "Pause",
+        "Loop",
+        "Finish",
+        "Play"
+       ]
+      },
+      {
+       "shift": 2,
+       "width": 2,
+       "label": "位 2–3：flip_h",
+       "options": [
+        "None",
+        "Flip",
+        "RandomFlip"
+       ]
+      },
+      {
+       "shift": 4,
+       "width": 2,
+       "label": "位 4–5：flip_v",
+       "options": [
+        "None",
+        "Flip",
+        "RandomFlip"
+       ]
+      },
+      {
+       "shift": 6,
+       "width": 2,
+       "label": "位 6–7：playOrder",
+       "options": [
+        "Forward",
+        "Reverse",
+        "RandomReverse"
+       ]
+      },
+      {
+       "shift": 8,
+       "width": 2,
+       "label": "位 8–9：rotate",
+       "options": [
+        "None",
+        "Rotate",
+        "RandomRotate"
+       ]
+      },
+      {
+       "shift": 10,
+       "width": 1,
+       "label": "位 10：textureBlend"
+      },
+      {
+       "shift": 11,
+       "width": 1,
+       "label": "位 11：drawAsDecal"
+      },
+      {
+       "shift": 12,
+       "width": 20,
+       "label": "位 12–31：reserve"
+      }
+     ]
+    }
+   }
+  },
+  "UVSequenceModifier": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：usePlaySpeedModifier"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：usePlaySpeedModifierCoef"
+      }
+     ]
+    }
+   }
+  },
+  "UVScroll": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 2,
+       "label": "位 0–1：wrapType",
+       "options": [
+        "Repeat",
+        "Clamp"
+       ]
+      },
+      {
+       "shift": 2,
+       "width": 30,
+       "label": "位 2–31：reserve"
+      }
+     ]
+    }
+   }
+  },
+  "TextureUnit": {
+   "Attribute": {
+    "bits": {
+     "summary": "REasy：attribute",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：enableUnit0"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：enableUnit1"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：enableUnit2"
+      },
+      {
+       "shift": 3,
+       "width": 2,
+       "label": "位 3–4：blendT0"
+      },
+      {
+       "shift": 5,
+       "width": 2,
+       "label": "位 5–6：blendT1"
+      },
+      {
+       "shift": 7,
+       "width": 2,
+       "label": "位 7–8：blendT2"
+      },
+      {
+       "shift": 9,
+       "width": 2,
+       "label": "位 9–10：blendOp1RGB",
+       "options": [
+        "Add",
+        "Subtract",
+        "Multiply"
+       ]
+      },
+      {
+       "shift": 11,
+       "width": 2,
+       "label": "位 11–12：blendOp1A",
+       "options": [
+        "Add",
+        "Subtract",
+        "Multiply"
+       ]
+      },
+      {
+       "shift": 13,
+       "width": 2,
+       "label": "位 13–14：blendOp2RGB",
+       "options": [
+        "Add",
+        "Subtract",
+        "Multiply"
+       ]
+      },
+      {
+       "shift": 15,
+       "width": 2,
+       "label": "位 15–16：blendOp2A",
+       "options": [
+        "Add",
+        "Subtract",
+        "Multiply"
+       ]
+      },
+      {
+       "shift": 17,
+       "width": 1,
+       "label": "位 17：dualLayer"
+      },
+      {
+       "shift": 18,
+       "width": 1,
+       "label": "位 18：textureBlend"
+      },
+      {
+       "shift": 19,
+       "width": 13,
+       "label": "位 19–31：reserve"
+      }
+     ]
+    }
+   }
+  },
+  "EmitterShape2D": {
+   "ShapeType": {
+    "help": "取值（REasy Shape2DType）：0 Square、1 Circle"
+   },
+   "DivideAxis": {
+    "help": "取值（REasy AxisXYZ）：0 X、1 Y、2 Z"
+   }
+  },
+  "EmitterShape3D": {
+   "ShapeType": {
+    "help": "取值（REasy Shape3DType）：0 Box、1 Sphere、2 Cylinder"
+   },
+   "RangeDivideAxis": {
+    "help": "取值（REasy AxisXYZ）：0 X、1 Y、2 Z"
+   },
+   "RotationOrder": {
+    "help": "取值（REasy RotationOrder）：0 XYZ、1 YZX、2 ZXY、3 ZYX、4 YXZ、5 XZY"
+   },
+   "RotationCorrect": {
+    "help": "取值（REasy RotationCorrectType）：0 None、1 ParallelCamera、2 ParallelCameraAxisY、3 ToCamera、4 ToCameraAxisY"
+   }
+  },
+  "AlphaCorrection": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 2,
+       "label": "位 0–1：alphaCorrectionMode",
+       "options": [
+        "Disable",
+        "AlphaCurve",
+        "AlphaThreshold",
+        "LifePower"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "TypeStrainRibbon": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：textureRepeat"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：useTerminalShape"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：useWorldInitialPosition"
+      },
+      {
+       "shift": 3,
+       "width": 3,
+       "label": "位 3–5：shadowType",
+       "options": [
+        "None",
+        "Enable",
+        "ShadowOnly",
+        "Translucent",
+        "TranslucentShadowOnly"
+       ]
+      },
+      {
+       "shift": 6,
+       "width": 2,
+       "label": "位 6–7：colorPlaceType",
+       "options": [
+        "NONE",
+        "HP",
+        "HPP"
+       ]
+      },
+      {
+       "shift": 8,
+       "width": 1,
+       "label": "位 8：fixedCaternarySag"
+      },
+      {
+       "shift": 9,
+       "width": 1,
+       "label": "位 9：enableGroupColor"
+      },
+      {
+       "shift": 10,
+       "width": 1,
+       "label": "位 10：enableCutoff"
+      },
+      {
+       "shift": 11,
+       "width": 1,
+       "label": "位 11：occlusionByParticleShadow"
+      },
+      {
+       "shift": 12,
+       "width": 1,
+       "label": "位 12：quadPolygonRibbon"
+      },
+      {
+       "shift": 13,
+       "width": 1,
+       "label": "位 13：lengthUV"
+      },
+      {
+       "shift": 14,
+       "width": 2,
+       "label": "位 14–15：lengthUVBasePoint"
+      },
+      {
+       "shift": 16,
+       "width": 1,
+       "label": "位 16：lengthUVLocalCoord"
+      }
+     ]
+    }
+   },
+   "FrontDirectionType": {
+    "help": "取值（REasy FrontDirectionType）：0 ParallelCamera、1 ToCamera"
+   },
+   "SagAxis": {
+    "help": "取值（REasy AxisType）：0 PositiveX、1 PositiveY、2 PositiveZ、3 NegativeX、4 NegativeY、5 NegativeZ"
+   }
+  },
+  "ShaderSettings": {
+   "ParticleLighting": {
+    "help": "取值（REasy LightingType）：0 None、1 Vertex、2 Vertex2x2、3 Vertex4x4、4 Vertex8x8、5 PerPixel、-1 ForceWord"
+   },
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：drawAsMetaBall"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：drawAsHase"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：depthTest"
+      },
+      {
+       "shift": 3,
+       "width": 1,
+       "label": "位 3：ignoreDOF"
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：alphaDissolve"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：useFakeVolume"
+      },
+      {
+       "shift": 6,
+       "width": 1,
+       "label": "位 6：afterDeinterlace"
+      },
+      {
+       "shift": 7,
+       "width": 1,
+       "label": "位 7：perPixelLighting"
+      },
+      {
+       "shift": 8,
+       "width": 1,
+       "label": "位 8：stochasticTransparent"
+      },
+      {
+       "shift": 9,
+       "width": 1,
+       "label": "位 9：enableLighting"
+      },
+      {
+       "shift": 10,
+       "width": 1,
+       "label": "位 10：enableFog"
+      },
+      {
+       "shift": 11,
+       "width": 1,
+       "label": "位 11：enableVfxCompound"
+      },
+      {
+       "shift": 12,
+       "width": 1,
+       "label": "位 12：flatNormal"
+      },
+      {
+       "shift": 13,
+       "width": 1,
+       "label": "位 13：useStencilTarget"
+      },
+      {
+       "shift": 14,
+       "width": 1,
+       "label": "位 14：volumetricParticle"
+      },
+      {
+       "shift": 15,
+       "width": 1,
+       "label": "位 15：underWater"
+      },
+      {
+       "shift": 16,
+       "width": 1,
+       "label": "位 16：temporalLighting"
+      }
+     ]
+    }
+   },
+   "LifeDecayType": {
+    "help": "取值（REasy MieLifeDecay）：0 ShadowByAlpha、1 None"
+   },
+   "ScatteringMode": {
+    "help": "取值（REasy MieLightingType）：0 None、1 Vertex、2 Vertex2x2、3 Vertex4x4、4 Vertex8x8、5 Vertex16x16、6 Vertex32x32、4294967295 ForceWord"
+   },
+   "NormalFromEmitter": {
+    "help": "取值（REasy NormalFromEmitterType）：0 None、1 Sphere、2 SphereInitOnly、3 Cylinder、4 CylinderInitOnly"
+   },
+   "ParticleShadingRate": {
+    "help": "取值（REasy VFXPrimitiveShadingRate）：0 Coarse1x1、1 Coarse1x2、2 Coarse2x1、3 Coarse2x2、4 Coarse2x4、5 Coarse4x2、6 Coarse4x4"
+   },
+   "LightingShadingRate": {
+    "help": "取值（REasy VFXPrimitiveShadingRate）：0 Coarse1x1、1 Coarse1x2、2 Coarse2x1、3 Coarse2x2、4 Coarse2x4、5 Coarse4x2、6 Coarse4x4"
+   },
+   "ShadowShadingRate": {
+    "help": "取值（REasy VFXPrimitiveShadingRate）：0 Coarse1x1、1 Coarse1x2、2 Coarse2x1、3 Coarse2x2、4 Coarse2x4、5 Coarse4x2、6 Coarse4x4"
+   },
+   "ZPrepassShadingRate": {
+    "help": "取值（REasy VFXPrimitiveShadingRate）：0 Coarse1x1、1 Coarse1x2、2 Coarse2x1、3 Coarse2x2、4 Coarse2x4、5 Coarse4x2、6 Coarse4x4"
+   },
+   "StochasticShadingRate": {
+    "help": "取值（REasy VFXPrimitiveShadingRate）：0 Coarse1x1、1 Coarse1x2、2 Coarse2x1、3 Coarse2x2、4 Coarse2x4、5 Coarse4x2、6 Coarse4x4"
+   }
+  },
+  "Distortion": {
+   "DistortionType": {
+    "help": "取值（REasy DistortionType）：0 Blur、1 Refract、2 BlurTexture"
+   }
+  },
+  "RenderTarget": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：enableAlphaGamma"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：enableManualClear"
+      },
+      {
+       "shift": 2,
+       "width": 30,
+       "label": "位 2–31：reserve"
+      }
+     ]
+    }
+   }
+  },
+  "UnitCulling": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：attribute",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 2,
+       "label": "位 0–1：cullingType",
+       "options": [
+        "None",
+        "Sphere",
+        "AABB",
+        "OBB"
+       ]
+      },
+      {
+       "shift": 2,
+       "width": 2,
+       "label": "位 2–3：cullingMode",
+       "options": [
+        "Draw",
+        "DrawAndMove"
+       ]
+      },
+      {
+       "shift": 4,
+       "width": 4,
+       "label": "位 4–7：order",
+       "options": [
+        "XYZ",
+        "YZX",
+        "ZXY",
+        "ZYX",
+        "YXZ",
+        "XZY"
+       ]
+      },
+      {
+       "shift": 8,
+       "width": 2,
+       "label": "位 8–9：distanceCullingType",
+       "options": [
+        "Default",
+        "Manual",
+        "Unlimited"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "PtLife": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：terminateEmission"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：inheritOrientDirection"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：followPosition"
+      },
+      {
+       "shift": 3,
+       "width": 1,
+       "label": "位 3：followRotation"
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：followScale"
+      }
+     ]
+    }
+   },
+   "Status": {
+    "help": "取值（REasy PtLifeStatus）：0 Initialize、1 Appear、2 Keep、3 Vanish、4 Terminate、4294967295 Unknown"
+   }
+  },
+  "PtBehavior": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：enableUpdate"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：enableUpdateParticle"
+      }
+     ]
+    }
+   }
+  },
+  "FadeByAngle": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：bothDir"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：inverse"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：target（0 Emitter、1 Particle）"
+      },
+      {
+       "shift": 3,
+       "width": 29,
+       "label": "位 3–31：reserve"
+      }
+     ]
+    }
+   }
+  },
+  "FadeByEmitterAngle": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：calcBounding"
+      },
+      {
+       "shift": 1,
+       "width": 31,
+       "label": "位 1–31：reserve"
+      }
+     ]
+    }
+   }
+  },
+  "LuminanceBleed": {
+   "BleedType": {
+    "help": "取值（REasy LuminanceBleedType）：0 None、1 Transparent、2 PostTransparent"
+   },
+   "SamplingType": {
+    "help": "取值（REasy LuminanceBleedSamplingType）：0 Default、1 NoSubpixel"
+   }
+  },
+  "ScaleByDepth": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：nearAutoScale"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：farAutoScale"
+      }
+     ]
+    }
+   }
+  },
+  "PtVelocity2DClip": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：directionX"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：directionY"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：speed"
+      },
+      {
+       "shift": 3,
+       "width": 29,
+       "label": "位 3–31：flags.unused"
+      }
+     ]
+    }
+   },
+   "UserData": {
+    "bits": {
+     "summary": "REasy：userData",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：bindToLife"
+      },
+      {
+       "shift": 1,
+       "width": 31,
+       "label": "位 1–31：userData.unused"
+      }
+     ]
+    }
+   }
+  },
+  "PtColliderAction": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：overrideLayer"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：overrideMask"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：killOnCollision"
+      },
+      {
+       "shift": 3,
+       "width": 1,
+       "label": "位 3：useSphereCollider"
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：enableGroupColorToChild"
+      }
+     ]
+    }
+   }
+  },
+  "PtCollision": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：overrideLayer"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：overrideMask"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：useSphereCollider"
+      },
+      {
+       "shift": 3,
+       "width": 1,
+       "label": "位 3：freezeAnimation"
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：useProjection"
+      },
+      {
+       "shift": 5,
+       "width": 2,
+       "label": "位 5–6：velocityDirType",
+       "options": [
+        "Local",
+        "World",
+        "Normal"
+       ]
+      },
+      {
+       "shift": 7,
+       "width": 2,
+       "label": "位 7–8：rotationDirType",
+       "options": [
+        "Local",
+        "World",
+        "Normal"
+       ]
+      },
+      {
+       "shift": 9,
+       "width": 3,
+       "label": "位 9–11：rotationOrder",
+       "options": [
+        "XYZ",
+        "YZX",
+        "ZXY",
+        "ZYX",
+        "YXZ",
+        "XZY"
+       ]
+      },
+      {
+       "shift": 12,
+       "width": 1,
+       "label": "位 12：lookNormalDir"
+      },
+      {
+       "shift": 13,
+       "width": 1,
+       "label": "位 13：correctCollidePos"
+      },
+      {
+       "shift": 14,
+       "width": 18,
+       "label": "位 14–31：reserver"
+      }
+     ]
+    }
+   },
+   "FinishType": {
+    "help": "取值（REasy Finish）：0 None、1 Kill、2 Freeze"
+   }
+  },
+  "PtColor": {
+   "ColorOperator": {
+    "help": "取值（REasy PtColorOperator）：0 Overwrite、1 Multiply"
+   },
+   "AlphaOperator": {
+    "help": "取值（REasy PtColorOperator）：0 Overwrite、1 Multiply"
+   }
+  },
+  "PtUvSequence": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：enablePatternNo"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：enablePlaySpeed"
+      }
+     ]
+    }
+   }
+  },
+  "MeshEmitter": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：attribute",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：isYNormalEmission"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：enableDynamicColorMap"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：enableEmissionMaskMap"
+      },
+      {
+       "shift": 3,
+       "width": 1,
+       "label": "位 3：colorUVSet"
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：maskUVSet"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：billboardMeshEmitter"
+      },
+      {
+       "shift": 6,
+       "width": 1,
+       "label": "位 6：useMeshPartsName"
+      },
+      {
+       "shift": 7,
+       "width": 1,
+       "label": "位 7：useMeshClusterName"
+      },
+      {
+       "shift": 8,
+       "width": 1,
+       "label": "位 8：useMeshLocal"
+      },
+      {
+       "shift": 9,
+       "width": 1,
+       "label": "位 9：syncEmissionWithPartsEnabled"
+      },
+      {
+       "shift": 10,
+       "width": 1,
+       "label": "位 10：useVertexColor"
+      },
+      {
+       "shift": 11,
+       "width": 2,
+       "label": "位 11–12：maskVertexColorOperator",
+       "options": [
+        "Union",
+        "Difference",
+        "Inclusion",
+        "Exclusion"
+       ]
+      },
+      {
+       "shift": 13,
+       "width": 1,
+       "label": "位 13：useGeometryProcessing"
+      },
+      {
+       "shift": 14,
+       "width": 1,
+       "label": "位 14：enableDynamicEmissionMaskMap"
+      },
+      {
+       "shift": 15,
+       "width": 1,
+       "label": "位 15：useTargetGameObjectMesh"
+      },
+      {
+       "shift": 16,
+       "width": 16,
+       "label": "位 16–31：reserve"
+      }
+     ]
+    }
+   },
+   "RotationOrder": {
+    "help": "取值（REasy RotationOrder）：0 XYZ、1 YZX、2 ZXY、3 ZYX、4 YXZ、5 XZY"
+   },
+   "EmissionVertexColorChannel": {
+    "help": "取值（REasy ColorChannel）：0 R、1 G、2 B、3 A"
+   },
+   "EmissionMaskMapColorChannel": {
+    "help": "取值（REasy ColorChannel）：0 R、1 G、2 B、3 A"
+   }
+  },
+  "ScreenSpaceEmitter": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：useScreenAlbedoColor"
+      }
+     ]
+    }
+   }
+  },
+  "VectorFieldParameter": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：tiled"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：local"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：useFractalSum"
+      },
+      {
+       "shift": 3,
+       "width": 1,
+       "label": "位 3：overrideRotation"
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：overrideScale"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：normalizeVector"
+      }
+     ]
+    }
+   }
+  },
+  "DepthOperator": {
+   "Attribute": {
+    "bits": {
+     "summary": "REasy：attribute",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 3,
+       "label": "位 0–2：operator",
+       "options": [
+        "EmitOnSurface",
+        "BounceOnSurface",
+        "StickToSurface",
+        "StickToSurfaceHighQuality",
+        "EmitOnSurfaceHighQuality"
+       ]
+      },
+      {
+       "shift": 3,
+       "width": 1,
+       "label": "位 3：useYNormalEmission"
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：freeze"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：drip"
+      },
+      {
+       "shift": 6,
+       "width": 1,
+       "label": "位 6：fallFromEdge"
+      },
+      {
+       "shift": 7,
+       "width": 1,
+       "label": "位 7：rotateToNormal"
+      },
+      {
+       "shift": 8,
+       "width": 1,
+       "label": "位 8：vanishOnCollision"
+      },
+      {
+       "shift": 9,
+       "width": 1,
+       "label": "位 9：ignoreStencilValue0"
+      },
+      {
+       "shift": 10,
+       "width": 1,
+       "label": "位 10：ignoreStencilValue1"
+      },
+      {
+       "shift": 11,
+       "width": 1,
+       "label": "位 11：ignoreStencilValue2"
+      },
+      {
+       "shift": 12,
+       "width": 1,
+       "label": "位 12：ignoreStencilValue3"
+      },
+      {
+       "shift": 13,
+       "width": 1,
+       "label": "位 13：ignoreStencilValue4"
+      },
+      {
+       "shift": 14,
+       "width": 1,
+       "label": "位 14：ignoreStencilValue5"
+      },
+      {
+       "shift": 15,
+       "width": 1,
+       "label": "位 15：ignoreStencilValue6"
+      },
+      {
+       "shift": 16,
+       "width": 1,
+       "label": "位 16：ignoreStencilValue7"
+      },
+      {
+       "shift": 17,
+       "width": 1,
+       "label": "位 17：ignoreStencilValue8"
+      },
+      {
+       "shift": 18,
+       "width": 1,
+       "label": "位 18：ignoreStencilValue9"
+      },
+      {
+       "shift": 19,
+       "width": 1,
+       "label": "位 19：ignoreStencilValue10"
+      },
+      {
+       "shift": 20,
+       "width": 1,
+       "label": "位 20：ignoreStencilValue11"
+      },
+      {
+       "shift": 21,
+       "width": 1,
+       "label": "位 21：ignoreStencilValue12"
+      },
+      {
+       "shift": 22,
+       "width": 1,
+       "label": "位 22：ignoreStencilValue13"
+      },
+      {
+       "shift": 23,
+       "width": 1,
+       "label": "位 23：ignoreStencilValue14"
+      },
+      {
+       "shift": 24,
+       "width": 1,
+       "label": "位 24：ignoreStencilValue15"
+      },
+      {
+       "shift": 25,
+       "width": 1,
+       "label": "位 25：ignoreSkinnedMesh"
+      },
+      {
+       "shift": 26,
+       "width": 6,
+       "label": "位 26–31：reserve"
+      }
+     ]
+    }
+   }
+  },
+  "PlaneCollider": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 2,
+       "label": "位 0–1：finishType",
+       "options": [
+        "None",
+        "Kill",
+        "Freeze"
+       ]
+      },
+      {
+       "shift": 2,
+       "width": 3,
+       "label": "位 2–4：rotationOrder",
+       "options": [
+        "XYZ",
+        "YZX",
+        "ZXY",
+        "ZYX",
+        "YXZ",
+        "XZY"
+       ]
+      },
+      {
+       "shift": 5,
+       "width": 2,
+       "label": "位 5–6：facePlaneNormal",
+       "options": [
+        "None",
+        "ParticleY",
+        "ParticleZ"
+       ]
+      },
+      {
+       "shift": 7,
+       "width": 2,
+       "label": "位 7–8：collisionShape",
+       "options": [
+        "Unused",
+        "Card",
+        "Sphere",
+        "Cube"
+       ]
+      },
+      {
+       "shift": 9,
+       "width": 1,
+       "label": "位 9：transformSpace（0 World、1 Emitter）"
+      }
+     ]
+    }
+   }
+  },
+  "DepthOcclusion": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：attribute",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：useSpotShadow"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：globalSparseShadow"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：killOccludedParticles"
+      },
+      {
+       "shift": 3,
+       "width": 1,
+       "label": "位 3：killParticlesOutOfBounds"
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：useTargetGroup"
+      },
+      {
+       "shift": 5,
+       "width": 16,
+       "label": "位 5–20：targetGroup"
+      }
+     ]
+    }
+   }
+  },
+  "Attractor": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 2,
+       "label": "位 0–1：attractPosType",
+       "options": [
+        "Offset",
+        "Joint",
+        "World",
+        "SpawnPos"
+       ]
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：bindJoint"
+      }
+     ]
+    }
+   }
+  },
+  "UnknownRE4_197": {
+   "EmitType": {
+    "help": "取值（REasy VelocityEmitType）：0 Overwrite、1 Acceleration"
+   },
+   "Shape": {
+    "help": "取值（REasy VelocityShapeType）：0 Box、1 Sphere、2 Cone、3 Cylinder"
+   },
+   "Direction": {
+    "help": "取值（REasy VelocityDirectionType）：0 Straight、1 Spread、2 SpreadXZ、3 SpreadTangent"
+   },
+   "Attenuation": {
+    "help": "取值（REasy VelocityAttenuationType）：0 None、1 ExpCurve、2 Exp2Curve、3 HalfLinear、4 Linear"
+   }
+  },
+  "AngularVelocity3D": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：randomReverseAddRadius"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：randomReverseAddRotation"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：offsetType"
+      },
+      {
+       "shift": 3,
+       "width": 1,
+       "label": "位 3：calcLocalRotation"
+      }
+     ]
+    }
+   },
+   "RotationOrder": {
+    "help": "取值（REasy RotationOrder）：0 XYZ、1 YZX、2 ZXY、3 ZYX、4 YXZ、5 XZY"
+   }
+  },
+  "AngularVelocity2D": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：randomReverseAddRadius"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：randomReverseRotationSpeed"
+      }
+     ]
+    }
+   }
+  },
+  "PtPathTranslate": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：adjustAngleStartEnd"
+      }
+     ]
+    }
+   },
+   "PathTranslateType": {
+    "help": "取值（REasy PathTranslateType）：0 Loop、1 Freeze、2 Turn、3 Through、4 FinishFreeze、5 FinishThrough、6 Kill"
+   }
+  },
+  "ProceduralDistortion": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：distortionType（0 Linear、1 Radial）"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：spinType（0 Reset、1 Reverse）"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：mirror"
+      },
+      {
+       "shift": 3,
+       "width": 29,
+       "label": "位 3–31：reserve"
+      }
+     ]
+    }
+   }
+  },
+  "StretchBlur": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 2,
+       "label": "位 0–1：positionType",
+       "options": [
+        "Emitter",
+        "Joint",
+        "Particle"
+       ]
+      },
+      {
+       "shift": 2,
+       "width": 3,
+       "label": "位 2–4：axisType",
+       "options": [
+        "PositiveX",
+        "PositiveY",
+        "PositiveZ",
+        "NegativeX",
+        "NegativeY",
+        "NegativeZ"
+       ]
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：enableSamplingRotation"
+      },
+      {
+       "shift": 6,
+       "width": 1,
+       "label": "位 6：axisTarget（0 Emitter、1 Camera）"
+      },
+      {
+       "shift": 7,
+       "width": 25,
+       "label": "位 7–31：reserve"
+      }
+     ]
+    }
+   }
+  },
+  "RgbCommon": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：enableGreenChColorRange"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：enableRedChColorRange"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：redChAlphaToBOnlyAlpha"
+      }
+     ]
+    }
+   },
+   "GreenChLifeType": {
+    "help": "取值（REasy LifeType）：0 None、1 AppearOnly、2 SyncKeepHold、3 KeepHold、4 FinishKeep"
+   },
+   "RedChLifeType": {
+    "help": "取值（REasy LifeType）：0 None、1 AppearOnly、2 SyncKeepHold、3 KeepHold、4 FinishKeep"
+   }
+  },
+  "RgbWater": {
+   "SpecularLifeType": {
+    "help": "取值（REasy LifeType）：0 None、1 AppearOnly、2 SyncKeepHold、3 KeepHold、4 FinishKeep"
+   },
+   "SheetLifeType": {
+    "help": "取值（REasy LifeType）：0 None、1 AppearOnly、2 SyncKeepHold、3 KeepHold、4 FinishKeep"
+   },
+   "GtoBLifeType": {
+    "help": "取值（REasy LifeType）：0 None、1 AppearOnly、2 SyncKeepHold、3 KeepHold、4 FinishKeep"
+   }
+  },
+  "TypeGpuBillboard": {
+   "BlendFlags": {
+    "bits": {
+     "summary": "REasy：blendTypeParameter.flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 4,
+       "label": "位 0–3：blendTypeParameter.blendType",
+       "options": [
+        "AlphaBlend",
+        "Physical",
+        "AddContrast",
+        "EdgeBlend",
+        "Multiply"
+       ]
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：blendTypeParameter.enableColorRange"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：blendTypeParameter.usePhysicalAlphaBlend"
+      }
+     ]
+    }
+   },
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：particleIgnoreScale"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：enableGroupColor"
+      }
+     ]
+    }
+   },
+   "BufferType": {
+    "help": "取值（REasy GpuBufferMask）：1 PhysicalProps"
+   }
+  },
+  "TypeGpuPolygon": {
+   "BlendFlags": {
+    "bits": {
+     "summary": "REasy：blendTypeParams.flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 4,
+       "label": "位 0–3：blendTypeParams.blendType",
+       "options": [
+        "AlphaBlend",
+        "Physical",
+        "AddContrast",
+        "EdgeBlend",
+        "Multiply"
+       ]
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：blendTypeParams.enableColorRange"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：blendTypeParams.usePhysicalAlphaBlend"
+      }
+     ]
+    }
+   },
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：particleIgnoreScale"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：enableGroupColor"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：particleIgnoreRotation"
+      }
+     ]
+    }
+   },
+   "BufferType": {
+    "help": "取值（REasy GpuBufferMask）：1 PhysicalProps"
+   }
+  },
+  "TypeGpuRibbonFollow": {
+   "BlendFlags": {
+    "bits": {
+     "summary": "REasy：blendTypeParams.flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 4,
+       "label": "位 0–3：blendTypeParams.blendType",
+       "options": [
+        "AlphaBlend",
+        "Physical",
+        "AddContrast",
+        "EdgeBlend",
+        "Multiply"
+       ]
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：blendTypeParams.enableColorRange"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：blendTypeParams.usePhysicalAlphaBlend"
+      }
+     ]
+    }
+   },
+   "FollowFlags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：frontDirType（0 ParallelCamera、1 ToCamera）"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：enableGroupColor"
+      },
+      {
+       "shift": 2,
+       "width": 8,
+       "label": "位 2–9：intervalFrame"
+      },
+      {
+       "shift": 10,
+       "width": 1,
+       "label": "位 10：ignoreScale"
+      }
+     ]
+    }
+   },
+   "BufferType": {
+    "help": "取值（REasy GpuBufferMask）：1 PhysicalProps"
+   }
+  },
+  "TypeGpuRibbonLength": {
+   "BlendFlags": {
+    "bits": {
+     "summary": "REasy：blendTypeParams.flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 4,
+       "label": "位 0–3：blendTypeParams.blendType",
+       "options": [
+        "AlphaBlend",
+        "Physical",
+        "AddContrast",
+        "EdgeBlend",
+        "Multiply"
+       ]
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：blendTypeParams.enableColorRange"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：blendTypeParams.usePhysicalAlphaBlend"
+      }
+     ]
+    }
+   },
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：texRepeatFlag"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：frontDirType（0 ParallelCamera、1 ToCamera）"
+      },
+      {
+       "shift": 2,
+       "width": 1,
+       "label": "位 2：ignoreScale"
+      },
+      {
+       "shift": 3,
+       "width": 1,
+       "label": "位 3：orientDirection"
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：orientInitialFrame"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：localCoordinate"
+      },
+      {
+       "shift": 6,
+       "width": 1,
+       "label": "位 6：ignoreRotation"
+      },
+      {
+       "shift": 7,
+       "width": 1,
+       "label": "位 7：enableGroupColor"
+      }
+     ]
+    }
+   },
+   "BufferType": {
+    "help": "取值（REasy GpuBufferMask）：1 PhysicalProps"
+   }
+  },
+  "TypeGpuMesh": {
+   "Flags": {
+    "bits": {
+     "summary": "REasy：flags",
+     "groups": [
+      {
+       "shift": 0,
+       "width": 1,
+       "label": "位 0：enableColorRange"
+      },
+      {
+       "shift": 1,
+       "width": 1,
+       "label": "位 1：particleShadowCast"
+      },
+      {
+       "shift": 2,
+       "width": 2,
+       "label": "位 2–3：shadowCastMode",
+       "options": [
+        "0",
+        "A",
+        "B"
+       ]
+      },
+      {
+       "shift": 4,
+       "width": 1,
+       "label": "位 4：deformable"
+      },
+      {
+       "shift": 5,
+       "width": 1,
+       "label": "位 5：orientDirection"
+      },
+      {
+       "shift": 6,
+       "width": 10,
+       "label": "位 6–15：jointCount"
+      },
+      {
+       "shift": 16,
+       "width": 1,
+       "label": "位 16：calculateBillboard"
+      },
+      {
+       "shift": 17,
+       "width": 1,
+       "label": "位 17：hasOutputBillboard"
+      },
+      {
+       "shift": 18,
+       "width": 1,
+       "label": "位 18：enableGroupColor"
+      },
+      {
+       "shift": 19,
+       "width": 1,
+       "label": "位 19：usePrimitiveMeshInstances"
+      },
+      {
+       "shift": 20,
+       "width": 1,
+       "label": "位 20：recalculateNormals"
+      },
+      {
+       "shift": 21,
+       "width": 2,
+       "label": "位 21–22：materialType",
+       "options": [
+        "Default",
+        "VertexAnimation"
+       ]
+      },
+      {
+       "shift": 23,
+       "width": 1,
+       "label": "位 23：startNoInOrder"
+      },
+      {
+       "shift": 24,
+       "width": 1,
+       "label": "位 24：particleIgnoreRotation"
+      },
+      {
+       "shift": 25,
+       "width": 1,
+       "label": "位 25：particleIgnoreScale"
+      },
+      {
+       "shift": 26,
+       "width": 1,
+       "label": "位 26：receiveDecal"
+      },
+      {
+       "shift": 27,
+       "width": 1,
+       "label": "位 27：useAlphaBlend"
+      },
+      {
+       "shift": 28,
+       "width": 1,
+       "label": "位 28：prelitBaseColor"
+      }
+     ]
+    }
+   },
+   "BufferType": {
+    "help": "取值（REasy GpuBufferMask）：1 PhysicalProps"
+   },
+   "PlayType": {
+    "help": "取值（REasy PlayType）：0 Pause、1 Loop、2 Finish、3 Play"
+   },
+   "PlayOrder": {
+    "help": "取值（REasy PlayOrder）：0 Forward、1 Reverse、2 RandomReverse"
+   },
+   "RotationOrder": {
+    "help": "取值（REasy RotationOrder）：0 XYZ、1 YZX、2 ZXY、3 ZYX、4 YXZ、5 XZY"
+   },
+   "OrientDirectionUpVector": {
+    "help": "取值（REasy AxisXYZ）：0 X、1 Y、2 Z"
+   }
+  }
+ }
+}

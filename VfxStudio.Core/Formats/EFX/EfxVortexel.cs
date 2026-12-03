@@ -12,7 +12,7 @@ public partial class EFXAttributePtVortexelWind : EFXAttribute
 
     public via.Range TransitionRate;
     [RszVersion(EfxVersion.MHWilds)]
-    public via.Range unkn7;
+    public via.Range InitialTransitionRate;
     public float TransitionThreshold;
     public float MaxSpeed;
     public uint TransitionWaitFrame;
@@ -28,11 +28,12 @@ public partial class EFXAttributePtVortexelWindExpression : ReeLib.Efx.EFXAttrib
 
     public EFXAttributePtVortexelWindExpression() : base(EfxAttributeType.PtVortexelWindExpression) { }
 
-	[RszClassInstance] public BitSet expressionBits = new BitSet(4);
-    public ExpressionAssignType unkn1;
-    public ExpressionAssignType unkn2;
-    public ExpressionAssignType unkn3;
-    public ExpressionAssignType unkn4;
+	// Slot names from REasy (https://github.com/seifhassine/REasy, MIT).
+	[RszClassInstance] public BitSet expressionBits = new BitSet(4) { BitNames = [ nameof(TransitionRate), nameof(TransitionRateRange), nameof(TransitionThreshold), nameof(MaxSpeed) ] };
+    public ExpressionAssignType TransitionRate;
+    public ExpressionAssignType TransitionRateRange;
+    public ExpressionAssignType TransitionThreshold;
+    public ExpressionAssignType MaxSpeed;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
 
@@ -46,24 +47,25 @@ public partial class EFXAttributeVortexelWindEmitter : EFXAttribute
     public VelocityShapeType Direction;
     public VelocityAttenuationType Attenuation;
     public Vector3 Axis;
+    // 以下按 REasy（https://github.com/seifhassine/REasy，MIT）。
+    public float CycloneSpread;
+    public float CycloneUpper;
     public float Speed;
     public bool UseOcclusionRate;
     public bool UsePressureRate;
     public bool IsOutdoorWind;
     public bool AttenuatePressure;
-    public float unkn0;
-    public uint flags;
-    public float unkn1;
-    public float unkn2;
-    public float unkn3;
-    public float unkn4;
-    public float unkn5;
-    public float unkn6;
-    public float unkn7;
-    public float unkn8;
-    public float unkn9;
-    public short unkn10;
-    // public Vector2 Pressure; TODO where should this be?
+    public float PressureX;
+    public float PressureY;
+    public float SizeX;
+    public float SizeY;
+    public float SizeZ;
+    public float Radius;
+    public float Length;
+    public float HeadRadius;
+    public float BottomRadius;
+    public bool UseLife;
+    public bool IsCullingDisable;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.VortexelWindEmitterExpression, EfxVersion.MHWilds)]
@@ -75,16 +77,16 @@ public partial class EFXAttributeVortexelWindEmitterExpression : ReeLib.Efx.EFXA
     public EFXAttributeVortexelWindEmitterExpression() : base(EfxAttributeType.VortexelWindEmitterExpression) { }
 
 	[RszClassInstance] public BitSet expressionBits = new BitSet(16);
-    public ExpressionAssignType unkn1;
-    public ExpressionAssignType unkn2;
-    public ExpressionAssignType unkn3;
-    public ExpressionAssignType unkn4;
-    public ExpressionAssignType unkn5;
-    public ExpressionAssignType unkn6;
-    public ExpressionAssignType unkn7;
-    public ExpressionAssignType unkn8;
-    public ExpressionAssignType unkn9;
-    public ExpressionAssignType unkn10;
+    public ExpressionAssignType Speed;
+    public ExpressionAssignType BoxSizeX;
+    public ExpressionAssignType BoxSizeY;
+    public ExpressionAssignType BoxSizeZ;
+    public ExpressionAssignType Radius;
+    public ExpressionAssignType Length;
+    public ExpressionAssignType HeadRadius;
+    public ExpressionAssignType BottomRadius;
+    public ExpressionAssignType PressureMin;
+    public ExpressionAssignType PressureMax;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
 
@@ -140,13 +142,13 @@ public partial class EFXAttributeVortexelCollider : EFXAttribute
     public EFXAttributeVortexelCollider() : base(EfxAttributeType.VortexelCollider) { }
 
     public uint Flags;
-    public float Unkn0;
-    public float Unkn1;
-    public float Unkn2;
-    public float Unkn3;
-    public float Unkn4;
-    public float Unkn5;
-    public uint Unkn6;
+    public float SizeX;
+    public float SizeY;
+    public float SizeZ;
+    public float Radius;
+    public float Length;
+    public float VelocityBias;
+    public int CollisionGroup;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.VortexelIndoorMask, EfxVersion.MHWilds)]
@@ -155,9 +157,9 @@ public partial class EFXAttributeVortexelIndoorMask : EFXAttribute
     public EFXAttributeVortexelIndoorMask() : base(EfxAttributeType.VortexelIndoorMask) { }
 
     public uint Flags;
-    public float Unkn0;
-    public float Unkn1;
-    public float Unkn2;
-    public float Unkn3;
-    public float Unkn4;
+    public float SizeX;
+    public float SizeY;
+    public float SizeZ;
+    public float Radius;
+    public float Length;
 }

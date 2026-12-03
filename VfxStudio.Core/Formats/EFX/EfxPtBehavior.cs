@@ -316,7 +316,7 @@ public partial class EFXAttributePtBehavior : EFXAttribute
 {
     public EFXAttributePtBehavior() : base(EfxAttributeType.PtBehavior) { }
 
-    public uint unkn1;
+    public uint Flags;
     [RszStringLengthField(nameof(behaviorString))] public int behaviorStringLength;
 	[RszVersion('<', EfxVersion.MHWilds)] [RszArraySizeField(nameof(properties))] public int varCount;
     [RszInlineString(nameof(behaviorStringLength))]
@@ -432,12 +432,12 @@ public partial class EFXAttributePtProjection : EFXAttribute
     public EFXAttributePtProjection() : base(EfxAttributeType.PtProjection) { }
 
     public uint flags;
-    public float unkn2;
-    public float unkn3;
-    public float unkn4;
-    public float unkn5;
-    public UndeterminedFieldType unkn6;
-    public UndeterminedFieldType unkn7;
+    public float ProjectionOffset;
+    public float ProjectionDist;
+    public float ProjectionCorrectDistS;
+    public float ProjectionCorrectDistR;
+    public uint LayerNameHash;
+    public uint MaskNameHash;
 	[RszConditional("(flags & 2) != 0")] // TODO either 64 or 2 for string (or both); 128 is NOT string; see: 11_em0156_00_011.efx.5571972
 	[RszInlineWString(ByteSize = true)] public string? unknString0;
 }
@@ -480,10 +480,10 @@ public partial class EFXAttributePtColorMixer : EFXAttribute
 {
 	public EFXAttributePtColorMixer() : base(EfxAttributeType.PtColorMixer) { }
 
-	public uint Unkn0;
+	public uint Flags;
 	[RszArraySizeField(nameof(Colors))] public int colorCount;
-	public uint Unkn2;
-	public float Unkn3;
+	public int GradationMode;
+	public float BlendRate;
 	[RszFixedSizeArray(nameof(colorCount))] public via.Color[]? Colors;
 }
 
@@ -544,16 +544,16 @@ public partial class EFXAttributePtFreezer : EFXAttribute
 {
 	public EFXAttributePtFreezer() : base(EfxAttributeType.PtFreezer) { }
 
-	public uint unkn0;
-	public uint unkn1;
-	public uint unkn2;
-	public uint unkn3;
-	public uint unkn4;
-	public uint unkn5;
-	public UndeterminedFieldType unkn6;
-	public UndeterminedFieldType unkn7;
-	public uint unkn8;
-	public UndeterminedFieldType unkn9;
+	public int FrozenFrameS;
+	public int FrozenFrameR;
+	public int UnFreezeFrameS;
+	public int UnFreezeFrameR;
+	public int IncrementFrozenFrame;
+	public int IncrementPerIndex;
+	public int ReFreezeFrameS;
+	public int ReFreezeFrameR;
+	public int FreezeFrameS;
+	public int FreezeFrameR;
 }
 
 [RszGenerate, RszAutoReadWrite]
@@ -569,19 +569,19 @@ public partial class EFXAttributePtPathTranslate : EFXAttribute
 {
 	public EFXAttributePtPathTranslate() : base(EfxAttributeType.PtPathTranslate) { }
 
-	public uint unkn1;
-	public uint unkn2;
-	public float unkn3;
+	public uint Flags;
+	public int PathTranslateType;
+	public float PathLength;
 	public int dataSize;
-	public float unkn4;
-	public float unkn5;
-	public float unkn6;
-	public float unkn7;
-	public float unkn8;
-	public float unkn9;
-	public float unkn10;
-	public float unkn11;
-	public float unkn12;
+	public float SpeedX;
+	public float SpeedY;
+	public float CoefX;
+	public float CoefY;
+	public float StartPointS;
+	public float StartPointR;
+	public float LocalPositionX;
+	public float LocalPositionY;
+	public float LocalPositionZ;
 	public Vector3 rotation;
 	public Vector3 scale;
 	[RszFixedSizeArray(nameof(dataSize))] public PtPathTranslateSubstruct[]? substruct2;
@@ -594,12 +594,12 @@ public partial class EFXAttributePtPathTranslate : EFXAttribute
     public struct PtPathTranslateSubstruct
     {
         public float unkn0;
-        public float unkn1;
-        public float unkn2;
-        public float unkn3;
-        public float unkn4;
-        public float unkn5;
-        public float unkn6;
+        public float Flags;
+        public int PathTranslateType;
+        public float PathLength;
+        public float SpeedX;
+        public float SpeedY;
+        public float CoefX;
     }
 }
 
@@ -611,12 +611,13 @@ public partial class EFXAttributePtPathTranslateExpression : EFXAttribute, IExpr
 
 	public EFXAttributePtPathTranslateExpression() : base(EfxAttributeType.PtPathTranslateExpression) { }
 
-	[RszClassInstance] public BitSet expressionBits = new BitSet(4);
+	// Slot names from REasy (https://github.com/seifhassine/REasy, MIT).
+	[RszClassInstance] public BitSet expressionBits = new BitSet(4) { BitNames = [ nameof(Speed), nameof(SpeedRange), nameof(Coef), nameof(CoefRange) ] };
 
-	public ExpressionAssignType Field1;
-	public ExpressionAssignType Field2;
-	public ExpressionAssignType Field3;
-	public ExpressionAssignType Field4;
+	public ExpressionAssignType Speed;
+	public ExpressionAssignType SpeedRange;
+	public ExpressionAssignType Coef;
+	public ExpressionAssignType CoefRange;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
 
@@ -626,7 +627,7 @@ public partial class EFXAttributePtLightningColliderAction : EFXAttribute
 	public EFXAttributePtLightningColliderAction() : base(EfxAttributeType.PtLightningColliderAction) { }
 
 	public uint Flags;
-	public float unkn2;
+	public float InvokeAlphaThreshold;
 	public uint unkn3;
 }
 
@@ -656,13 +657,13 @@ public partial class EFXAttributePtCollisionInfluence : EFXAttribute
 	}
 
 	public uint Flags;
-	public uint Unkn1;
-	public uint Unkn2;
-	public uint Unkn3;
-	public uint Unkn4;
-	public uint Unkn5;
-	public uint Unkn6;
-	public float Unkn7;
-	public uint Unkn8;
+	public int LayerHash;
+	public int MaskHash;
+	public int StartIntervalFrameS;
+	public int StartIntervalFrameR;
+	public int IntervalFrameS;
+	public int IntervalFrameR;
+	public float RadiusS;
+	public float RadiusR;
 	[RszFixedSizeArray] public PtCollisionInfluenceData[]? Data;
 }

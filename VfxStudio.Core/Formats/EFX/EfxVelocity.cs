@@ -118,8 +118,8 @@ public partial class EFXAttributeVelocity3DExpression : EFXAttribute, IExpressio
 	public EFXAttributeVelocity3DExpression() : base(EfxAttributeType.Velocity3DExpression) { }
 
     [RszVersion(EfxVersion.RE8, EndAt = nameof(range3))]
-	public uint rert_unkn0;
-	public uint rert_unkn1;
+	public int AxisType;
+	public int RotationOrder;
 	public Vector2 range1;
 	public Vector2 range2;
 	public Vector2 range3;
@@ -161,7 +161,7 @@ public partial class EFXAttributeAngularVelocity2D : EFXAttribute
 
 	// 名字取自 re4.exe 文本解析器（slot 18），文件偏移由原生标记实验（加载器 slot 5 → 构建器 slot 15）对上；
 	// 成对值的抽样方式没读，按 via.Range 声明。
-	public uint unkn0;
+	public uint Flags;
 	public via.Range Radius;
 	public via.Range AddRadius;
 	public float AddRadiusCoef;
@@ -224,10 +224,10 @@ public partial class EFXAttributePtVelocity2DClip : EFXAttribute
 {
 	public EFXAttributePtVelocity2DClip() : base(EfxAttributeType.PtVelocity2DClip) { }
 
-    public uint ukn0;
-    public float ukn1;
-    public float ukn2;
-    public uint ukn3;
+    public uint Flags;
+    public float UserData;
+    public float Loop;
+    public float MaxFrame;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.PtVelocity3D, EfxVersion.RE7, EfxVersion.RE2, EfxVersion.DMC5, EfxVersion.RE3, EfxVersion.RE8, EfxVersion.RERT, EfxVersion.RE4)]
@@ -259,7 +259,7 @@ public partial class EFXAttributePtAngularVelocity3D : EFXAttribute
 	public EFXAttributePtAngularVelocity3D() : base(EfxAttributeType.PtAngularVelocity3D) { }
 
 	// 0x04 起的字段名取自 MonsterHunterWilds.exe 文本解析器（vtable e104c40）；解析器不写第一个 dword。
-	public UndeterminedFieldType unkn1;
+	public UndeterminedFieldType Flags;
 	public float AddRadius;
 	public float AddRadiusCoef;
 	public float AddRotationAxisX;
@@ -278,13 +278,13 @@ public partial class EFXAttributePtAngularVelocity3DExpression : EFXAttribute, I
 	public EFXAttributePtAngularVelocity3DExpression() : base(EfxAttributeType.PtAngularVelocity3DExpression) { }
 
 	[RszClassInstance] public BitSet expressionBits = new BitSet(7);
-	public ExpressionAssignType unkn1;
-	public ExpressionAssignType unkn2;
-	public ExpressionAssignType unkn3;
-	public ExpressionAssignType unkn4;
-	public ExpressionAssignType unkn5;
-	public ExpressionAssignType unkn6;
-	public ExpressionAssignType unkn7;
+	public ExpressionAssignType AddRotationAxisX;
+	public ExpressionAssignType AddRotationAxisY;
+	public ExpressionAssignType AddRotationAxisZ;
+	public ExpressionAssignType AddRotationRate;
+	public ExpressionAssignType AddRotationCoef;
+	public ExpressionAssignType AddRadius;
+	public ExpressionAssignType AddRadiusCoef;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
 
@@ -307,12 +307,12 @@ public partial class EFXAttributePtAngularVelocity2DExpression : EFXAttribute
 {
 	public EFXAttributePtAngularVelocity2DExpression() : base(EfxAttributeType.PtAngularVelocity2DExpression) { }
 
-	public uint unkn1;
-	public uint unkn2;
-	public uint unkn3;
-	public uint unkn4;
-	public uint unkn5;
-	public uint unkn6;
-	public uint unkn7;
+	public uint EnableFlags;
+	public int RotationScaleRateX;
+	public int RotationScaleRateY;
+	public int RotationSpeed;
+	public int RotationSpeedCoef;
+	public int AddRadius;
+	public int AddRadiusCoef;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }

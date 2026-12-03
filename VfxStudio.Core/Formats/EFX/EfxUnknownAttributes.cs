@@ -1,3 +1,5 @@
+using ReeLib.Efx.Enums;
+using ReeLib.Efx.Structs.Common;
 using ReeLib.InternalAttributes;
 
 namespace ReeLib.Efx.Structs.Misc;
@@ -36,20 +38,54 @@ public abstract class EFXAttributeOpaqueUnknown : EFXAttribute
     }
 }
 
-[EfxStruct(EfxAttributeType.PtColorMixerClip, EfxVersion.MHWilds)]
-public sealed class EFXAttributePtColorMixerClip : EFXAttributeOpaqueUnknown
+// The three types below were opaque here until REasy (https://github.com/seifhassine/REasy, MIT) gave their layouts:
+// a standard clip, and two standard expressions whose slots are the host attribute's fields.
+
+[RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.PtColorMixerClip, EfxVersion.MHWilds)]
+public partial class EFXAttributePtColorMixerClip : EFXAttribute, IClipAttribute
 {
+    public EfxClipData Clip => clipData;
+    public BitSet ClipBits => clipBits;
+
     public EFXAttributePtColorMixerClip() : base(EfxAttributeType.PtColorMixerClip) { }
+
+    [RszClassInstance] public BitSet clipBits = new BitSet(32);
+    public int UserData;
+    [RszClassInstance] public EfxClipData clipData = new();
 }
 
-[EfxStruct(EfxAttributeType.FixRandomGeneratorExpression, EfxVersion.MHWilds)]
-public sealed class EFXAttributeFixRandomGeneratorExpression : EFXAttributeOpaqueUnknown
+[RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.FixRandomGeneratorExpression, EfxVersion.MHWilds)]
+public partial class EFXAttributeFixRandomGeneratorExpression : EFXAttribute, IExpressionAttribute
 {
+    public EFXExpressionList? Expression { get => expressions; set => expressions = value; }
+    public BitSet ExpressionBits => expressionBits;
+
     public EFXAttributeFixRandomGeneratorExpression() : base(EfxAttributeType.FixRandomGeneratorExpression) { }
+
+    [RszClassInstance] public BitSet expressionBits = new BitSet(8) { BitNames = [ nameof(RandomSeed0), nameof(RandomSeed1), nameof(RandomSeed2), nameof(RandomSeed3), nameof(RandomSeed4), nameof(RandomSeed5), nameof(RandomSeed6), nameof(RandomSeed7) ] };
+    public ExpressionAssignType RandomSeed0;
+    public ExpressionAssignType RandomSeed1;
+    public ExpressionAssignType RandomSeed2;
+    public ExpressionAssignType RandomSeed3;
+    public ExpressionAssignType RandomSeed4;
+    public ExpressionAssignType RandomSeed5;
+    public ExpressionAssignType RandomSeed6;
+    public ExpressionAssignType RandomSeed7;
+    [RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
 
-[EfxStruct(EfxAttributeType.FluidParticle2DSimulatorExpression, EfxVersion.MHWilds)]
-public sealed class EFXAttributeFluidParticle2DSimulatorExpression : EFXAttributeOpaqueUnknown
+[RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.FluidParticle2DSimulatorExpression, EfxVersion.MHWilds)]
+public partial class EFXAttributeFluidParticle2DSimulatorExpression : EFXAttribute, IExpressionAttribute
 {
+    public EFXExpressionList? Expression { get => expressions; set => expressions = value; }
+    public BitSet ExpressionBits => expressionBits;
+
     public EFXAttributeFluidParticle2DSimulatorExpression() : base(EfxAttributeType.FluidParticle2DSimulatorExpression) { }
+
+    [RszClassInstance] public BitSet expressionBits = new BitSet(4) { BitNames = [ nameof(WaterMinPosX), nameof(WaterMinPosZ), nameof(WaterMaxPosX), nameof(WaterMaxPosZ) ] };
+    public ExpressionAssignType WaterMinPosX;
+    public ExpressionAssignType WaterMinPosZ;
+    public ExpressionAssignType WaterMaxPosX;
+    public ExpressionAssignType WaterMaxPosZ;
+    [RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }

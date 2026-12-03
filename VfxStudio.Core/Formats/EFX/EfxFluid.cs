@@ -14,22 +14,22 @@ public partial class EFXAttributeFluidEmitter2D : ReeLib.Efx.EFXAttribute
 {
     public EFXAttributeFluidEmitter2D() : base(EfxAttributeType.FluidEmitter2D) { }
 
-    public uint unkn0;
+    public uint Flags;
     [RszVersion(EfxVersion.DD2)]
-    public uint dd2_unkn0;
-    public float unkn1;
-    public float unkn2;
-    public float unkn3;
-    public float unkn4;
-    public float unkn5;
-    public float unkn6;
-    public float unkn7;
-    [RszVersion(EfxVersion.RE8, EndAt = nameof(unkn9))]
-    public float unkn8;
-    public float unkn9;
-    [RszVersion(EfxVersion.DD2, EndAt = nameof(unkn11))]
-	public float unkn10;
-	public float unkn11;
+    public int EmitType;
+    public float Radius;
+    public float Length;
+    public float Density;
+    public float Force;
+    public float InnerForceRatio;
+    public float DensityJitter;
+    public float ForceJitter;
+    [RszVersion(EfxVersion.RE8, EndAt = nameof(Angle))]
+    public float ForceScale;
+    public float Angle;
+    [RszVersion(EfxVersion.DD2, EndAt = nameof(FadeAlphaSmoothness))]
+	public float FadeAlphaRadius;
+	public float FadeAlphaSmoothness;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.FluidEmitter2DExpression, EfxVersion.DD2)]
@@ -41,8 +41,8 @@ public partial class EFXAttributeFluidEmitter2DExpression : EFXAttribute, IExpre
 	public EFXAttributeFluidEmitter2DExpression() : base(EfxAttributeType.FluidEmitter2DExpression) { }
 
 	[RszClassInstance] public BitSet expressionBits = new BitSet(2);
-	public ExpressionAssignType unkn2;
-	public ExpressionAssignType unkn3;
+	public ExpressionAssignType ForceScale;
+	public ExpressionAssignType Angle;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
 
@@ -58,21 +58,21 @@ public partial class EFXAttributeFluidSimulator2D : ReeLib.Efx.EFXAttribute
     public byte unkn0_4;
     public uint unkn1;
     public uint unkn2;
-    public uint unkn3;
-    public uint unkn4;
+    public int VisualResolutionScale;
+    public int JacobiIterationCount;
 
-    public float unkn5;
-    public float unkn6;
+    public float SwirlCoefficient;
+    public float EdgeDropoff;
     public float PostEdgeDropoff;
-    public float unkn8;
+    public float TurbulenceScale;
 
     public uint unkn9;
     public uint unkn10;
     public uint unkn11;
     public uint unkn12;
 
-    public float unkn13;
-    public float unkn14;
+    public float TurbulencePlaySpeedS;
+    public float TurbulencePlaySpeedR;
     public float DensityColorMin;
     public float DensityColorMax;
     public float DensityAlphaMin;
@@ -82,15 +82,15 @@ public partial class EFXAttributeFluidSimulator2D : ReeLib.Efx.EFXAttribute
     public uint unkn20;
     public uint unkn21;
     public uint unkn22;
-    [RszVersion(EfxVersion.RE4, EndAt = nameof(re4_unkn2))]
-    public float re4_unkn1;
-    public float re4_unkn2;
+    [RszVersion(EfxVersion.RE4, EndAt = nameof(DensityPlaySpeedR))]
+    public float DensityPlaySpeedS;
+    public float DensityPlaySpeedR;
 
-    public float unkn1_23;
-    public float unkn1_24;
-    public float unkn1_25;
+    public float Dissipation;
+    public float SourceDensityScale;
+    public float SourceDensityRestoreSpeed;
     public float InternalInherit;
-    public float unkn1_27;
+    public float Buoyancy;
     // NOTE: the fields here seem to have gotten order swapped around past this point
     // TODO figure out correct re-ordering, match up names and read/write procedures
     [RszVersion(EfxVersion.RE8, EndAt = nameof(ProjectionAdjustment))]
@@ -108,38 +108,38 @@ public partial class EFXAttributeFluidSimulator2D : ReeLib.Efx.EFXAttribute
     public float unkn1_34_v1;
     [RszVersion(EfxVersion.DD2)] // else
     public uint unkn1_34_v2;
-    public float unkn1_35;
+    public float ProjectionPlaySpeedS;
 
-    [RszVersion(EfxVersion.RE4, EndAt = nameof(re4_unk2_10))]
-    public float re4_unk2_0;
-    public float re4_unk2_1;
-    public float re4_unk2_2;
-    public float re4_unk2_3;
+    [RszVersion(EfxVersion.RE4, EndAt = nameof(EmitterDensityMaskUVScale))]
+    public float ProjectionPlaySpeedR;
+    public float TurbulenceNoiseVScrollSpeed;
+    public float SourceDencityVScrollSpeed;
+    public float TurbulenceUVScale;
     public float re4_unk2_4;
     public float re4_unk2_5;
     public float re4_unk2_6;
     public float re4_unk2_7;
-    public float re4_unk2_8;
-    public float re4_unk2_9;
-    public float re4_unk2_10;
+    public float EmitterDensityMaskPlaySpeedS;
+    public float EmitterDensityMaskPlaySpeedR;
+    public float EmitterDensityMaskUVScale;
 
     [RszVersion("<", EfxVersion.DD2)]
-    public uint unkn1_36_v1;
+    public float EmitterDensityMaskVScroll;
     [RszVersion(EfxVersion.DD2)] // else
     public float unkn1_36_v2;
 
-    public float unkn1_37;
+    public float EmitterDensityMaskIntensity;
     public float unkn1_38;
     [RszVersion(EfxVersion.RE8)]
     public float unkn1_39_re8;
     [RszVersion("<", EfxVersion.RE8)] // else
     public int unkn1_39_re3;
-    public float unkn1_40;
+    public float VelocityLimit;
 
     [RszVersion("<", EfxVersion.RE4)]
     public float unkn1_41;
     [RszVersion(EfxVersion.RE8)]
-    public int unkn1_42_re8;
+    public int TraceSplitNumVel;
     [RszVersion("<", EfxVersion.RE8)] // else
     public float unkn1_42_re3;
 
@@ -149,13 +149,13 @@ public partial class EFXAttributeFluidSimulator2D : ReeLib.Efx.EFXAttribute
 
     [RszVersion("<", EfxVersion.RERT)]
     public UndeterminedFieldType unkn2_0;
-    [RszVersion("!=", EfxVersion.RE8, EndAt = nameof(unkn2_2))]
-    public uint unkn2_1;
-    public uint unkn2_2;
-    [RszVersion(EfxVersion.RE4, EndAt = nameof(re4_unk3_3))]
-    public float re4_unk3_1;
-    public float re4_unk3_2;
-    public uint re4_unk3_3;
+    [RszVersion("!=", EfxVersion.RE8, EndAt = nameof(MotionBlurIteration))]
+    public int TraceSplitNumDensity;
+    public int MotionBlurIteration;
+    [RszVersion(EfxVersion.RE4, EndAt = nameof(ColorMapRampKeyNum))]
+    public float MotionBlurScale;
+    public float MotionBlurThresholdUVSpeed;
+    public int ColorMapRampKeyNum;
 
     public uint extraByteCount;
     public uint path1Size;
@@ -172,9 +172,88 @@ public partial class EFXAttributeFluidSimulator2D : ReeLib.Efx.EFXAttribute
     public string? uvsPath5; // projection diffuse map
     [RszFixedSizeArray(nameof(extraByteCount))] public byte[]? extraBytes;
 
-    // may be an array - count in re4_unk3_3?
-    [RszVersion(EfxVersion.DD2), RszFixedSizeArray(nameof(re4_unk3_3))]
+    // may be an array - count in ColorMapRampKeyNum?
+    [RszVersion(EfxVersion.DD2), RszFixedSizeArray(nameof(ColorMapRampKeyNum))]
     public FloatWithColor[]? gradient;
+}
+
+/// <summary>FluidSimulator2D from MHWilds on. Layout and names follow REasy (resources/data/efx/items.json, EFX
+/// 5965310 family): the shared class above puts the Wilds fields one word early from GridResolution on, and reads
+/// the five path lengths as one block, which breaks as soon as a path is not empty. Here each path carries its own
+/// byte length, then come the child bytes and the colour-ramp keys.</summary>
+[RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.FluidSimulator2D, EfxVersion.MHWilds)]
+public partial class EFXAttributeFluidSimulator2DV2 : ReeLib.Efx.EFXAttribute
+{
+    public EFXAttributeFluidSimulator2DV2() : base(EfxAttributeType.FluidSimulator2D) { }
+
+    /// <summary>Bits 0–23: play order, vertical flip and horizontal flip (2 bits each) for the turbulence, density,
+    /// projection and emitter density mask sequences; 24 useObstacleVelocity, 25 movingVelocityToBoundary,
+    /// 26 ignoreObstacles, 27 continuousDensity, 28 useDensityColorMapRamp, 29 emitterFadeAlpha, 30 useColorMapAlpha.</summary>
+    public uint Flags;
+    /// <summary>Bit 0 useMacCormackAdvectionToElement, bit 1 useMacCormackAdvectionToVelocity.</summary>
+    public uint AdvectionFlags;
+    public via.RangeI GridResolution;
+    public int VisualResolutionScale;
+    public int JacobiIterationCount;
+    public float SwirlCoefficient;
+    public float EdgeDropoff;
+    public float PostEdgeDropoff;
+    public float TurbulenceScale;
+    public via.RangeI TurbulenceSequenceNo;
+    public via.RangeI TurbulencePatternNo;
+    public via.Range TurbulencePlaySpeed;
+    public float DensityColorMin;
+    public float DensityColorMax;
+    public float DensityAlphaMin;
+    public float DensityAlphaMax;
+    public via.RangeI DensitySequenceNo;
+    public via.RangeI DensityPatternNo;
+    public via.Range DensityPlaySpeed;
+    public float Dissipation;
+    public float SourceDensityScale;
+    public float SourceDensityRestoreSpeed;
+    public float InternalInherit;
+    public float Buoyancy;
+    public float FlowStrength;
+    public float ProjectionAdjustment;
+    public float ProjectionTimeScale;
+    public via.RangeI ProjectionSequenceNo;
+    public via.RangeI ProjectionPatternNo;
+    public via.Range ProjectionPlaySpeed;
+    public float ProjectionUVScale;
+    public float ProjectionVScroll;
+    public float TurbulenceNoiseVScrollSpeed;
+    public float SourceDencityVScrollSpeed;
+    public float TurbulenceUVScale;
+    public via.RangeI EmitterDensityMaskSequenceNo;
+    public via.RangeI EmitterDensityMaskPatternNo;
+    public via.Range EmitterDensityMaskPlaySpeed;
+    public float EmitterDensityMaskUVScale;
+    public float EmitterDensityMaskVScroll;
+    public float EmitterDensityMaskIntensity;
+    public via.RangeI EmitterDelayFrame;
+    public float VelocityLimit;
+    public int TraceSplitNumVel;
+    public int TraceSplitNumDensity;
+    public int MotionBlurIteration;
+    public float MotionBlurScale;
+    public float MotionBlurThresholdUVSpeed;
+
+    [RszInlineWString(ByteSize = true)] public string? TurbulenceNoisePath;
+    [RszInlineWString(ByteSize = true)] public string? SourceDensityPath;
+    [RszInlineWString(ByteSize = true)] public string? DensityColorMapPath;
+    [RszInlineWString(ByteSize = true)] public string? ProjectionDiffuseMapPath;
+    [RszInlineWString(ByteSize = true)] public string? EmitterDensityMaskPath;
+
+    public int childrenLength;
+    [RszFixedSizeArray(nameof(childrenLength))] public byte[]? Children;
+
+    public int ColorMapRampKeyNum;
+    /// <summary>Read only with Flags bit 28 (useDensityColorMapRamp).</summary>
+    [RszConditional("(Flags & (1u << 28)) != 0"), RszFixedSizeArray(nameof(ColorMapRampKeyNum))]
+    public FloatWithColor[]? ColorRampKeys;
+
+    public override string ToString() => DensityColorMapPath is { Length: > 0 } path ? path : type.ToString();
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.FluidParticle2DSimulator, EfxVersion.MHWilds)]
@@ -185,52 +264,52 @@ public partial class EFXAttributeFluidParticle2DSimulator : ReeLib.Efx.EFXAttrib
     // 命名字段取自 MonsterHunterWilds.exe 文本解析器（vtable e100240），文件偏移经构建器（slot 16）对上；
     // 加载器先读 168 字节定长段（Flags .. dataCount），其余字符串与数组另读。
     public uint Flags;
-    public uint unkn1;
-    public uint unkn2;
-    public uint unkn3;
-    public uint unkn4;
+    public int GridResolutionX;
+    public int GridResolutionY;
+    public int VisualResolutionScale;
+    public int JacobiIterationCount;
 
-    public float unkn5;
+    public float SwirlCoefficient;
     public float VortexelWindTransitionRate;
     public float VortexelWindTransitionThreshold;
     public float VortexelWindMaxSpeed;
 
-    public UndeterminedFieldType unkn9;
-    public UndeterminedFieldType unkn10;
-    public float unkn11;
+    public uint VortexelWindStartFrame;
+    public uint VortexelWindTransitionFrame;
+    public float EdgeDropoff;
     public float PostEdgeDropoff;
 
     public float DensityColorMin;
     public float DensityColorMax;
     public float DensityAlphaMin;
     public float DensityAlphaMax;
-    public float unkn17;
-    public float unkn18;
+    public float Dissipation;
+    public float SourceDensityDecayCoef;
 
-    public float unkn19;
+    public float SourceVelocityDecayCoef;
     public float SourceDensityScale;
     public float SourceVelocityScale;
-    public UndeterminedFieldType unkn22;
-    public float unkn23;
+    public float SourcePressureScale;
+    public float ParticleRangeScale;
     public float WaterVelocityScale;
 
     public float WaterVelocityAddRate;
-    public UndeterminedFieldType unkn26;
-    public UndeterminedFieldType unkn27;
-    public UndeterminedFieldType unkn28;
-    public UndeterminedFieldType unkn29;
-    public float unkn30;
-    public float unkn31;
-    public UndeterminedFieldType unkn32;
+    public float WaterMinPosX;
+    public float WaterMinPosZ;
+    public float WaterMaxPosX;
+    public float WaterMaxPosZ;
+    public float DepthCollisionZWidth;
+    public float VortexelCollisionZWidth;
+    public float VortexelCollisionZOffset;
     public float InternalInherit;
 
     public float Buoyancy;
-    public float unkn35;
-    public int unkn36;
-    public int unkn37;
-    public int unkn38;
-    public UndeterminedFieldType unkn39;
-    public UndeterminedFieldType unkn40;
+    public float VelocityLimit;
+    public int TraceSplitNumVel;
+    public int TraceSplitNumDensity;
+    public int MotionBlurIteration;
+    public float MotionBlurScale;
+    public float MotionBlurThresholdUVSpeed;
     public int dataCount;
     [RszInlineWString(ByteSize = true)] public string? str1;
     [RszInlineWString(ByteSize = true)] public string? str2;
@@ -272,9 +351,9 @@ public partial class EFXAttributeFluidParticleEmitterTarget : EFXAttribute
 	public EFXAttributeFluidParticleEmitterTarget() : base(EfxAttributeType.FluidParticleEmitterTarget) { }
 
 	public uint Flags;
-	public uint Unkn1;
-	public uint Unkn2;
-	public uint Unkn3;
-	public uint Unkn4;
+	public uint ResolutionX;
+	public uint ResolutionY;
+	public uint DensityResolutionX;
+	public uint DensityResolutionY;
 	[RszInlineWString(ByteSize = true)] public string? UserDataFilePath;
 }

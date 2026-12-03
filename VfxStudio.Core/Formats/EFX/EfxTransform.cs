@@ -18,61 +18,19 @@ public partial class EFXAttributeTransform2D : EFXAttribute
     public override string ToString() => $"Translate {LocalPosition} rotate {LocalRotation} scale {LocalScale}";
 }
 
+// A standard clip (REasy, https://github.com/seifhassine/REasy, MIT): flags, user data, then the clip data. It used
+// to be one corpus sample's bytes spelled out as fields.
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.Transform2DClip, EfxVersion.RERT)]
-public partial class EFXAttributeTransform2DClip : EFXAttribute
+public partial class EFXAttributeTransform2DClip : EFXAttribute, IClipAttribute
 {
+    public EfxClipData Clip => clipData;
+    public BitSet ClipBits => clipBits;
+
 	public EFXAttributeTransform2DClip() : base(EfxAttributeType.Transform2DClip) { }
 
-    public uint ukn0;
-    public uint ukn1;
-    public uint ukn2;
-    public uint ukn3;
-    public uint ukn4;
-    public uint ukn5_0;
-    public uint ukn5_1;
-    public uint ukn5_2;
-    public uint ukn5_3;
-    public uint ukn5_4;
-    public uint ukn5_5;
-    public uint ukn5_6;
-    public uint ukn5_7;
-    public uint ukn5_8;
-    public uint ukn5_9;
-    public uint ukn5_10;
-    public uint ukn5_11;
-    public uint ukn5_12;
-    public uint ukn5_13;
-    public uint ukn5_14;
-    public uint ukn5_15;
-    public uint ukn5_16;
-    public uint ukn5_17;
-    public uint ukn5_18;
-    public uint ukn5_19;
-    public uint ukn5_20;
-    public uint ukn5_21;
-    public uint ukn5_22;
-    public uint ukn5_23;
-    public uint ukn5_24;
-    public uint ukn5_25;
-    public uint ukn5_26;
-    public uint ukn5_27;
-    public uint ukn5_28;
-    public uint ukn5_29;
-    public uint ukn5_30;
-    public uint ukn5_31;
-    public uint ukn5_32;
-    public uint ukn5_33;
-    public byte ukn6;
-    public uint ukn7_0;
-    public uint ukn7_1;
-    public uint ukn7_2;
-    public uint ukn7_3;
-    public uint ukn7_4;
-    public uint ukn7_5;
-    public uint ukn7_6;
-    public byte ukn8_0;
-    public byte ukn8_1;
-    public uint ukn9;
+	[RszClassInstance] public BitSet clipBits = new BitSet(32);
+    public int UserData;
+	[RszClassInstance] public EfxClipData clipData = new();
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.Transform2DExpression, EfxVersion.RE2, EfxVersion.RERT, EfxVersion.RE4)]

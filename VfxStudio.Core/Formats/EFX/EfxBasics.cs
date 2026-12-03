@@ -67,7 +67,7 @@ public partial class EFXAttributeSpawn : EFXAttribute
 	[RszVersion("<", EfxVersion.DD2, EndAt = nameof(re4_unkn6))]
 	public uint re4_unkn6;
     */
-    [RszVersion(EfxVersion.MHWilds)] public byte mhws_unkn_toggle;
+    [RszVersion(EfxVersion.MHWilds)] public byte IgnoreParentExternParameters;
 
     public override string ToString() => $"Count = {SpawnNum}";
 }
@@ -131,16 +131,16 @@ public partial class EFXAttributeParentOptionsExpression : EFXAttribute, IExpres
 	public EFXAttributeParentOptionsExpression() : base(EfxAttributeType.ParentOptionsExpression) { }
 
 	[RszClassInstance] public BitSet expressionBits = new BitSet(8);
-    public ExpressionAssignType unkn1_1;
-    public ExpressionAssignType unkn1_2;
-    public ExpressionAssignType unkn1_3;
-    public ExpressionAssignType unkn1_4;
-    public ExpressionAssignType unkn1_5;
-    public ExpressionAssignType unkn1_6;
-    public ExpressionAssignType unkn1_7;
+    public ExpressionAssignType ConstInheriteRate;
+    public ExpressionAssignType ConstInheriteRateRange;
+    public ExpressionAssignType MinConstFrame;
+    public ExpressionAssignType MaxConstFrame;
+    public ExpressionAssignType MinConstReleaseFrame;
+    public ExpressionAssignType MaxConstReleaseFrame;
+    public ExpressionAssignType ConstInheriteReleaseRate;
 
 	[RszVersion(EfxVersion.MHWilds)]
-    public ExpressionAssignType unkn1_8;
+    public ExpressionAssignType JointName;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
 
@@ -239,7 +239,7 @@ public partial class EFXAttributeTextureUnit : EFXAttribute
 {
 	public EFXAttributeTextureUnit() : base(EfxAttributeType.TextureUnit) { }
 
-	public uint unkn1;
+	public uint Attribute;
 	[RszClassInstance] public TextureUnitData? texUnit1;
 	[RszClassInstance] public TextureUnitData? texUnit2;
 	[RszClassInstance] public TextureUnitData? texUnit3;
@@ -412,7 +412,7 @@ public partial class EFXAttributeShaderSettings : EFXAttribute
 	public float DensityMax;
 	public float DensityMin;
 	// 只用位 0，写入发射器标志位 13；读取方未知。
-	public uint unkn13;
+	public int LifeDecayType;
 	// 无引擎名（旧名 unkn14）：0 = 不用散射参数。
 	public uint ScatteringMode;
 	// 受光块（旧名 unkn15、unkn16、unkn17）。BackfaceLightRatio 运行时 ×8。
@@ -448,7 +448,7 @@ public partial class EFXAttributeShaderSettings : EFXAttribute
 	public uint toggle_re4;
 	// MHWilds：exe 构建器不读这个字。
     [RszVersion(EfxVersion.DD2)]
-	public float dd2_unkn1;
+	public float Detonemap;
 	// 着色器 detonemapRate：粒子颜色绕过色调映射的比例（旧名 ColorBrightness，**不是亮度**）。RE4 只在 toggle_re4 = 1
 	// 且 BlendType 为 0、1 时读；BlendType 2–4 打开 toggle_re4 后直接全量绕过。
     [RszVersion(EfxVersion.RE2)]
@@ -480,7 +480,7 @@ public partial class EFXAttributeShaderSettings : EFXAttribute
 	// 0 = 不写；1、3 = 每次更新刷新；2、4 = 只在出生时写；3、4 另用 EmitterShape3D 的轴校正方向。
 	// MHWilds 也上传这个 dword，四档算法是否与 RE4 相同未读。
     [RszVersion(EfxVersion.RE8)]
-	public uint unkn24;
+	public int NormalFromEmitter;
 
 	// 可变速率着色（旧名 unkn25..29）：只用低 3 位，0–6 = 1×1、1×2、2×1、2×2、2×4、4×2、4×4（引擎编号，
 	// 不是 D3D12_SHADING_RATE 的编码），7 = 默认；文件写 255。
@@ -491,10 +491,10 @@ public partial class EFXAttributeShaderSettings : EFXAttribute
 	public uint ZPrepassShadingRate;
 	public uint StochasticShadingRate;
 
-	// MHWilds：mhws_unkn1 / 2 exe 构建器不读。ShadingRates 把五个 *ShadingRate 打包进一个 u16：从低位起每 3 位依次是
+	// MHWilds：ParticleDirectLightingCoef / 2 exe 构建器不读。ShadingRates 把五个 *ShadingRate 打包进一个 u16：从低位起每 3 位依次是
 	// Particle、Lighting、Shadow、ZPrepass、Stochastic，编号同上，7 = 默认。0x7fff = 全部默认，0x7ffb = Particle 2×2。
-	[RszVersion(EfxVersion.MHWilds, EndAt = nameof(ShadingRates))] public float mhws_unkn1;
-	public float mhws_unkn2;
+	[RszVersion(EfxVersion.MHWilds, EndAt = nameof(ShadingRates))] public float ParticleDirectLightingCoef;
+	public float ParticleIndirectLightingCoef;
 	public short ShadingRates;
 }
 
@@ -517,20 +517,24 @@ public partial class EFXAttributeShaderSettingsExpression : ReeLib.Efx.EFXAttrib
 		// [8] = nameof(scaleY),
 		// [9] = nameof(scaleZ),
 	} };
-    public ExpressionAssignType ukn1;
-    [RszVersion(EfxVersion.RE8, EndAt = nameof(ukn7))]
-    public ExpressionAssignType ukn2;
-    public ExpressionAssignType ukn3;
-    public ExpressionAssignType ukn4;
-    public ExpressionAssignType ukn5;
-    public ExpressionAssignType ukn6;
-    public ExpressionAssignType ukn7;
-    [RszVersion(EfxVersion.DD2, EndAt = nameof(ukn12))]
-    public ExpressionAssignType ukn8;
-    public ExpressionAssignType ukn9;
-    public ExpressionAssignType ukn10;
-    public ExpressionAssignType ukn11;
-    public ExpressionAssignType ukn12;
+    // Slots per version from REasy (https://github.com/seifhassine/REasy, MIT): RE8/RERT 7, SF6/RE4 11, MHWilds 12.
+    // DD2 (not in REasy) keeps the 12 it had here.
+    public ExpressionAssignType SoftParticleDist;
+    [RszVersion(EfxVersion.RE8, EndAt = nameof(BackfaceLightRatio))]
+    public ExpressionAssignType AlphaCoverage;
+    public ExpressionAssignType LightShadowRatio;
+    public ExpressionAssignType BackfaceLightRatio;
+    [RszVersion(EfxVersion.SF6, EndAt = nameof(LightingOffsetZ))]
+    public ExpressionAssignType LightingGrayscaleRatio;
+    public ExpressionAssignType LightingOffsetX;
+    public ExpressionAssignType LightingOffsetY;
+    public ExpressionAssignType LightingOffsetZ;
+    [RszVersion(EfxVersion.DD2)]
+    public ExpressionAssignType LightingVelocityOffset;
+    [RszVersion(EfxVersion.RE8, EndAt = nameof(StencilTarget))]
+    public ExpressionAssignType DistanceBias;
+    public ExpressionAssignType PriorityBias;
+    public ExpressionAssignType StencilTarget;
 
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
@@ -616,7 +620,7 @@ public partial class EFXAttributeRenderTarget : EFXAttribute
 {
 	public EFXAttributeRenderTarget() : base(EfxAttributeType.RenderTarget) { }
 
-	public uint unkn_toggle;
+	public uint Flags;
 	[RszInlineWString(ByteSize = true)] public string? rtexPath;
 
     public override string ToString() => $"RenderTarget: {rtexPath}";

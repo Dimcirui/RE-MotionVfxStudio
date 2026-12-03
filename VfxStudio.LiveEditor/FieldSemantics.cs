@@ -61,10 +61,39 @@ public static class FieldSemantics
             (bool?)o["nonZero"], List(o["any"]), List(o["all"]), (string?)o["why"]);
     }
 
+    /// <summary>FieldSemantics.re4.json (read from re4.exe), then FieldSemantics.reasy.json (REasy's bit names and
+    /// enum values) for what the first leaves empty: help, bits, and bit groups at shifts it does not describe.</summary>
     private static Dictionary<string, Dictionary<string, FieldSemantic>> Load()
     {
-        using var stream = typeof(FieldSemantics).Assembly.GetManifestResourceStream("VfxStudio.LiveEditor.FieldSemantics.re4.json")
-            ?? throw new InvalidOperationException("FieldSemantics.re4.json is not embedded.");
+        var table = Read("FieldSemantics.re4.json");
+        foreach (var (type, extra) in Read("FieldSemantics.reasy.json"))
+        {
+            if (!table.TryGetValue(type, out var fields)) table[type] = fields = new(StringComparer.Ordinal);
+            foreach (var (path, add) in extra)
+                fields[path] = fields.TryGetValue(path, out var own) ? Merge(own, add) : add;
+        }
+        return table;
+    }
+
+    private static FieldSemantic Merge(FieldSemantic own, FieldSemantic add)
+    {
+        var bits = own.Bits;
+        if (bits == null) bits = add.Bits;
+        else if (add.Bits != null)
+        {
+            uint taken = bits.Groups.Aggregate(0u, (m, g) => m | Mask(g));
+            var more = add.Bits.Groups.Where(g => (Mask(g) & taken) == 0).ToArray();
+            if (more.Length > 0) bits = bits with { Groups = [.. bits.Groups, .. more] };
+        }
+        return own with { Help = own.Help ?? add.Help, Bits = bits };
+    }
+
+    private static uint Mask(FieldBitGroup g) => (g.Width >= 32 ? uint.MaxValue : (1u << g.Width) - 1) << g.Shift;
+
+    private static Dictionary<string, Dictionary<string, FieldSemantic>> Read(string file)
+    {
+        using var stream = typeof(FieldSemantics).Assembly.GetManifestResourceStream("VfxStudio.LiveEditor." + file)
+            ?? throw new InvalidOperationException(file + " is not embedded.");
         var root = JsonNode.Parse(stream)!.AsObject();
         var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
         var shared = (root["bitSets"] as JsonObject ?? []).ToDictionary(p => p.Key, p => p.Value!.Deserialize<FieldBits>(options)!);

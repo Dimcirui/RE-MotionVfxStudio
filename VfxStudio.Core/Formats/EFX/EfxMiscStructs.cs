@@ -20,20 +20,38 @@ public partial class EFXAttributeDepthOperator : ReeLib.Efx.EFXAttribute
 
     // 名字取自 re4.exe 文本解析器（slot 18），文件偏移由原生标记实验（加载器 slot 5 → 构建器 slot 15）对上；
     // 成对值的抽样方式没读，按 via.Range 声明。
-    public uint unkn0;
+    public uint Attribute;
     public float Distance;      // 解析器里 FrontDistance、StickDistance 写同一个位置
     public float YNormalRange;  // 度；构建器换算后写入（BackDistance 与它同位）
+    // ReserveEmitOnSurface, TimeStuck: names from REasy (https://github.com/seifhassine/REasy, MIT).
     [RszVersion(EfxVersion.RE8)]
-    public float unkn3;
+    public float ReserveEmitOnSurface;
 
     [RszVersion(EfxVersion.RE4, EndAt = nameof(DripSpeedCoef))]
-    public float unkn4;
-    public UndeterminedFieldType unkn5;
-    [RszVersion(EfxVersion.MHWilds)] public float mhws_unkn1;
+    public via.Range TimeStuck;
     public via.Range DripSpeed;
     public via.Range DripLength;
-    public float DripThreshold;
-    [RszVersion(EfxVersion.MHWilds)] public UndeterminedFieldType mhws_unkn2;
+    public float DripThreshold;  // REasy: parameters4
+    public via.Range DripSpeedCoef;
+}
+
+/// <summary>MHWilds and later. Layout and names from REasy (https://github.com/seifhassine/REasy, MIT): front and back
+/// distance and the bounce rate come before Distance, and TimeStuck moved behind Parameter4.</summary>
+[RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.DepthOperator, EfxVersion.MHWilds)]
+public partial class EFXAttributeDepthOperatorV2 : ReeLib.Efx.EFXAttribute
+{
+    public EFXAttributeDepthOperatorV2() : base(EfxAttributeType.DepthOperator) { }
+
+    public uint Attribute;
+    public float FrontDistance;
+    public float BackDistance;
+    public float BounceRate;
+    public float Distance;
+    public float YNormalRange;
+    public float Parameter4;
+    public via.Range TimeStuck;
+    public via.Range DripSpeed;
+    public via.Range DripLength;
     public via.Range DripSpeedCoef;
 }
 
@@ -73,11 +91,11 @@ public partial class EFXAttributeDistortionExpression : EFXAttribute, IExpressio
 	public EFXAttributeDistortionExpression() : base(EfxAttributeType.DistortionExpression) { }
 
 	[RszClassInstance] public BitSet expressionBits = new BitSet(5);
-	public ExpressionAssignType unkn1;
-	public ExpressionAssignType unkn2;
-	public ExpressionAssignType unkn3;
-	public ExpressionAssignType unkn4;
-	public ExpressionAssignType unkn5;
+	public ExpressionAssignType Influence;
+	public ExpressionAssignType SpecularPower;
+	public ExpressionAssignType SpecularIntensity;
+	public ExpressionAssignType SpecularColor;
+	public ExpressionAssignType SpecularAlpha;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
 
@@ -141,24 +159,24 @@ public partial class EFXAttributeProceduralDistortionExpression : EFXAttribute, 
 	public EFXAttributeProceduralDistortionExpression() : base(EfxAttributeType.ProceduralDistortionExpression) { }
 
 	[RszClassInstance] public BitSet expressionBits = new BitSet(18);
-	public ExpressionAssignType unkn1;
-	public ExpressionAssignType unkn2;
-	public ExpressionAssignType unkn3;
-	public ExpressionAssignType unkn4;
-	public ExpressionAssignType unkn5;
-	public ExpressionAssignType unkn6;
-	public ExpressionAssignType unkn7;
-	public ExpressionAssignType unkn8;
-	public ExpressionAssignType unkn9;
-	public ExpressionAssignType unkn10;
-	public ExpressionAssignType unkn11;
-	public ExpressionAssignType unkn12;
-	public ExpressionAssignType unkn13;
-	public ExpressionAssignType unkn14;
-	public ExpressionAssignType unkn15;
-	public ExpressionAssignType unkn16;
-	public ExpressionAssignType unkn17;
-	public ExpressionAssignType unkn18;
+	public ExpressionAssignType UScale;
+	public ExpressionAssignType VScale;
+	public ExpressionAssignType VerticalFrequency;
+	public ExpressionAssignType VerticalAmplitude;
+	public ExpressionAssignType VerticalTimer;
+	public ExpressionAssignType HorizontalFrequency;
+	public ExpressionAssignType HorizontalAmplitude;
+	public ExpressionAssignType HorizontalTimer;
+	public ExpressionAssignType SpinMax;
+	public ExpressionAssignType SpinTimer;
+	public ExpressionAssignType SpinTimerCoef;
+	public ExpressionAssignType RadialOscillationFrequency;
+	public ExpressionAssignType RadialOscillationAmplitude;
+	public ExpressionAssignType RadialOscillationFrequencyNoiseFrequency;
+	public ExpressionAssignType RadialOscillationFrequencyNoiseAmplitude;
+	public ExpressionAssignType RadialOscillationAmplitudeNoiseFrequency;
+	public ExpressionAssignType RadialOscillationAmplitudeNoiseAmplitude;
+	public ExpressionAssignType RadialOscillationTimer;
 
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
@@ -245,44 +263,24 @@ public partial class EFXAttributeFixRandomGenerator : EFXAttribute
 	public int tableSelectionGroup;//This value may be incorrect for older games, could be in a different spot
 }
 
-[RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.EffectShader, EfxVersion.DD2)]
+/// <summary>Layout from REasy (https://github.com/seifhassine/REasy, MIT): three tables of shader variant hashes
+/// (default, stereo, stereo with FSR), 7 entries each up to DD2, 8 in MHWilds and 10 after it; DD2 and later put
+/// the shader name hash and four group ids first.</summary>
+[RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.EffectShader, EfxVersion.SF6, EfxVersion.DD2)]
 public partial class EFXAttributeEffectOptimizeShader : EFXAttribute
 {
 	public EFXAttributeEffectOptimizeShader() : base(EfxAttributeType.EffectShader) { }
 
-	public uint unknShaderCRCHash0;
-	public uint unknShaderCRCHash1;
-	public uint unknShaderCRCHash2;
-    public uint unknShaderCRCHash3;
-    public uint unknShaderCRCHash4;
-    public uint unknShaderCRCHash5;
-    public UndeterminedFieldType unkn3;
-
-    public uint unknShaderCRCHash6;
-    public uint unknShaderCRCHash7;
-    public uint unknShaderCRCHash8;
-    public uint unknShaderCRCHash9;
-    public uint unknShaderCRCHash10;
-    public uint unknShaderCRCHash11;
-    public UndeterminedFieldType unkn10;
-
-    public uint unknShaderCRCHash12;
-    public uint unknShaderCRCHash13;
-    public uint unknShaderCRCHash14;
-    public uint unknShaderCRCHash15;
-    public uint unknShaderCRCHash16;
-    public uint unknShaderCRCHash17;
-    public UndeterminedFieldType unkn18;
-
-	[RszVersion(EfxVersion.MHWilds, EndAt = nameof(unknShaderCRCHash20))]
-    public uint unknShaderCRCHash18;
-    public uint unknShaderCRCHash19;
-    public uint unknShaderCRCHash20;
-
-    public uint unknShaderCRCHash21;
-    public ByteSet unkn20;
+	[RszVersion(EfxVersion.DD2, EndAt = nameof(GroupIds))]
+	public uint ShaderNameHash;
+	public ByteSet GroupIds;
+	[RszFixedSizeArray(nameof(HashTableLength))] public uint[]? DefaultHashes;
+	[RszFixedSizeArray(nameof(HashTableLength))] public uint[]? StereoHashes;
+	[RszFixedSizeArray(nameof(HashTableLength))] public uint[]? StereoFsrHashes;
 
 	[RszInlineWString(ByteSize = true)] public string? shaderPath;
+
+	private int HashTableLength => Version > EfxVersion.MHWilds ? 10 : Version == EfxVersion.MHWilds ? 8 : 7;
 
     public override string ToString() => !string.IsNullOrEmpty(shaderPath) ? shaderPath : type.ToString();
 }
@@ -354,8 +352,8 @@ public partial class EFXAttributeAttractor : EFXAttribute, IBoneRelationAttribut
 	// 详见 docs/PITFALLS.md #29、model.is_static_birand_node()。
 	public float ForceBiRand;
 	// 原 ReversalDistance.r，语义未知——"ReversalDistance" 这个分组名已经证明是错的，这个
-	// float 自己也不属于任何一对，先不强行归类，占位 unkn1。
-	public float unkn1;
+	// float 自己也不属于任何一对，先不强行归类，占位 ReversalForceScale。
+	public float ReversalForceScale;
 	public float ForceResist;
 
 	[RszVersion(EfxVersion.MHWilds, EndAt = nameof(ShapeRotation))]
@@ -367,7 +365,7 @@ public partial class EFXAttributeAttractor : EFXAttribute, IBoneRelationAttribut
 	// 老字段 ForceResist 实测全语料 1104/1105 恒为 0（已废弃），这个字段接管了它的角色，
 	// 故按其真实作用重命名为 ForceResistWilds；unknWild10 语义仍未知，字段名不动。
 	public float ForceResistWilds;
-	public UndeterminedFieldType unknWild2;
+	public float ReversalDistanceRandom;
 
 	// MHWs-EFX-Editor 本地补丁：原 unknWild3 是一个 via.Range，但 `.s`/`.r` 是两个互不相关的
 	// 独立量，不是 Static/Random 一对，拆成两个 float——**声明顺序必须保持 s 在前、r 在后**
@@ -449,7 +447,7 @@ public partial class EFXAttributeAttractorExpression : EFXAttribute, IExpression
 	public EFXAttributeAttractorExpression() : base(EfxAttributeType.AttractorExpression) { }
 
 	// re4.exe 槽位（A 类：引擎没有槽位名，按 applier 写回的宿主字段命名，bit i = 槽位 i）。运算 = op(文件原值, 表达式)，每帧重算；宿主模式 2 用 AttractPosition 槽，模式 0 用 AttractOffset 槽。
-	[RszClassInstance] public BitSet expressionBits = new BitSet(11) { BitNames = [ nameof(AttractPositionX), nameof(AttractPositionY), nameof(AttractPositionZ), nameof(AttractOffsetX), nameof(AttractOffsetY), nameof(AttractOffsetZ), nameof(ForceScale), nameof(ReversalForceScale), nameof(ReversalDistance), nameof(ForceResist), nameof(unkn11_Wilds) ] };
+	[RszClassInstance] public BitSet expressionBits = new BitSet(11) { BitNames = [ nameof(AttractPositionX), nameof(AttractPositionY), nameof(AttractPositionZ), nameof(AttractOffsetX), nameof(AttractOffsetY), nameof(AttractOffsetZ), nameof(ForceScale), nameof(ReversalForceScale), nameof(ReversalDistance), nameof(ForceResist), nameof(InfluenceRadius) ] };
 	public ExpressionAssignType AttractPositionX;
 	public ExpressionAssignType AttractPositionY;
 	public ExpressionAssignType AttractPositionZ;
@@ -462,7 +460,7 @@ public partial class EFXAttributeAttractorExpression : EFXAttribute, IExpression
 	public ExpressionAssignType ForceResist;
 
 	[RszVersion(EfxVersion.MHWilds)]
-	public ExpressionAssignType unkn11_Wilds;
+	public ExpressionAssignType InfluenceRadius;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
 
@@ -527,7 +525,7 @@ public partial class EFXAttributeDrawOverlay : EFXAttribute
 	public uint CameraID;
 
 	[RszVersion(EfxVersion.MHWilds)]
-	public UndeterminedFieldType UnknWilds;
+	public int RenderTargetID;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.EmitMask, EfxVersion.RE4)]
@@ -650,9 +648,10 @@ public partial class EFXAttributeVanishArea3D : EFXAttribute, IBoneRelationAttri
 	public EFXAttributeVanishArea3D() : base(EfxAttributeType.VanishArea3D) { }
 
 	public uint Flags;
-    [RszVersion(EfxVersion.MHWilds)]
-    public Vector3 wilds_unkn0;
     public Vector3 AreaPosition;
+    // MHWilds：REasy 名 areaOffset（https://github.com/seifhassine/REasy，MIT）。
+    [RszVersion(EfxVersion.MHWilds)]
+    public Vector3 AreaOffset;
     public Vector3 AreaScale;
     public Vector3 AreaAngle;
 	public via.Range VanishFrame;
@@ -765,27 +764,27 @@ public partial class EFXAttributeRgbCommonExpression : EFXAttribute, IExpression
 		[10] = "Alpha2",
 	} };
 	public ExpressionAssignType particleColor;
-	public ExpressionAssignType unkn2;
+	public ExpressionAssignType GreenChAlpha;
 	public ExpressionAssignType colorIntensityGreen;
 	public ExpressionAssignType colorSaturate;
-	public ExpressionAssignType unkn5;
+	public ExpressionAssignType GreenChCurve;
 	public ExpressionAssignType particleColor2;
-	public ExpressionAssignType unkn7;
+	public ExpressionAssignType RedChAlpha;
 	public ExpressionAssignType colorIntensityRed;
 	public ExpressionAssignType alpha1;
 	public ExpressionAssignType alpha2;
-	public ExpressionAssignType unkn11;
-	public ExpressionAssignType unkn12;
-	public ExpressionAssignType unkn13;
-	public ExpressionAssignType unkn14;
-	public ExpressionAssignType unkn15;
-	public ExpressionAssignType unkn16;
-	public ExpressionAssignType unkn17;
-	public ExpressionAssignType unkn18;
-	public ExpressionAssignType unkn19;
-	public ExpressionAssignType unkn20;
-	public ExpressionAssignType unkn21;
-	public ExpressionAssignType unkn22;
+	public ExpressionAssignType GreenChAppearFrameMin;
+	public ExpressionAssignType GreenChAppearFrameMax;
+	public ExpressionAssignType GreenChKeepFrameMin;
+	public ExpressionAssignType GreenChKeepFrameMax;
+	public ExpressionAssignType GreenChVanishFrameMin;
+	public ExpressionAssignType GreenChVanishFrameMax;
+	public ExpressionAssignType RedChAppearFrameMin;
+	public ExpressionAssignType RedChAppearFrameMax;
+	public ExpressionAssignType RedChKeepFrameMin;
+	public ExpressionAssignType RedChKeepFrameMax;
+	public ExpressionAssignType RedChVanishFrameMin;
+	public ExpressionAssignType RedChVanishFrameMax;
 
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
@@ -800,9 +799,10 @@ public partial class EFXAttributeRgbWater : EFXAttribute
     // rgb = (SpecularColor·R·SpecularIntensity + SheetColor·mix·SheetIntensity)/255（加法，不乘生命）；
     // alpha = saturate(A·Alpha·(SheetColor.a·sheetLife·mix + SpecularColor.a·specLife·R)/255)。总是受光，没有 Lighting 开关。
     public via.Color SpecularColor;
-    [RszVersion(EfxVersion.MHWilds)]
-    public float mhws_unkn;
     public float SpecularIntensity;
+    // MHWilds：REasy 名 specularCurve（https://github.com/seifhassine/REasy，MIT）。
+    [RszVersion(EfxVersion.MHWilds)]
+    public float SpecularCurve;
 
 	public via.Color SheetColor;
 	public float SheetIntensity;
@@ -847,32 +847,32 @@ public partial class EFXAttributeRgbWaterExpression : EFXAttribute, IExpressionA
 		[10] = "Alpha2",
 	} };
 	public ExpressionAssignType particleColor;
-	public ExpressionAssignType unkn2;
+	public ExpressionAssignType SpecularAlpha;
 	public ExpressionAssignType colorIntensityGreen;
 	public ExpressionAssignType colorSaturate;
-	public ExpressionAssignType unkn5;
+	public ExpressionAssignType SheetColor;
 	public ExpressionAssignType particleColor2;
-	public ExpressionAssignType unkn7;
+	public ExpressionAssignType SheetIntensity;
 	public ExpressionAssignType colorIntensityRed;
 	public ExpressionAssignType alpha1;
 	public ExpressionAssignType alpha2;
-	public ExpressionAssignType unkn11;
-	public ExpressionAssignType unkn12;
-	public ExpressionAssignType unkn13;
-	public ExpressionAssignType unkn14;
-	public ExpressionAssignType unkn15;
-	public ExpressionAssignType unkn16;
-	public ExpressionAssignType unkn17;
-	public ExpressionAssignType unkn18;
-	public ExpressionAssignType unkn19;
-	public ExpressionAssignType unkn20;
-	public ExpressionAssignType unkn21;
-	public ExpressionAssignType unkn22;
-	public ExpressionAssignType unkn23;
-	public ExpressionAssignType unkn24;
-	public ExpressionAssignType unkn25;
-	public ExpressionAssignType unkn26;
-	public ExpressionAssignType unkn27;
+	public ExpressionAssignType SpecularAppearFrameMax;
+	public ExpressionAssignType SpecularKeepFrameMin;
+	public ExpressionAssignType SpecularKeepFrameMax;
+	public ExpressionAssignType SpecularVanishFrameMin;
+	public ExpressionAssignType SpecularVanishFrameMax;
+	public ExpressionAssignType SheetAppearFrameMin;
+	public ExpressionAssignType SheetAppearFrameMax;
+	public ExpressionAssignType SheetKeepFrameMin;
+	public ExpressionAssignType SheetKeepFrameMax;
+	public ExpressionAssignType SheetVanishFrameMin;
+	public ExpressionAssignType SheetVanishFrameMax;
+	public ExpressionAssignType GtoBAppearFrameMin;
+	public ExpressionAssignType GtoBAppearFrameMax;
+	public ExpressionAssignType GtoBKeepFrameMin;
+	public ExpressionAssignType GtoBKeepFrameMax;
+	public ExpressionAssignType GtoBVanishFrameMin;
+	public ExpressionAssignType GtoBVanishFrameMax;
 
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
@@ -913,13 +913,13 @@ public partial class EFXAttributeDestinationCSV : EFXAttribute
 {
 	public EFXAttributeDestinationCSV() : base(EfxAttributeType.DestinationCSV) { }
 
-	public uint unkn1;
-	public UndeterminedFieldType unkn2;
-	public UndeterminedFieldType unkn3;
-	public uint unkn4;
-	public UndeterminedFieldType unkn5;
-	public UndeterminedFieldType unkn6;
-	public UndeterminedFieldType unkn7;
+	public uint Data;
+	public int TableRangeS;
+	public int TableRangeR;
+	public int InterpolateFrameS;
+	public int InterpolateFrameR;
+	public int InterpolateDelayFrameS;
+	public int InterpolateDelayFrameR;
 	[RszInlineWString(ByteSize = true)] public string? efcsvPath;
 	[RszInlineWString(ByteSize = true)] public string? unknPath2;
 	[RszInlineWString(ByteSize = true)] public string? unknPath3;
@@ -945,7 +945,7 @@ public partial class EFXAttributeTerrainSnap : EFXAttribute
     public via.Range FinishParticleAngleFrame;
     public float KillParticleHeight;
 	[RszVersionExact(EfxVersion.MHWilds)]
-	public byte uknByte;
+	public byte KillOnSnapFailure;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.Trigger, EfxVersion.DD2)]
@@ -953,9 +953,9 @@ public partial class EFXAttributeTrigger : EFXAttribute
 {
 	public EFXAttributeTrigger() : base(EfxAttributeType.Trigger) { }
 
-	public uint unkn1;
-	public UndeterminedFieldType unkn2;
-	public float unkn3;
+	public uint Flags;
+	public uint MaxTriggerNum;
+	public float SpeedThreshold;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.DrawSubscene, EfxVersion.MHWilds)]
@@ -988,8 +988,8 @@ public partial class EFXAttributeListener : EFXAttribute
 {
 	public EFXAttributeListener() : base(EfxAttributeType.Listener) { }
 
-	public uint Unkn1;
-	public uint Unkn2;
+	public uint Flags;
+	public int EmitterIndex;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.Layout, EfxVersion.MHWilds)]
@@ -999,7 +999,7 @@ public partial class EFXAttributeLayout : EFXAttribute
 
 	public uint flags1;
 	public uint flags2;
-	public uint Unkn3;
+	public int RibbonControlPointMaxNum;
 
 	// note: not 100% on the flag bits but most Wilds files seem to work with this
 	[RszConditional("((flags1 & (8 | 4 | 16)) != 0)", EndAt = nameof(layoutDataFloats))]

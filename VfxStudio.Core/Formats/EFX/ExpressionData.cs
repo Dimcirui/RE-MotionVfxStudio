@@ -87,6 +87,19 @@ public partial class EFXExpressionData : BaseModel
     public override string ToString() => data.ToString() ?? nameof(EFXExpressionData);
 }
 
+/// <summary>via.eq.StringTokenType (REasy enums).</summary>
+public enum ExpressionStringTokenType : uint
+{
+	Constant = 0,
+	Variable = 1,
+}
+
+/// <summary>One token of a string solver: a text constant or a variable hash.</summary>
+public sealed record EFXExpressionStringToken(ExpressionStringTokenType Type, string? Text, uint Variable)
+{
+	public override string ToString() => Type == ExpressionStringTokenType.Constant ? $"\"{Text}\"" : $"var:{Variable}";
+}
+
 public struct EFXExpressionParameterName
 {
 	public uint parameterNameHash;
@@ -122,8 +135,9 @@ public partial class EFXExpressionObject : BaseModel
 	[RszArraySizeField(nameof(parameters))] public int parameterCount;
 	[RszArraySizeField(nameof(components))] public int componentsCount;
 
-	// TODO: this seems to affect the struct somehow if != 0 (see MHWs 11_em_fallivy_03.efx); maybe it reads type info from the header parameter list directly?
-	[RszVersion(EfxVersion.DD2)] public int struct3Count;
+	/// <summary>Solver flags (REasy: via.eq solver header). Bit 0 = solverType: set for a string solver, whose
+	/// tokens are <see cref="stringTokens"/> instead of parameters and components (MHWilds on).</summary>
+	[RszVersion(EfxVersion.DD2)] public int SolverFlags;
 
 	[RszList(nameof(parameterCount))]
 	public List<EFXExpressionParameterName>? parameters;
@@ -131,16 +145,68 @@ public partial class EFXExpressionObject : BaseModel
 	[RszClassInstance, RszList(nameof(componentsCount))]
 	public List<EFXExpressionData> components = new();
 
+	/// <summary>Tokens of a string solver (<see cref="IsStringSolver"/>); null otherwise.</summary>
+	[RszIgnore] public List<EFXExpressionStringToken>? stringTokens;
+
 	[RszIgnore] public EFXExpressionTree? expressionTree;
+
+	public bool IsStringSolver => Version >= EfxVersion.MHWilds && (SolverFlags & 1) != 0;
 
 	protected override bool DoRead(FileHandler handler)
 	{
-		return DefaultRead(handler);
+		if (Version < EfxVersion.MHWilds) return DefaultRead(handler);
+		handler.Read(ref parameterCount);
+		handler.Read(ref componentsCount);
+		handler.Read(ref SolverFlags);
+		if (!IsStringSolver) {
+			parameters = new();
+			for (int i = 0; i < parameterCount; ++i) parameters.Add(handler.Read<EFXExpressionParameterName>());
+			components = new();
+			for (int i = 0; i < componentsCount; ++i) { var item = new EFXExpressionData(); item.Read(handler); components.Add(item); }
+			return true;
+		}
+		// String solver (REasy equation.py): componentsCount tokens, each a u32 kind, then a byte-length-prefixed
+		// UTF-16 text (Constant) or a u32 variable hash (Variable). parameterCount = distinct variables used.
+		parameters = null;
+		components = new();
+		stringTokens = new();
+		for (int i = 0; i < componentsCount; ++i) {
+			var kind = (ExpressionStringTokenType)handler.Read<uint>();
+			if (kind == ExpressionStringTokenType.Constant) {
+				var size = handler.Read<int>();
+				var bytes = new byte[Math.Max(size, 0)];
+				if (size > 0) handler.ReadBytes(bytes, size);
+				var text = System.Text.Encoding.Unicode.GetString(bytes);
+				stringTokens.Add(new EFXExpressionStringToken(kind, text.TrimEnd('\0'), 0));
+			} else if (kind == ExpressionStringTokenType.Variable) {
+				stringTokens.Add(new EFXExpressionStringToken(kind, null, handler.Read<uint>()));
+			} else {
+				throw new InvalidDataException($"String solver token type {(uint)kind} is neither Constant nor Variable");
+			}
+		}
+		return true;
 	}
 
 	protected override bool DoWrite(FileHandler handler)
 	{
-		return DefaultWrite(handler);
+		if (!IsStringSolver) return DefaultWrite(handler);
+		var tokens = stringTokens ?? new();
+		parameterCount = tokens.Where(t => t.Type == ExpressionStringTokenType.Variable).Select(t => t.Variable).Distinct().Count();
+		componentsCount = tokens.Count;
+		handler.Write(ref parameterCount);
+		handler.Write(ref componentsCount);
+		handler.Write(ref SolverFlags);
+		foreach (var token in tokens) {
+			handler.Write((uint)token.Type);
+			if (token.Type == ExpressionStringTokenType.Constant) {
+				var data = System.Text.Encoding.Unicode.GetBytes((token.Text ?? "") + "\0");
+				handler.Write(data.Length);
+				handler.WriteBytes(data);
+			} else {
+				handler.Write(token.Variable);
+			}
+		}
+		return true;
 	}
 
 	public List<EFXExpressionData> Components => components;
@@ -154,6 +220,8 @@ public partial class EFXExpressionObject : BaseModel
 		var clone = new EFXExpressionObject(Version);
 		clone.components.AddRange(components.Select(c => new EFXExpressionData() { data = (EFXExpressionDataBase)c.data.Clone(), type = c.type }));
 		clone.parameters = parameters?.ToList();
+		clone.SolverFlags = SolverFlags;
+		clone.stringTokens = stringTokens?.ToList();
 		return clone;
     }
 }
@@ -198,6 +266,8 @@ public partial class EFXMaterialExpression : EFXExpressionObject
 		clone.unkn5 = unkn5;
 		clone.components.AddRange(components.Select(c => new EFXExpressionData() { data = (EFXExpressionDataBase)c.data.Clone(), type = c.type }));
 		clone.parameters = parameters?.ToList();
+		clone.SolverFlags = SolverFlags;
+		clone.stringTokens = stringTokens?.ToList();
 		return clone;
     }
 }

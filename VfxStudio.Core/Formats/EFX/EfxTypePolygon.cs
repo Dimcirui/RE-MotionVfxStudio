@@ -187,14 +187,14 @@ public partial class EFXAttributeTypePolygonTrailMaterialExpression : EFXAttribu
 		[1] = nameof(color),
 	} };
     public ExpressionAssignType color;
-    public ExpressionAssignType unkn2;
-    public ExpressionAssignType unkn3;
-    public ExpressionAssignType unkn4;
-    public ExpressionAssignType unkn5;
-    public ExpressionAssignType unkn6;
+    public ExpressionAssignType Alpha;
+    public ExpressionAssignType ColorRange;
+    public ExpressionAssignType AlphaRange;
+    public ExpressionAssignType Length;
+    public ExpressionAssignType LengthRange;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 
-	public ExpressionAssignType unkn7;
+	public uint MaterialFlags;
 	public int materialExpressionCount;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXMaterialExpressionList? materialExpressions;
 }
@@ -219,13 +219,15 @@ public partial class EFXAttributeTypeGpuPolygon : EFXAttribute
     public float EdgeBlendRange;
     public float AlphaRate;
 	// re4.exe（加载器 3db8d20 读 0x5c 字节）：头部之后是三个标量再接 6 个范围，与 GpuBillboard 相同的顺序：
-	// ParticleNum（传给 GPU 初始化 3e1bbc0）、Flags（2 位写入发射器标志）、re4Ukn（也传给 GPU 初始化，含义未知）。
-	// 旧代码把前两个名字写反，并把 re4Ukn 当成 RotationX.s，之后所有范围错开半个、最后一个 float 被当成 OrientDirectionUpVector。
-	// RE4 起没有 OrientDirectionUpVector。
-    [RszVersion(EfxVersion.RE4, EndAt = nameof(re4Ukn))]
+	// ParticleNum（传给 GPU 初始化 3e1bbc0）、Flags（2 位写入发射器标志）、BufferType（也传给 GPU 初始化）。
+	// 旧代码把前两个名字写反，并把 BufferType 当成 RotationX.s，之后所有范围错开半个、最后一个 float 被当成 OrientDirectionUpVector。
+	// RE4、DD2 没有 OrientDirectionUpVector。BufferType 与 MHWilds 的布局取自 REasy（https://github.com/seifhassine/REasy，MIT）：
+	// MHWilds 去掉 BufferType，末尾加 OrientDirectionUpVector，总长不变。
+    [RszVersion(EfxVersion.RE4, EndAt = nameof(Flags))]
     public uint ParticleNum;
     public uint Flags;
-    public uint re4Ukn;
+    [RszVersionExact(EfxVersion.RE4, EfxVersion.DD2)]
+    public uint BufferType;
 
     public via.Range RotationX;
     public via.Range RotationY;
@@ -233,6 +235,8 @@ public partial class EFXAttributeTypeGpuPolygon : EFXAttribute
     public via.Range SizeScalar;
     public via.Range Width;
     public via.Range Height;
+    [RszVersion(EfxVersion.MHWilds)]
+    public int OrientDirectionUpVector;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.TypeGpuPolygonExpression, EfxVersion.DD2)]
@@ -244,25 +248,25 @@ public partial class EFXAttributeTypeGpuPolygonExpression : EFXAttribute, IExpre
 	public EFXAttributeTypeGpuPolygonExpression() : base(EfxAttributeType.TypeGpuPolygonExpression) { }
 
 	[RszClassInstance] public BitSet expressionBits = new BitSet(19);
-    public ExpressionAssignType unkn1;
-    public ExpressionAssignType unkn2;
-    public ExpressionAssignType unkn3;
-    public ExpressionAssignType unkn4;
-    public ExpressionAssignType unkn5;
-    public ExpressionAssignType unkn6;
-    public ExpressionAssignType unkn7;
-    public ExpressionAssignType unkn8;
-    public ExpressionAssignType unkn9;
-    public ExpressionAssignType unkn10;
-    public ExpressionAssignType unkn11;
-    public ExpressionAssignType unkn12;
-    public ExpressionAssignType unkn13;
-    public ExpressionAssignType unkn14;
-    public ExpressionAssignType unkn15;
-    public ExpressionAssignType unkn16;
-    public ExpressionAssignType unkn17;
-    public ExpressionAssignType unkn18;
-    public ExpressionAssignType unkn19;
+    public ExpressionAssignType Color;
+    public ExpressionAssignType ColorAlpha;
+    public ExpressionAssignType ColorRange;
+    public ExpressionAssignType ColorRangeAlpha;
+    public ExpressionAssignType ColorRateEmissionRateContrastRateInnerIntensityMultiplyColorRate;
+    public ExpressionAssignType BackIntensityOuterIntensityMultiplyBlackRate;
+    public ExpressionAssignType AlphaRate;
+    public ExpressionAssignType RotationX;
+    public ExpressionAssignType RotationXRange;
+    public ExpressionAssignType RotationY;
+    public ExpressionAssignType RotationYRange;
+    public ExpressionAssignType RotationZ;
+    public ExpressionAssignType RotationZRange;
+    public ExpressionAssignType SizeScalar;
+    public ExpressionAssignType SizeScalarRange;
+    public ExpressionAssignType WidthScale;
+    public ExpressionAssignType WidthScaleRange;
+    public ExpressionAssignType HeightScale;
+    public ExpressionAssignType HeightScaleRange;
 
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }

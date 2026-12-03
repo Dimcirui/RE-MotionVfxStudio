@@ -10,5 +10,6 @@
     <Compile Include="../tools/DesktopBridge/AuthorLinks.cs" Link="AuthorLinks.cs" />
     <ProjectReference Include="..\VfxStudio.Core\VfxStudio.Core.csproj" />
     <EmbeddedResource Include="FieldSemantics.re4.json" LogicalName="VfxStudio.LiveEditor.FieldSemantics.re4.json" />
+    <EmbeddedResource Include="FieldSemantics.reasy.json" LogicalName="VfxStudio.LiveEditor.FieldSemantics.reasy.json" />
   </ItemGroup>
 </Project>

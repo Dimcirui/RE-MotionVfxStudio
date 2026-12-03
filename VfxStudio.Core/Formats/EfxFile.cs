@@ -92,11 +92,20 @@ namespace ReeLib.Efx
         /// Seems to always be a single float value, same as <see cref="Float"/>, though I've only found 0.0 and 1.0 cases here.
         /// </summary>
         Float2 = 3,
+        /// <summary>
+        /// MHWilds and later: a text value. value1 holds the murmur3 hash of the UTF-16 text, and the string table
+        /// carries the text after the parameter's name (REasy: ExternType 4, stringValueHash).
+        /// </summary>
+        String = 4,
     }
 
     public class Strings : BaseModel
     {
         public string[] ExpressionParameterNames = Array.Empty<string>();
+        /// <summary>Text values of String expression parameters (null for other types), in the string table after
+        /// each parameter's name pair. Set ExpressionParameterTypes before reading so the reader knows which have one.</summary>
+        public string?[] ExpressionParameterTexts = Array.Empty<string?>();
+        public EfxExpressionParameterType[]? ExpressionParameterTypes;
         public string[]? BoneNames;
         public string[] ActionNames = Array.Empty<string>();
         public string[] FieldParameterNames = Array.Empty<string>();
@@ -148,7 +157,15 @@ namespace ReeLib.Efx
 
         protected override bool DoRead(FileHandler handler)
         {
-            ExpressionParameterNames = ReadStrings(Header.expressionParameterCount, handler, true);
+            ExpressionParameterNames = new string[Header.expressionParameterCount];
+            ExpressionParameterTexts = new string?[Header.expressionParameterCount];
+            for (int i = 0; i < ExpressionParameterNames.Length; ++i)
+            {
+                handler.ReadAsciiString(-1, -1, false);
+                ExpressionParameterNames[i] = handler.ReadWString(-1, -1, false);
+                if (ExpressionParameterTypes?[i] == EfxExpressionParameterType.String)
+                    ExpressionParameterTexts[i] = handler.ReadWString(-1, -1, false);
+            }
             BoneNames = ReadStrings(Header.boneCount, handler, true);
             if (Header.Version > EfxVersion.RE7) ActionNames = ReadStrings(Header.actionCount, handler, false);
             if (Header.Version > EfxVersion.RE7) FieldParameterNames = ReadStrings(Header.fieldParameterCount, handler, false);
@@ -160,7 +177,13 @@ namespace ReeLib.Efx
 
         protected override bool DoWrite(FileHandler handler)
         {
-            WriteStrings(ExpressionParameterNames, handler, true);
+            for (int i = 0; i < ExpressionParameterNames.Length; ++i)
+            {
+                handler.WriteAsciiString(ExpressionParameterNames[i]);
+                handler.WriteWString(ExpressionParameterNames[i]);
+                if (ExpressionParameterTypes?[i] == EfxExpressionParameterType.String)
+                    handler.WriteWString(i < ExpressionParameterTexts.Length ? ExpressionParameterTexts[i] ?? "" : "");
+            }
             WriteStrings(BoneNames, handler, true);
             if (Header.Version > EfxVersion.RE7) WriteStrings(ActionNames, handler, false);
             if (Header.Version > EfxVersion.RE7) WriteStrings(FieldParameterNames, handler, false);
@@ -793,6 +816,8 @@ namespace ReeLib.Efx
         public float value2;
         public float value3;
         [RszIgnore] public string? name;
+        /// <summary>The text of a String parameter (MHWilds and later), stored in the file's string table.</summary>
+        [RszIgnore] public string? text;
 
         public Vector2 Float2
         {
@@ -831,6 +856,7 @@ namespace ReeLib.Efx
                 EfxExpressionParameterType.Float2 => Float2,
                 EfxExpressionParameterType.Color => Color,
                 EfxExpressionParameterType.Range => Range,
+                EfxExpressionParameterType.String => text,
                 _ => Range,
             };
         }
@@ -840,6 +866,7 @@ namespace ReeLib.Efx
             EfxExpressionParameterType.Float => value1.ToString(),
             EfxExpressionParameterType.Float2 => $"{type}  {Float2}",
             EfxExpressionParameterType.Range => $"{type}  {Range}",
+            EfxExpressionParameterType.String => $"{type}  {text}",
             _ => $"{type}  {Range}",
         };
     }
@@ -1131,6 +1158,14 @@ namespace ReeLib
             var handler = FileHandler;
             Header.Read(handler);
             Strings = new Strings(Header);
+            // The string table holds an extra text after each String parameter's name, so the reader needs the
+            // parameter types first: they are in the 24-byte records that follow the table.
+            if (Header.Version >= EfxVersion.MHWilds)
+            {
+                long records = handler.Tell() + Header.stringTableLength;
+                Strings.ExpressionParameterTypes = Enumerable.Range(0, Header.expressionParameterCount)
+                    .Select(i => (EfxExpressionParameterType)handler.ReadUInt(records + i * 24 + 8)).ToArray();
+            }
             Strings.Read(handler);
 
             Clear();
@@ -1139,6 +1174,7 @@ namespace ReeLib
             for (int i = 0; i < Header.expressionParameterCount; ++i) {
                 var param = new EFXExpressionParameter();
                 param.name = Strings.ExpressionParameterNames[i];
+                param.text = Strings.ExpressionParameterTexts[i];
                 param.Read(handler);
                 ExpressionParameters.Add(param);
             }
@@ -1400,6 +1436,8 @@ namespace ReeLib
             Strings.ActionNames = Actions.Select(a => a.name ?? string.Empty).ToArray();
             Strings.FieldParameterNames = FieldParameterValues.Select(a => a.name ?? string.Empty).ToArray();
             Strings.ExpressionParameterNames = ExpressionParameters.Select(a => a.name ?? string.Empty).ToArray();
+            Strings.ExpressionParameterTypes = version >= EfxVersion.MHWilds ? ExpressionParameters.Select(a => a.type).ToArray() : null;
+            Strings.ExpressionParameterTexts = ExpressionParameters.Select(a => a.text).ToArray();
         }
 
         protected override bool DoWrite()

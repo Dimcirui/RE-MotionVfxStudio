@@ -57,21 +57,22 @@ public partial class EFXAttributeTypeNoDrawExpression : EFXAttribute, IExpressio
     public ExpressionAssignType alpha;
 	[RszVersion('>', EfxVersion.RE3)]
     public ExpressionAssignType alphaRand;
-    public ExpressionAssignType unkn5;
-    public ExpressionAssignType unkn6;
-    public ExpressionAssignType unkn7;
-    public ExpressionAssignType unkn8;
-    public ExpressionAssignType unkn9;
-    public ExpressionAssignType unkn10;
-    public ExpressionAssignType unkn11;
-    public ExpressionAssignType unkn12;
-    public ExpressionAssignType unkn13;
-    public ExpressionAssignType unkn14;
-    public ExpressionAssignType unkn15;
-    public ExpressionAssignType unkn16;
-	[RszVersion(EfxVersion.MHWilds, EndAt = nameof(unkn18))]
-    public ExpressionAssignType unkn17;
-    public ExpressionAssignType unkn18;
+    public ExpressionAssignType SizeX;
+    public ExpressionAssignType SizeXRange;
+    public ExpressionAssignType SizeY;
+    public ExpressionAssignType SizeYRange;
+    public ExpressionAssignType SizeZ;
+    public ExpressionAssignType SizeZRange;
+	// Slot names from REasy (https://github.com/seifhassine/REasy, MIT); MHWilds puts SizeScalar in front of the rotations.
+	[RszVersion(EfxVersion.MHWilds, EndAt = nameof(SizeScalarRange))]
+    public ExpressionAssignType SizeScalar;
+    public ExpressionAssignType SizeScalarRange;
+    public ExpressionAssignType RotationX;
+    public ExpressionAssignType RotationXRange;
+    public ExpressionAssignType RotationY;
+    public ExpressionAssignType RotationYRange;
+    public ExpressionAssignType RotationZ;
+    public ExpressionAssignType RotationZRange;
 
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 
@@ -103,16 +104,16 @@ public partial class EFXAttributeUnitCullingExpression : EFXAttribute, IExpressi
         [7] = nameof(cullingRadius),
         [11] = nameof(cullingDistance),
     } };
-    public ExpressionAssignType unkn1;
-    public ExpressionAssignType unkn2;
-    public ExpressionAssignType unkn3;
-    public ExpressionAssignType unkn4;
-    public ExpressionAssignType unkn5;
-    public ExpressionAssignType unkn6;
+    public ExpressionAssignType CenterX;
+    public ExpressionAssignType CenterY;
+    public ExpressionAssignType CenterZ;
+    public ExpressionAssignType SizeX;
+    public ExpressionAssignType SizeY;
+    public ExpressionAssignType SizeZ;
     public ExpressionAssignType cullingRadius;
-    public ExpressionAssignType unkn8;
-    public ExpressionAssignType unkn9;
-    public ExpressionAssignType unkn10;
+    public ExpressionAssignType LocalRotationX;
+    public ExpressionAssignType LocalRotationY;
+    public ExpressionAssignType LocalRotationZ;
     public ExpressionAssignType cullingDistance;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }

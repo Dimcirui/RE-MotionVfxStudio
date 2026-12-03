@@ -49,16 +49,18 @@ dotnet $gate bonealign <语料目录> <输出.json> [--extra 类型名,类型名
 | main fadfc0f（旧的内嵌拷贝） | 3512 | 6520 / 53 |
 | B1：EFX 子树换成 1c2f92d + 0002..0006 | 3600 | 8942 / 46 |
 | B2：长度前缀与 StretchBlur | 3924 | 9037 / 46 |
-| B3：内嵌 BoneRelations 与 uvar 槽位（当前基线） | **3946（全部）** | **9179** / 46 |
+| B3：内嵌 BoneRelations 与 uvar 槽位 | 3946（全部） | 9179 / 46 |
+| B4：按 REasy 修正 EFX 布局（当前基线） | **3946（全部）** | **9225（全部）** / 0 |
 
 当前基线下，两份语料里所有能读进来的文件写出都和原文件逐字节相同，`diff` 为 0。
 今后任何一个文件变成 `diff`，都是退化。
-- Wilds 读取异常 46 个：`charCount N too large` 41、TypeLightningExpensive 3、TypeGpuMeshTrail 1、`Unhandled switch case` 1。
-  这些是 Wilds 的问题，和 RE4 无关，暂不处理。
+- B3 时 Wilds 读不进的 46 个文件（`charCount N too large` 41、TypeLightningExpensive 3、TypeGpuMeshTrail 1、
+  `Unhandled switch case` 1）在 B4 按 REasy 的布局修好，现在全部逐字节相同。
 - bonealign：RE4 0 / 0。Wilds 0 个作用域数量对不上，2 处骨骼名不一致（`11_em0162_00_063`、`11_pl_pfluid_000`，
   消费者数量是对的，问题出在个别名字上）。
 
 bonealign 的历史：main fadfc0f 时 RE4 52 / 1153、Wilds 218 / 1158；B1 后 RE4 27 / 110、Wilds 0 / 2。
+B4 起 Wilds 9225 个文件全部参与检查，仍是同样的 2 处。
 
 **什么时候更新基线**：只有在 `compare` 通过（没有退化）、并且确实有文件新变成 same 时才更新，
 提交时写明哪些文件变好了、为什么。不允许为了让门禁通过而更新基线。

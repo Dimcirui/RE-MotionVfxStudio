@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Globalization;
 using System.Reflection;
 using System.Text.RegularExpressions;
@@ -177,7 +177,7 @@ internal static class ContentInspector
                 if (instance is EfxClipHeader && field.Name == "frameCount") reason = "Curve segment frame count; changing it requires resizing and remapping the keyframe collection.";
                 // PtBehavior: the script class defines each parameter's name and type. Only values are editable; the writer
                 // recalculates varSize and string sizes (PtBehaviorVariable.DoWrite).
-                if (instance is ReeLib.Efx.Structs.Pt.EFXAttributePtBehavior && field.Name is "behaviorString" or "unkn1")
+                if (instance is ReeLib.Efx.Structs.Pt.EFXAttributePtBehavior && field.Name is "behaviorString" or "Flags")
                     reason = "脚本类名决定整组参数；换脚本需要换掉全部参数，这里不能直接改。";
                 if (instance is ReeLib.Efx.Structs.Pt.PtBehaviorVariable && field.Name is "varSize" or "dataType" or "behaviorProperty")
                     reason = "参数的名称、类型和长度由脚本类定义，改了游戏会找不到这个参数。";

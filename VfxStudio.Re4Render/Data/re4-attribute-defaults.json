@@ -12,7 +12,7 @@
     "AngularVelocity2D": {
       "samples": 8,
       "fields": {
-        "unkn0": "2",
+        "Flags": "2",
         "Radius.s": "1",
         "AddRadius.s": "0.2",
         "AddRadiusCoef": "1",
@@ -89,7 +89,7 @@
     "DepthOperator": {
       "samples": 249,
       "fields": {
-        "unkn0": "72",
+        "Attribute": "72",
         "Distance": "0.2",
         "YNormalRange": "53.99"
       }
@@ -227,20 +227,20 @@
         "unkn0_4": "15",
         "unkn1": "32",
         "unkn2": "32",
-        "unkn3": "5",
+        "VisualResolutionScale": "5",
         "unkn4": "4",
         "unkn5": "0.01",
         "unkn6": "0.05",
         "PostEdgeDropoff": "0.85",
         "unkn8": "0.25",
         "unkn12": "63",
-        "unkn13": "1",
+        "TurbulencePlaySpeedS": "1",
         "unkn14": "1",
         "DensityColorMax": "1",
         "DensityAlphaMin": "0.1",
         "DensityAlphaMax": "5",
         "unkn22": "63",
-        "re4_unkn1": "0.5",
+        "DensityPlaySpeedS": "0.5",
         "re4_unkn2": "0.5",
         "unkn1_23": "0.008",
         "unkn1_24": "0.1",
@@ -250,15 +250,15 @@
         "FlowStrength": "0.5",
         "ProjectionAdjustment": "1",
         "ProjectionTimeScale": "0.2",
-        "unkn1_35": "0.1",
+        "ProjectionPlaySpeedS": "0.1",
         "re4_unk2_0": "0.1",
         "re4_unk2_3": "3",
-        "re4_unk2_8": "1",
-        "re4_unk2_9": "1",
-        "re4_unk2_10": "1",
+        "EmitterDensityMaskPlaySpeedS": "1",
+        "EmitterDensityMaskPlaySpeedR": "1",
+        "EmitterDensityMaskUVScale": "1",
         "unkn1_37": "1",
         "unkn1_40": "0.01",
-        "unkn1_42_re8": "1",
+        "TraceSplitNumVel": "1",
         "unkn2_1": "1",
         "unkn2_2": "1",
         "path1Size": "154",
@@ -446,11 +446,11 @@
     "PtPathTranslate": {
       "samples": 6,
       "fields": {
-        "unkn2": "3",
-        "unkn3": "5.47178",
+        "PathTranslateType": "3",
+        "PathLength": "5.47178",
         "dataSize": "3",
-        "unkn4": "5",
-        "unkn6": "1",
+        "SpeedX": "5",
+        "CoefX": "1",
         "scale.X": "1",
         "scale.Y": "1",
         "scale.Z": "1"
@@ -625,7 +625,7 @@
     "ScreenSpaceEmitter": {
       "samples": 1,
       "fields": {
-        "unkn1": "1"
+        "Mask": "1"
       }
     },
     "ShaderSettings": {
@@ -721,7 +721,7 @@
     "TextureUnit": {
       "samples": 19,
       "fields": {
-        "unkn1": "218403",
+        "Attribute": "218403",
         "uvs0Path": "RE_ENGINE_LIBRARY/VFX_Library/Texture/TEX_Light/tex_capcom_light_glow_0009.uvs",
         "uvs1Path": "RE_ENGINE_LIBRARY/VFX_Library/Texture/TEX_Light/tex_capcom_light_glow_0002.uvs"
       }
@@ -879,7 +879,7 @@
         "ColorRange.A": "255",
         "ColorRate": "30",
         "ParticleNum": "1024",
-        "re4Ukn": "1",
+        "BufferType": "1",
         "Rotation.r": "3.1415927",
         "SizeScalar.s": "0.016",
         "SizeScalar.r": "0.005",
@@ -911,9 +911,9 @@
       "samples": 506,
       "fields": {
         "Flags": "134217732",
-        "ParticleNum": "1",
-        "cbSize": "32",
-        "unkn3": "64",
+        "BufferType": "1",
+        "ParticleNum": "32",
+        "cbSize": "64",
         "Color.rgba": "4294967295",
         "Color.R": "255",
         "Color.G": "255",
@@ -982,10 +982,10 @@
         "ColorRange.B": "255",
         "ColorRange.A": "255",
         "ColorRate": "2",
-        "ParticleNum": "1",
-        "SegmentNum": "5000",
-        "ControlPointNum": "1",
-        "re4_unkn5": "2",
+        "BufferType": "1",
+        "ParticleNum": "5000",
+        "SegmentNum": "1",
+        "ControlPointNum": "2",
         "SizeScalar.s": "0.015",
         "SizeScalar.r": "0.005",
         "StretchDistance.X": "0.3",
@@ -1023,7 +1023,7 @@
         "ColorRange.A": "255",
         "ColorRate": "1",
         "Flags": "8",
-        "unkn_re4": "1",
+        "BufferType": "1",
         "SizeScalar.s": "0.05",
         "SizeScalar.r": "0.001",
         "WidthSize.s": "0.05",
@@ -1070,7 +1070,7 @@
         "SizeScalar.center": "4",
         "FrontAxis": "AxisXYZ_Z",
         "cbSize": "64",
-        "re4_unkn1": "1",
+        "OrientDirectionUpVector": "1",
         "MeshPath": "RE_ENGINE_LIBRARY/VFX_Library/Mesh/MESH_Debris/stone02/mesh_capcom_debris_stone02_00.mesh",
         "MaterialPath": "RE_ENGINE_LIBRARY/VFX_Library/Mesh/MESH_Debris/stone02/mesh_capcom_debris_stone02_00.mdf2"
       }
@@ -1293,11 +1293,11 @@
         "ScalePlace2": "1",
         "ScalePlace1Ratio": "0.5",
         "ScalePlace2Ratio": "1",
-        "unkn2_43": "1",
-        "unkn2_44": "1",
-        "unkn2_45": "1",
-        "unkn2_46": "0.5",
-        "unkn2_47": "1",
+        "BlendPlaceHead": "1",
+        "BlendPlacePlace1": "1",
+        "BlendPlacePlace2": "1",
+        "BlendPlacePlace1Ratio": "0.5",
+        "BlendPlacePlace2Ratio": "1",
         "FadeByTwistMin": "0.95",
         "FadeByTwistMax": "1"
       }
@@ -1527,7 +1527,7 @@
         "SegmentNum": "1",
         "Width.center": "0.23",
         "Width.spread": "0.05",
-        "unkn3_4": "1",
+        "ShadowMultiplier": "1",
         "SagAxis": "4",
         "HeadColor.rgba": "4294967295",
         "HeadColor.R": "255",
@@ -1633,20 +1633,20 @@
     "UnknownRE4_197": {
       "samples": 11,
       "fields": {
-        "unkn2": "1",
-        "unkn3": "2",
-        "unkn6": "1",
+        "Direction": "1",
+        "Attenuation": "2",
+        "AxisZ": "1",
         "Speed": "30",
-        "unkn8": "1",
-        "unkn11": "10",
-        "unkn12": "50",
-        "unkn13": "1",
-        "unkn14": "1",
-        "unkn15": "1",
-        "unkn16": "1",
-        "unkn17": "1",
-        "unkn18": "1",
-        "unkn19": "1"
+        "UseOcclusionRate": "1",
+        "PressureX": "10",
+        "PressureY": "50",
+        "SizeX": "1",
+        "SizeY": "1",
+        "SizeZ": "1",
+        "Radius": "1",
+        "Length": "1",
+        "HeadRadius": "1",
+        "BottomRadius": "1"
       }
     },
     "VanishArea3D": {
@@ -1747,8 +1747,8 @@
     "Velocity3DExpression": {
       "samples": 28,
       "fields": {
-        "rert_unkn0": "1",
-        "rert_unkn1": "2",
+        "AxisType": "1",
+        "RotationOrder": "2",
         "expressionBits.Bits[0]": "1",
         "Speed": "Assign",
         "SpeedRange": "Multiply",

@@ -93,7 +93,7 @@ public partial class EFXAttributeTypeMeshV2 : EFXAttribute
     [RszVersion(EfxVersion.RE4)]
 	public uint Flags2;
     [RszVersion(EfxVersion.MHWilds)]
-    public float WildsUknFloat;
+    public float ShadowMultiplier;
     public via.Color Color;
     public via.Color ColorRange;
     public float ColorRate;
@@ -127,12 +127,12 @@ public partial class EFXAttributeTypeMeshV2 : EFXAttribute
     public AxisXYZ FrontAxis;
     public uint cbSize;
     [RszVersion(EfxVersion.RE4)]
-    public uint re4_unkn1;
+    public int OrientDirectionUpVector;
     [RszVersion(EfxVersion.DD2)]
-    public float dd2_unkn1;
+    public float DirectionSmoothness;
     [RszArraySizeField(nameof(texPaths))] public int texCount;
     [RszVersion(EfxVersion.DD2)]
-    public uint dd2_unkn2;
+    public int BufferNum;
     [RszInlineWString(ByteSize = true)] public string? MeshPath;
     [RszInlineWString(ByteSize = true)] public string? MirrorMeshPath;
     [RszInlineWString(ByteSize = true)] public string? MaterialPath;
@@ -347,15 +347,15 @@ public partial class EFXAttributeTypeGpuMesh : EFXAttribute
     // 字段名以文本解析器 3dba660 为准（RotationX/Y/Z、SizeX/Y/Z、SizeScalar、PlaySpeed、PlaySpeedCoef、Color、ColorRange）。
     // Flags：位 2-3 = 与 Mesh 位 8-9 相同的 2 位渲染状态（语料 0x08000004 = 位 2 + 位 27）。
     public uint Flags;
-    public uint ParticleNum;
-	[RszVersion(EfxVersion.MHWilds, EndAt = nameof(uknWilds1))]
-    public float uknWilds0;
-    public uint uknWilds1;
-    // cbSize 与 unkn3 传给渲染网格构造函数的位置，正好对应 Mesh 里 cbSize 和 Flags 位 14-23 的角色，
-    // 两者名字疑似互换（推测，未改名）。
-    public uint cbSize;
+    // 头部各字段按 REasy（https://github.com/seifhassine/REasy，MIT）：RE8–RE4 为 bufferType、particleNum、cbSize；
+    // MHWilds 为 meshAttribute、shadowMultiplier、particleNum、cbSize。DD2（REasy 未收）只有两个字，沿用 ParticleNum、cbSize。
 	[RszVersion('<', EfxVersion.DD2)]
-    public uint unkn3;
+    public uint BufferType;
+	[RszVersion(EfxVersion.MHWilds, EndAt = nameof(ShadowMultiplier))]
+    public uint MeshAttribute;
+    public float ShadowMultiplier;
+    public uint ParticleNum;
+    public uint cbSize;
     public via.Color Color;
     public via.Color ColorRange;
     public float ColorRate;
@@ -444,21 +444,21 @@ public partial class EFXAttributeTypeGpuMeshExpression : EFXAttribute, IExpressi
 	public ExpressionAssignType colorRand;
 	public ExpressionAssignType alpha;
 	public ExpressionAssignType alphaRate;
-	public ExpressionAssignType unkn5;
-	public ExpressionAssignType unkn6;
-	public ExpressionAssignType unkn7;
-	public ExpressionAssignType unkn8;
-	public ExpressionAssignType unkn9;
-	public ExpressionAssignType unkn10;
-	public ExpressionAssignType unkn11;
+	public ExpressionAssignType ColorRate;
+	public ExpressionAssignType RotationX;
+	public ExpressionAssignType RotationXRange;
+	public ExpressionAssignType RotationY;
+	public ExpressionAssignType RotationYRange;
+	public ExpressionAssignType RotationZ;
+	public ExpressionAssignType RotationZRange;
 	public ExpressionAssignType size;
 	public ExpressionAssignType sizeRand;
-	public ExpressionAssignType unkn14;
-	public ExpressionAssignType unkn15;
-	public ExpressionAssignType unkn16;
-	public ExpressionAssignType unkn17;
-	public ExpressionAssignType unkn18;
-	public ExpressionAssignType unkn19;
+	public ExpressionAssignType SizeX;
+	public ExpressionAssignType SizeXRange;
+	public ExpressionAssignType SizeY;
+	public ExpressionAssignType SizeYRange;
+	public ExpressionAssignType SizeZ;
+	public ExpressionAssignType SizeZRange;
 
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 
@@ -539,93 +539,94 @@ public partial class EFXAttributeTypeGpuMeshTrailV2 : EFXAttribute
 {
 	public EFXAttributeTypeGpuMeshTrailV2() : base(EfxAttributeType.TypeGpuMeshTrail) { }
 
-	public uint unknFlags;
-	public uint unkn1;
+	public uint Flags;
+	public uint MeshAttribute;
     [RszVersion(EfxVersion.MHWilds)]
-    public float Wilds_Ukn1;
+    public float ShadowMultiplier;
     [RszVersion(EfxVersion.MHWilds)]
-    public uint Wilds_Ukn2;
-	public uint unkn2;
+    public int ParticleNum;
+	public int CbSize;
 	public via.Color color1;
 	public via.Color color2;
-	public float unkn5;
-	public uint unkn6;
+	public float ColorRate;
+	public int MaxPartsNum;
 	public uint unkn7;
 	public uint unkn8;
-	public float unkn9;
-	public float unkn10;
-	public float unkn11;
-	public UndeterminedFieldType unkn12;
-	public uint unkn13;
-	public UndeterminedFieldType unkn14;
-	public uint unkn15;
-	public UndeterminedFieldType unkn16;
-	public UndeterminedFieldType unkn17;
-	public UndeterminedFieldType unkn18;
-	public UndeterminedFieldType unkn19;
-	public UndeterminedFieldType unkn20;
-	public UndeterminedFieldType unkn21;
-	public float unkn22;
-	public UndeterminedFieldType unkn23;
-	public float unkn24;
-	public UndeterminedFieldType unkn25;
-	public float unkn26;
-	public UndeterminedFieldType unkn27;
-	public float unkn28;
-	public UndeterminedFieldType unkn29;
-	public uint unkn30;
-	public float unkn31;
+	public float PlaySpeedS;
+	public float PlaySpeedR;
+	public float PlaySpeedCoefS;
+	public float PlaySpeedCoefR;
+	public int PlayType;
+	public int PlayOrder;
+	public int RotationOrder;
+	public float Rotation0S;
+	public float Rotation0R;
+	public float Rotation1S;
+	public float Rotation1R;
+	public float Rotation2S;
+	public float Rotation2R;
+	public float Size0S;
+	public float Size0R;
+	public float Size1S;
+	public float Size1R;
+	public float Size2S;
+	public float Size2R;
+	public float SizeScalarS;
+	public float SizeScalarR;
+	public int OrientDirectionUpVector;
+	public float DirectionSmoothness;
 
-    [RszVersion(EfxVersion.MHWilds, EndAt = nameof(Wilds_Ukn6))] // note: most likely same 4 fields / substruct moved from unkn33-unkn36
-    public uint Wilds_Ukn3;
-    public uint Wilds_Ukn4;
-    public uint Wilds_Ukn5;
-    public float Wilds_Ukn6;
-	public uint texCount;
-	public uint unkn32;
+    [RszVersion(EfxVersion.MHWilds, EndAt = nameof(StretchDistance))] // note: most likely same 4 fields / substruct moved from unkn33-unkn36
+    public uint AxisPacked;
+    public int TransPlaceType;
+    public int ControlPointNum;
+    public float StretchDistance;
+	/// <summary>REasy: intervalFrame. Up to DD2 the texture paths below were counted with this word.</summary>
+	public uint IntervalFrame;
+	public int ReleaseFrameX;
     [RszVersionExact(EfxVersion.DD2, EndAt = nameof(unkn36))]
 	public uint unkn33;
 	public uint unkn34;
 	public uint unkn35;
 	public float unkn36;
 
-	public uint unkn37;
-	public uint unkn38;
+	public int ReleaseFrameY;
+	public float RemoveSectionPerFrame;
 
     [RszVersion(EfxVersion.MHWilds)]
-    public float Wilds_Ukn8;
+    public float TransPlace1Ratio;
 
     [RszVersion(EfxVersion.MHWilds)]
-    public float Wilds_Ukn9;
+    public float TransPlace2Ratio;
     [RszVersionExact(EfxVersion.DD2)]
 	public uint unkn39;
-	public float unkn40;
-	public float unkn41;
-	public float unkn42;
-	public float unkn43;
-	public float unkn44;
-	public UndeterminedFieldType unkn45;
-	public UndeterminedFieldType unkn46;
-	public float unkn47;
-	public float unkn48;
-	public float unkn49;
-	public float unkn50;
-	public float unkn51;
-	public float unkn52;
-	public float unkn53;
+	public float TrailRotationS;
+	public float TrailRotationR;
+	public float HeadRotationS;
+	public float HeadRotationR;
+	public float Place1Rotation;
+	public float Place2Rotation;
+	public float TailRotationS;
+	public float TailRotationR;
+	public float TrailScaleS;
+	public float TrailScaleR;
+	public float HeadScaleS;
+	public float HeadScaleR;
+	public float Place1Scale;
+	public float Place2Scale;
     [RszVersion(EfxVersion.MHWilds)]
-    public float Wilds_Ukn10;
+    public float TailScaleS;
     [RszVersion(EfxVersion.MHWilds)]
-    public UndeterminedFieldType Wilds_Ukn11;
-	public UndeterminedFieldType unkn54;
-	public float unkn55;
+    public float TailScaleR;
+	public float HeadDirectionOffsetS;
+	public float HeadDirectionOffsetR;
     [RszVersion(EfxVersion.MHWilds)]
-    public UndeterminedFieldType Wilds_Ukn12;
+    public float TailDirectionOffsetS;
     [RszVersion(EfxVersion.MHWilds)]
-    public uint Wilds_Ukn13;
+    public float TailDirectionOffsetR;
     [RszVersion(EfxVersion.MHWilds)]
-    public uint Wilds_Ukn14;
-	public UndeterminedFieldType unkn56;
+    public int TextureNum;
+	public int BufferNum;
 	[RszInlineWString(ByteSize = true)] public string? meshPath;
 	[RszInlineWString(ByteSize = true)] public string? unkPath;
 	[RszInlineWString(ByteSize = true)] public string? mdfPath;
@@ -633,7 +634,9 @@ public partial class EFXAttributeTypeGpuMeshTrailV2 : EFXAttribute
 	[RszClassInstance, RszList(nameof(propertiesDataSize), '/', 32), RszConstructorParams(nameof(Version))]
 	public List<MdfProperty> properties = new();
 	public uint texBlockLength;
-	[RszInlineWString, RszList(nameof(texCount))] public string[]? texPaths;
+	[RszInlineWString, RszList(nameof(TexturePathCount))] public string[]? texPaths;
+	/// <summary>MHWilds counts the texture paths with TextureNum (REasy); DD2 keeps the old count.</summary>
+	private int TexturePathCount => Version >= EfxVersion.MHWilds ? TextureNum : (int)IntervalFrame;
 
     protected override bool DoRead(FileHandler handler) => DefaultRead(handler);
     protected override bool DoWrite(FileHandler handler)

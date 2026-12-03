@@ -164,7 +164,7 @@ public partial class EFXAttributeTypeStrainRibbonV3 : EFXAttribute, IBoneRelatio
     public CenterSpread Width;
 	// 绳长；两端距离 < Length × 尺寸且 SegmentNum ≥ 2 时沿 SagAxis 下垂成悬链线（3d5d3c0）。
     public CenterSpread Length;
-    public float unkn3_4;
+    public float ShadowMultiplier;
     public uint FrontDirectionType;
 	// 下垂轴：{+X, +Y, +Z, −X, −Y, −Z} 的索引，4 = 向下。
     public uint SagAxis;
@@ -184,10 +184,6 @@ public partial class EFXAttributeTypeStrainRibbonV3 : EFXAttribute, IBoneRelatio
     public MinMaxI CutoffEnduranceFrame;
     public via.Range CutoffGravity;
     public via.Range CutoffBendScaleCoef;
-	// Wilds 多出的两个字段，原先放在 CutoffBendScaleCoef 的 s 与 r 之间（位置本来就是猜的），现移到其后；Wilds 读取的字节不变。
-	[RszVersion(EfxVersion.MHWilds, EndAt = nameof(wilds_Ukn2))]
-	public uint wilds_Ukn1;
-	public uint wilds_Ukn2;
     public via.Range CutoffBendSmooth;
 	// Flags 0x2000 时按长度平铺 UV 用的系数（名字为推测）。
     public float LengthUVScale;
@@ -197,10 +193,6 @@ public partial class EFXAttributeTypeStrainRibbonV3 : EFXAttribute, IBoneRelatio
     public InnerOuter ShapeRangeX;
     public InnerOuter ShapeRangeY;
     public InnerOuter ShapeRangeZ;
-	// Wilds 多出的两个颜色，原先放在 ShapeRangeY 的 s 与 r 之间，现移到 ShapeRangeZ 之后；Wilds 读取的字节不变。
-	[RszVersion(EfxVersion.MHWilds, EndAt = nameof(wilds_Color2))]
-	public via.Color wilds_Color1;
-	public via.Color wilds_Color2;
     public uint ShapeType;
     public uint ShapeRangeDivideNum;
     public uint ShapeRangeDivideAxis;
@@ -210,23 +202,12 @@ public partial class EFXAttributeTypeStrainRibbonV3 : EFXAttribute, IBoneRelatio
 
     public int ShapeRotationOrder;
 	public uint ShapeRotationCorrect;
-	[RszVersion(EfxVersion.MHWilds)]
-	public uint wilds_Ukn2_1;
     public bool ShapeDivideEquidistant;
     public bool ShapeDivideEquidistantCalcOuterCurve;
     public bool ShapeDivideEquidistantRecalcEveryFrame;
     public bool ShapeUseExtension;
     public StartSpan ShapeScaleHorizontal;
     public StartSpan ShapeScaleVertical;
-	// past this is wild territory for Wilds
-	[RszVersion(EfxVersion.MHWilds, EndAt = nameof(wilds_UknLast))]
-	public uint wilds_Ukn3_1;
-	public UndeterminedFieldType wilds_Ukn3_2;
-	public UndeterminedFieldType wilds_Ukn3_3;
-	public UndeterminedFieldType wilds_Ukn3_4;
-	public float wilds_Ukn3_5;
-	public float wilds_Ukn3_6;
-	public UndeterminedFieldType wilds_UknLast;
 	[RszInlineWString(ByteSize = true)] public string? boneName;
 
 	// 共用颜色头部放在文件末尾（与其他 Type 不同）。
@@ -249,6 +230,81 @@ public partial class EFXAttributeTypeStrainRibbonV3 : EFXAttribute, IBoneRelatio
 }
 
 
+/// <summary>MHWilds and later. Layout and names from REasy (https://github.com/seifhassine/REasy, MIT): the blend
+/// colour block moved in front of the embedded terminal EmitterShape3D item (its item id word first), and the
+/// terminal joint name comes last.</summary>
+[RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.TypeStrainRibbon, EfxVersion.MHWilds)]
+public partial class EFXAttributeTypeStrainRibbonV4 : EFXAttribute, IBoneRelationAttribute
+{
+	public EFXAttributeTypeStrainRibbonV4() : base(EfxAttributeType.TypeStrainRibbon) { }
+
+	/// <summary>REasy flags: bits 0 textureRepeat, 1 useTerminalShape, 2 useWorldInitialPosition, 3–5 shadowType, 6–7 colorPlaceType, 8–9 scalePlaceType, 10 fixedCaternarySag, 11 enableGroupColor, 12 enableCutoff, 13 occlusionByParticleShadow, 14 quadPolygonRibbon, 15 lengthUV, 16–17 lengthUVBasePoint, 18 lengthUVLocalCoord.</summary>
+	public uint Flags;
+	public Vector3 InitialPosition;
+	public Vector3 TerminalPosition;
+	public int DivisionNum;
+	public via.Range Width;
+	public via.Range Length;
+	public float ShadowMultiplier;
+	public int FrontDirectionType;
+	public int CatenaryAxis;
+	public Vector2 AxisRotation;
+	public via.Color ColorPlaceHead;
+	public via.Color ColorPlacePlace1;
+	public via.Color ColorPlacePlace2;
+	public float ColorPlacePlace1Ratio;
+	public float ColorPlacePlace2Ratio;
+	public float ScalePlaceHead;
+	public float ScalePlacePlace1;
+	public float ScalePlacePlace2;
+	public float ScalePlacePlace1Ratio;
+	public float ScalePlacePlace2Ratio;
+	public float FadeByTwistMin;
+	public float FadeByTwistMax;
+	public via.Range CutoffRatio;
+	public via.Range CutoffEnduranceLength;
+	public via.RangeI CutoffEnduranceFrame;
+	public via.Range CutoffGravity;
+	public via.Range CutoffBendScaleCoef;
+	public via.Range CutoffBendSmooth;
+	public float TextureRepeatNum;
+	/// <summary>REasy blendTypeParams.flags: bits 0–3 blendType, 4 enableColorRange, 5 usePhysicalAlphaBlend.</summary>
+	public uint BlendTypeParamsFlags;
+	public via.Color Color;
+	public via.Color ColorRange;
+	public float ColorRate;
+	public float Intensity;
+	public float EdgeBlendRange;
+	public float AlphaRate;
+
+	public uint TerminalShapeItemId;
+	public via.Range TerminalShapeRangeX;
+	public via.Range TerminalShapeRangeY;
+	public via.Range TerminalShapeRangeZ;
+	public int TerminalShapeType;
+	public int TerminalShapeRangeDivideNum;
+	public int TerminalShapeDivideAxis;
+	public int TerminalShapeRangeDivideHorizontalNum;
+	public int TerminalShapeRangeDivideVerticalNum;
+	public Vector3 TerminalShapeLocalRotation;
+	public int TerminalShapeRotationOrder;
+	public int TerminalShapeRotationCorrect;
+	public byte TerminalShapeDivideEquidistant;
+	public byte TerminalShapeDivideEquidistantCalcOuterCurveData;
+	public byte TerminalShapeDivideEquidistantRecalcEveryFrameData;
+	public byte TerminalShapeUseExtension;
+	/// <summary>Box scale X / Z; sphere horizontal / vertical angle when TerminalShapeType is 1, cylinder angle / scale when 2.</summary>
+	public via.Range TerminalShapeParam0;
+	public via.Range TerminalShapeParam1;
+
+	[RszInlineWString(ByteSize = true)] public string? TerminalJointName;
+
+	// Takes a bone relation slot in the file header (see EFXAttributeTypeStrainRibbonV3).
+	public string? ParentBone { get; set; }
+
+	public override string ToString() => !string.IsNullOrEmpty(TerminalJointName) ? TerminalJointName : type.ToString();
+}
+
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.TypeStrainRibbonExpression, EfxVersion.RE2, EfxVersion.DMC5, EfxVersion.RE8, EfxVersion.RERT, EfxVersion.MHWilds)]
 public partial class EFXAttributeTypeStrainRibbonExpression : EFXAttribute, IExpressionAttribute
 {
@@ -263,33 +319,33 @@ public partial class EFXAttributeTypeStrainRibbonExpression : EFXAttribute, IExp
 		[4] = nameof(posY),
 		[5] = nameof(posZ),
 	} };
-	public ExpressionAssignType unkn1;
-	public ExpressionAssignType unkn2;
+	public ExpressionAssignType Color;
+	public ExpressionAssignType ColorAlpha;
 	public ExpressionAssignType posX;
 	public ExpressionAssignType posY;
 	public ExpressionAssignType posZ;
-	public ExpressionAssignType unkn6;
-	public ExpressionAssignType unkn7;
-	public ExpressionAssignType unkn8;
-	public ExpressionAssignType unkn9;
-	public ExpressionAssignType unkn10;
-	public ExpressionAssignType unkn11;
-	public ExpressionAssignType unkn12;
-    [RszVersion(EfxVersion.RE8, EndAt = nameof(unkn14))]
-	public ExpressionAssignType unkn13;
-	public ExpressionAssignType unkn14;
-	public ExpressionAssignType unkn15;
+	public ExpressionAssignType BackIntensityOuterIntensityMultiplyBlackRate;
+	public ExpressionAssignType HeadColor;
+	public ExpressionAssignType HeadAlpha;
+	public ExpressionAssignType Place1Color;
+	public ExpressionAssignType Place1Alpha;
+	public ExpressionAssignType Place2Color;
+	public ExpressionAssignType Place2Alpha;
+    [RszVersion(EfxVersion.RE8, EndAt = nameof(InitialPositionY))]
+	public ExpressionAssignType InitialPositionX;
+	public ExpressionAssignType InitialPositionY;
+	public ExpressionAssignType InitialPositionZ;
 
-    [RszVersion(EfxVersion.MHWilds, EndAt = nameof(unkn24))]
-	public ExpressionAssignType unkn16;
-	public ExpressionAssignType unkn17;
-	public ExpressionAssignType unkn18;
-	public ExpressionAssignType unkn19;
-	public ExpressionAssignType unkn20;
-	public ExpressionAssignType unkn21;
-	public ExpressionAssignType unkn22;
-	public ExpressionAssignType unkn23;
-	public ExpressionAssignType unkn24;
+    [RszVersion(EfxVersion.MHWilds, EndAt = nameof(TerminalJointName))]
+	public ExpressionAssignType TerminalPositionX;
+	public ExpressionAssignType TerminalPositionY;
+	public ExpressionAssignType TerminalPositionZ;
+	public ExpressionAssignType Width;
+	public ExpressionAssignType WidthRange;
+	public ExpressionAssignType Length;
+	public ExpressionAssignType LengthRange;
+	public ExpressionAssignType AlphaRate;
+	public ExpressionAssignType TerminalJointName;
 
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
@@ -337,12 +393,12 @@ public partial class EFXAttributeTypeStrainRibbonExpressionV2 : EFXAttribute, IE
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
 
-[RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.TypeStrainRibbonMaterial, EfxVersion.DD2, EfxVersion.MHWilds)]
+[RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.TypeStrainRibbonMaterial, EfxVersion.DD2)]
 public partial class EFXAttributeTypeStrainRibbonMaterial : EFXAttribute
 {
 	public EFXAttributeTypeStrainRibbonMaterial() : base(EfxAttributeType.TypeStrainRibbonMaterial) { }
 
-	public uint unkn0;
+	public uint Flags;
 	public UndeterminedFieldType unkn1;
 	public uint unkn2;
 	public UndeterminedFieldType unkn3;
@@ -437,6 +493,90 @@ public partial class EFXAttributeTypeStrainRibbonMaterial : EFXAttribute
 	public EfxMaterialStructBase? material;
 }
 
+/// <summary>MHWilds and later (REasy's 5965310 family layout). The attribute embeds a whole TypeStrainRibbon item and,
+/// inside it, an EmitterShape3D item for the terminal shape; each embedded item starts with its item id word.
+/// Field names follow REasy (https://github.com/seifhassine/REasy, MIT).</summary>
+[RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.TypeStrainRibbonMaterial, EfxVersion.MHWilds)]
+public partial class EFXAttributeTypeStrainRibbonMaterialV2 : EFXAttribute, IBoneRelationAttribute
+{
+	public EFXAttributeTypeStrainRibbonMaterialV2() : base(EfxAttributeType.TypeStrainRibbonMaterial) { }
+
+	public uint Flags;
+	public uint StrainRibbonItemId;
+	/// <summary>REasy flags: bits 0 textureRepeat, 1 useTerminalShape, 2 useWorldInitialPosition, 3–5 shadowType, 6–7 colorPlaceType, 8–9 scalePlaceType, 10 fixedCaternarySag, 11 enableGroupColor, 12 enableCutoff, 13 occlusionByParticleShadow, 14 quadPolygonRibbon, 15 lengthUV, 16–17 lengthUVBasePoint, 18 lengthUVLocalCoord.</summary>
+	public uint StrainRibbonFlags;
+	public Vector3 InitialPosition;
+	public Vector3 TerminalPosition;
+	public int DivisionNum;
+	public via.Range Width;
+	public via.Range Length;
+	public float ShadowMultiplier;
+	public int FrontDirectionType;
+	public int CatenaryAxis;
+	public Vector2 AxisRotation;
+	public via.Color ColorPlaceHead;
+	public via.Color ColorPlacePlace1;
+	public via.Color ColorPlacePlace2;
+	public float ColorPlacePlace1Ratio;
+	public float ColorPlacePlace2Ratio;
+	public float ScalePlaceHead;
+	public float ScalePlacePlace1;
+	public float ScalePlacePlace2;
+	public float ScalePlacePlace1Ratio;
+	public float ScalePlacePlace2Ratio;
+	public float FadeByTwistMin;
+	public float FadeByTwistMax;
+	public via.Range CutoffRatio;
+	public via.Range CutoffEnduranceLength;
+	public via.RangeI CutoffEnduranceFrame;
+	public via.Range CutoffGravity;
+	public via.Range CutoffBendScaleCoef;
+	public via.Range CutoffBendSmooth;
+	public float TextureRepeatNum;
+	/// <summary>REasy blendTypeParams.flags: bits 0–3 blendType, 4 enableColorRange, 5 usePhysicalAlphaBlend.</summary>
+	public uint BlendTypeParamsFlags;
+	public via.Color Color;
+	public via.Color ColorRange;
+	public float ColorRate;
+	public float Intensity;
+	public float EdgeBlendRange;
+	public float AlphaRate;
+
+	public uint TerminalShapeItemId;
+	public via.Range TerminalShapeRangeX;
+	public via.Range TerminalShapeRangeY;
+	public via.Range TerminalShapeRangeZ;
+	public int TerminalShapeType;
+	public int TerminalShapeRangeDivideNum;
+	public int TerminalShapeDivideAxis;
+	public int TerminalShapeRangeDivideHorizontalNum;
+	public int TerminalShapeRangeDivideVerticalNum;
+	public Vector3 TerminalShapeLocalRotation;
+	public int TerminalShapeRotationOrder;
+	public int TerminalShapeRotationCorrect;
+	public byte TerminalShapeDivideEquidistant;
+	public byte TerminalShapeDivideEquidistantCalcOuterCurveData;
+	public byte TerminalShapeDivideEquidistantRecalcEveryFrameData;
+	public byte TerminalShapeUseExtension;
+	/// <summary>Box scale X / Z; sphere horizontal / vertical angle when TerminalShapeType is 1, cylinder angle / scale when 2.</summary>
+	public via.Range TerminalShapeParam0;
+	public via.Range TerminalShapeParam1;
+
+	[RszInlineWString(ByteSize = true)] public string? TerminalJointName;
+
+	[RszConstructorParams(nameof(Version)), RszSwitch(
+		nameof(Version), ">=", EfxVersion.DD2, typeof(EfxMaterialStructV2),
+		typeof(EfxMaterialStructV1)
+	)]
+	public EfxMaterialStructBase? material;
+
+	// Takes a bone relation slot in the file header, like TypeStrainRibbon (the header's bone attribute count
+	// drops by one per instance otherwise).
+	public string? ParentBone { get; set; }
+
+	public override string ToString() => !string.IsNullOrEmpty(TerminalJointName) ? TerminalJointName : type.ToString();
+}
+
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.TypeStrainRibbonMaterialClip, EfxVersion.DD2)]
 public partial class EFXAttributeTypeStrainRibbonMaterialClip : EFXAttribute, IMaterialClipAttribute
 {
@@ -460,43 +600,58 @@ public partial class EFXAttributeTypeStrainRibbonMaterialExpression : EFXAttribu
 
     public EFXAttributeTypeStrainRibbonMaterialExpression() : base(EfxAttributeType.TypeStrainRibbonMaterialExpression) { }
 
+	// Slot names follow REasy (https://github.com/seifhassine/REasy, MIT). MHWilds adds TerminalJointName after
+	// LengthRange, so from there on the bit names below (DD2 order) are one slot early for Wilds.
 	[RszClassInstance] public BitSet expressionBits = new BitSet(22) { BitNameDict = new () {
 		[1] = nameof(color),
+		[2] = nameof(ColorRange),
+		[3] = nameof(Alpha),
+		[4] = nameof(AlphaRange),
 		[5] = nameof(posX),
 		[6] = nameof(posY),
 		[7] = nameof(posZ),
 		[8] = nameof(terminalPosX),
 		[9] = nameof(terminalPosY),
 		[10] = nameof(terminalPosZ),
+		[11] = nameof(Width),
+		[12] = nameof(WidthRange),
+		[13] = nameof(Length),
+		[14] = nameof(LengthRange),
 		[15] = nameof(color2),
+		[16] = nameof(HeadAlpha),
 		[17] = nameof(color3),
+		[18] = nameof(Place1Alpha),
 		[19] = nameof(color4),
+		[20] = nameof(Place2Alpha),
 	} };
 	public ExpressionAssignType color;
-	public ExpressionAssignType unkn2;
-	public ExpressionAssignType unkn3;
-	public ExpressionAssignType unkn4;
+	public ExpressionAssignType ColorRange;
+	public ExpressionAssignType Alpha;
+	public ExpressionAssignType AlphaRange;
 	public ExpressionAssignType posX;
 	public ExpressionAssignType posY;
 	public ExpressionAssignType posZ;
 	public ExpressionAssignType terminalPosX;
 	public ExpressionAssignType terminalPosY;
 	public ExpressionAssignType terminalPosZ;
-	public ExpressionAssignType unkn11;
-	public ExpressionAssignType unkn12;
-	public ExpressionAssignType unkn13;
-	public ExpressionAssignType unkn14;
-	public ExpressionAssignType color2;
-	public ExpressionAssignType unkn16;
-	public ExpressionAssignType color3;
-	public ExpressionAssignType unkn18;
-	public ExpressionAssignType color4;
-	public ExpressionAssignType unkn20;
+	public ExpressionAssignType Width;
+	public ExpressionAssignType WidthRange;
+	public ExpressionAssignType Length;
+	public ExpressionAssignType LengthRange;
 	[RszVersion(EfxVersion.MHWilds)]
-	public ExpressionAssignType unkn21;
+	public ExpressionAssignType TerminalJointName;
+	/// <summary>Colour place head colour.</summary>
+	public ExpressionAssignType color2;
+	public ExpressionAssignType HeadAlpha;
+	/// <summary>Colour place 1 colour.</summary>
+	public ExpressionAssignType color3;
+	public ExpressionAssignType Place1Alpha;
+	/// <summary>Colour place 2 colour.</summary>
+	public ExpressionAssignType color4;
+	public ExpressionAssignType Place2Alpha;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
-	[RszVersionExact(EfxVersion.DD2)] // TODO probably shouldn't be here, need to fully resolve MHWilds struct
-	public ExpressionAssignType unkn22;
+	/// <summary>REasy MaterialParameterExpressionFlags.materialFlags.</summary>
+	public uint MaterialFlags;
 	[RszArraySizeField(nameof(materialExpressions))] public int materialExpressionCount;
 	[RszVersion(EfxVersion.DD2), RszClassInstance, RszConstructorParams(nameof(Version))]
 	public EFXMaterialExpressionList? materialExpressions;

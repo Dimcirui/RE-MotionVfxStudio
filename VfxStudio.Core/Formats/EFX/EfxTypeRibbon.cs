@@ -105,54 +105,55 @@ public partial class EFXAttributeTypeRibbonLengthMaterial : EFXAttribute
 	public uint Flags;
 	public via.Color color1;
 	public via.Color color2;
-	public float unkn4;
-	public UndeterminedFieldType unkn5;
-	public UndeterminedFieldType unkn6;
-	public float unkn7;
-	public uint unkn8; // TODO 4-byte thing?
-	public float unkn9;
-	public float unkn10;
-	public float unkn11;
-	public float unkn12;
+	public float RibbonBlendTypeParamsColorRate;
+	public float RibbonBlendTypeParamsIntensity;
+	public float RibbonBlendTypeParamsEdgeBlendRange;
+	public float RibbonBlendTypeParamsAlphaRate;
+	public uint RibbonFlags; // TODO 4-byte thing?
+	public float RibbonSizeScalarS;
+	public float RibbonSizeScalarR;
+	public float RibbonWidthS;
+	public float RibbonWidthR;
 	[RszVersionExact(EfxVersion.DD2)]
 	public float dd2_unkn1;
 	[RszVersion(EfxVersion.MHWilds)]
 	public uint Flags2_Wilds;
 	[RszVersion(EfxVersion.DD2)]
-	public float dd2_unkn2;
+	public float RibbonTexRepeatNum;
 	[RszVersion(EfxVersion.MHWilds)]
-	public float wilds_unkn1;
+	public float RibbonShadowMultiplier;
 	[RszVersion(EfxVersion.DD2)]
-	public float dd2_unkn3;
-	public uint unkn13;
-	public float unkn14;
-	public float unkn15;
+	public float RibbonFadeSide;
+	public uint RibbonFlagsLength;
+	public float RibbonLengthS;
+	public float RibbonLengthR;
 	[RszVersion('<', EfxVersion.MHWilds)]
 	public uint Flags2;
-	public float unkn17;
-	public float unkn18;
-	public float unkn19;
-	public UndeterminedFieldType unkn20;
-	public float unkn21;
-	public float unkn22;
-	public float unkn23;
-	public float unkn24;
-	public float unkn25;
-	public float unkn26;
+	public float RibbonBasingPointS;
+	public float RibbonBasingPointR;
+	public float RibbonReleaseFixEndS;
+	public float RibbonReleaseFixEndR;
+	public float RibbonDirectionXS;
+	public float RibbonDirectionXR;
+	public float RibbonDirectionYS;
+	public float RibbonDirectionYR;
+	public float RibbonDirectionZS;
+	public float RibbonDirectionZR;
 
 	public via.Color color3;
 	public via.Color color4;
 	public via.Color color5;
-	public float unkn30;
-	public float unkn31;
-	public float unkn32;
-	public float unkn33;
-	public float unkn34;
-	public float unkn35;
-	public float unkn36;
-	public float unkn37;
-	public UndeterminedFieldType unkn38;
-	public uint unkn39;
+	public float RibbonColorPlacePlace1Ratio;
+	public float RibbonColorPlacePlace2Ratio;
+	public float RibbonScalePlaceHead;
+	public float RibbonScalePlacePlace1;
+	public float RibbonScalePlacePlace2;
+	public float RibbonScalePlacePlace1Ratio;
+	public float RibbonScalePlacePlace2Ratio;
+	public float RibbonGhostStretchS;
+	public float RibbonGhostStretchR;
+	/// <summary>REasy flags: bits 0 enableColorRange, 1 frontDirType, 2 particleIgnoreScale, 3 enableGroupColor, 4 quadPolygonRibbon.</summary>
+	public uint ItemFlags;
 
 	[RszConstructorParams(nameof(Version)), RszSwitch(
 		nameof(Version), ">=", EfxVersion.DD2, typeof(EfxMaterialStructV2),
@@ -187,23 +188,23 @@ public partial class EFXAttributeTypeRibbonLengthMaterialExpression : EFXAttribu
 		[1] = nameof(color),
 	} };
     public ExpressionAssignType color;
-    public ExpressionAssignType unkn2;
-    public ExpressionAssignType unkn3;
-    public ExpressionAssignType unkn4;
-    public ExpressionAssignType unkn5;
-    public ExpressionAssignType unkn6;
-    public ExpressionAssignType unkn7;
-    public ExpressionAssignType unkn8;
-    public ExpressionAssignType unkn9;
-    public ExpressionAssignType unkn10;
-    public ExpressionAssignType unkn11;
-    public ExpressionAssignType unkn12;
-    public ExpressionAssignType unkn13;
-    public ExpressionAssignType unkn14;
+    public ExpressionAssignType ColorRange;
+    public ExpressionAssignType Alpha;
+    public ExpressionAssignType AlphaRange;
+    public ExpressionAssignType SizeScalar;
+    public ExpressionAssignType SizeScalarRange;
+    public ExpressionAssignType Width;
+    public ExpressionAssignType WidthRange;
+    public ExpressionAssignType HeadColor;
+    public ExpressionAssignType HeadAlpha;
+    public ExpressionAssignType Place1Color;
+    public ExpressionAssignType Place1Alpha;
+    public ExpressionAssignType Place2Color;
+    public ExpressionAssignType Place2Alpha;
 
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 
-	public ExpressionAssignType unkn15;
+	public uint MaterialFlags;
 	public int materialExpressionCount;
 
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXMaterialExpressionList? materialExpressions;
@@ -269,7 +270,8 @@ public partial class EFXAttributeTypeRibbonChain : EFXAttribute
 
 	public CenterSpread SizeScalar;
 	public CenterSpread WidthSize;
-    [RszVersion(EfxVersion.MHWilds)] public uint mhws_unkn1;
+	// MHWilds 把关节数移到这里（REasy shapeDivision，https://github.com/seifhassine/REasy，MIT）；更早的版本在 VertexInfluence 之后。
+    [RszVersion(EfxVersion.MHWilds)] public uint ShapeDivisionWilds;
 	public float TextureRepeatNum;
     [RszVersion(EfxVersion.RERT)]
 	public float ShadowMultiplier;
@@ -329,11 +331,11 @@ public partial class EFXAttributeTypeRibbonChain : EFXAttribute
 	public float ScalePlace1Ratio;
 	public float ScalePlace2Ratio;
 	// 以下 5 个仍未命名（语料 1 / 1 / 1 / 0.5 / 1 居多，疑为另一组渐变）。
-	public float unkn2_43;
-	public float unkn2_44;
-	public float unkn2_45;
-	public float unkn2_46;
-	public float unkn2_47;
+	public float BlendPlaceHead;
+	public float BlendPlacePlace1;
+	public float BlendPlacePlace2;
+	public float BlendPlacePlace1Ratio;
+	public float BlendPlacePlace2Ratio;
     [RszVersion(EfxVersion.RE3, EndAt = nameof(FadeByTwistMax))]
 	public float FadeByTwistMin;
 	public float FadeByTwistMax;
@@ -343,16 +345,16 @@ public partial class EFXAttributeTypeRibbonChain : EFXAttribute
 	// public float sb_unkn3;
 	// public float re4_unkn0;
 
-    [RszVersion(EfxVersion.DD2, EndAt = nameof(dd2_unkn7))]
-	public float dd2_unkn1;
-	public float dd2_unkn2;
-	public float dd2_unkn3;
-	public float dd2_unkn4;
-	public float dd2_unkn5;
-	public float dd2_unkn6;
-	public float dd2_unkn7;
+    [RszVersion(EfxVersion.DD2, EndAt = nameof(MaxWindSpeed))]
+	public float WindBlendRateS;
+	public float WindBlendRateR;
+	public float WindBlendCurveS;
+	public float WindBlendCurveR;
+	public float WindBlendScale;
+	public float MinWindSpeed;
+	public float MaxWindSpeed;
     [RszVersion(EfxVersion.MHWilds)]
-	public float mhws_unkn2;
+	public float LimitAngle;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.TypeRibbonChainExpression, EfxVersion.RE2, EfxVersion.RERT, EfxVersion.DD2)]
@@ -364,25 +366,25 @@ public partial class EFXAttributeTypeRibbonChainExpression : EFXAttribute, IExpr
 	public EFXAttributeTypeRibbonChainExpression() : base(EfxAttributeType.TypeRibbonChainExpression) { }
 
 	[RszClassInstance] public BitSet expressionBits = new BitSet(17);
-    public ExpressionAssignType unkn1;
-    public ExpressionAssignType unkn2;
-    public ExpressionAssignType unkn3;
-    public ExpressionAssignType unkn4;
-    public ExpressionAssignType unkn5;
-    public ExpressionAssignType unkn6;
-    public ExpressionAssignType unkn7;
-    [RszVersion(EfxVersion.RE8, EndAt = nameof(unkn9))]
-    public ExpressionAssignType unkn8;
-    public ExpressionAssignType unkn9;
-    [RszVersion(EfxVersion.DD2, EndAt = nameof(unkn17))]
-    public ExpressionAssignType unkn10;
-    public ExpressionAssignType unkn11;
-    public ExpressionAssignType unkn12;
-    public ExpressionAssignType unkn13;
-    public ExpressionAssignType unkn14;
-    public ExpressionAssignType unkn15;
-    public ExpressionAssignType unkn16;
-    public ExpressionAssignType unkn17;
+    public ExpressionAssignType Color;
+    public ExpressionAssignType ColorAlpha;
+    public ExpressionAssignType ColorRange;
+    public ExpressionAssignType ColorRangeAlpha;
+    public ExpressionAssignType ColorRateEmissionRateContrastRateInnerIntensityMultiplyColorRate;
+    public ExpressionAssignType BackIntensityOuterIntensityMultiplyBlackRate;
+    public ExpressionAssignType SizeScalar;
+    [RszVersion(EfxVersion.RE8, EndAt = nameof(AlphaRate))]
+    public ExpressionAssignType SizeScalarRange;
+    public ExpressionAssignType AlphaRate;
+    [RszVersion(EfxVersion.DD2, EndAt = nameof(Place2Alpha))]
+    public ExpressionAssignType Width;
+    public ExpressionAssignType WidthRange;
+    public ExpressionAssignType HeadColor;
+    public ExpressionAssignType HeadAlpha;
+    public ExpressionAssignType Place1Color;
+    public ExpressionAssignType Place1Alpha;
+    public ExpressionAssignType Place2Color;
+    public ExpressionAssignType Place2Alpha;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
 
@@ -391,74 +393,77 @@ public partial class EFXAttributeTypeRibbonChainMaterial : EFXAttribute
 {
 	public EFXAttributeTypeRibbonChainMaterial() : base(EfxAttributeType.TypeRibbonChainMaterial) { }
 
-	public uint unkn0;
+	public uint RibbonBlendTypeParamsFlags;
 	public via.Color color1;
 	public via.Color color2;
-	public float unkn3;
-	public UndeterminedFieldType unkn4;
-	public UndeterminedFieldType unkn5;
-	public UndeterminedFieldType unkn6;
-	public uint unkn7;
-	public float unkn8;
-	public UndeterminedFieldType unkn9;
-	public float unkn10;
-	public float unkn11;
-	public float unkn12;
-	public float unkn13;
-	public float unkn14;
-	public uint unkn15;
-	public float unkn16;
-	public float unkn17;
-	public float unkn18;
+	public float RibbonBlendTypeParamsColorRate;
+	public float RibbonBlendTypeParamsIntensity;
+	public float RibbonBlendTypeParamsEdgeBlendRange;
+	public float RibbonBlendTypeParamsAlphaRate;
+	public uint RibbonFlags;
+	public float RibbonSizeScalarS;
+	public float RibbonSizeScalarR;
+	public float RibbonWidthS;
+	public float RibbonWidthR;
+	public float RibbonShapeDivision;
+	public float RibbonTexRepeatNum;
+	public float RibbonShadowMultiplier;
+	public float RibbonFadeSide;
+	public float RibbonFlagsChain;
+	public float RibbonLengthS;
+	public float RibbonLengthR;
 
-	public float unkn19;
-	public float unkn20;
+	public float RibbonAccelerationS;
+	public float RibbonAccelerationR;
 	public float color3;
 	public float color4;
 	public float color5;
 
-	public uint unkn22;
-	public float unkn23;
-	public float unkn24;
-	public float unkn25;
-	public UndeterminedFieldType unkn26;
-	public float unkn27;
-	public UndeterminedFieldType unkn28;
-	public float unkn29;
-    public UndeterminedFieldType unkn30;
-    public UndeterminedFieldType unkn31;
-    public UndeterminedFieldType unkn32;
-    public float unkn33;
-    public UndeterminedFieldType unkn34;
-    public UndeterminedFieldType unkn35;
-    public UndeterminedFieldType unkn36;
-    public float unkn37;
-    public UndeterminedFieldType unkn38;
-    public via.Color unkn39;
-    public via.Color unkn40;
-    public via.Color unkn41;
-    public float unkn42;
-    public float unkn43;
-    public float unkn44;
-    public float unkn45;
-    public float unkn46;
-    public float unkn47;
-    public float unkn48;
-    public float unkn49;
-    public float unkn50;
-    public float unkn51;
-    public float unkn52;
-    public float unkn53;
-    public float unkn54;
-    public float unkn55;
-    public UndeterminedFieldType unkn56;
-    public UndeterminedFieldType unkn57;
-    public UndeterminedFieldType unkn58;
-    public UndeterminedFieldType unkn59;
-    public float unkn60;
-    public UndeterminedFieldType unkn61;
-    public float unkn62;
-    public uint unkn63;
+	public float RibbonVertexInfluenceR;
+	public float RibbonBasingPointX;
+	public float RibbonBasingPointY;
+	public float RibbonDirectionXS;
+	public float RibbonDirectionXR;
+	public float RibbonDirectionYS;
+	public float RibbonDirectionYR;
+	public float RibbonDirectionZS;
+    public float RibbonDirectionZR;
+    public float RibbonBlendDirectionXS;
+    public float RibbonBlendDirectionXR;
+    public float RibbonBlendDirectionYS;
+    public float RibbonBlendDirectionYR;
+    public float RibbonBlendDirectionZS;
+    public float RibbonBlendDirectionZR;
+    public float RibbonAxisBlendRateS;
+    public float RibbonAxisBlendRateR;
+    public via.Color RibbonColorPlaceHead;
+    public via.Color RibbonColorPlacePlace1;
+    public via.Color RibbonColorPlacePlace2;
+    public float RibbonColorPlacePlace1Ratio;
+    public float RibbonColorPlacePlace2Ratio;
+    public float RibbonScalePlaceHead;
+    public float RibbonScalePlacePlace1;
+    public float RibbonScalePlacePlace2;
+    public float RibbonScalePlacePlace1Ratio;
+    public float RibbonScalePlacePlace2Ratio;
+    public float RibbonBlendPlaceHead;
+    public float RibbonBlendPlacePlace1;
+    public float RibbonBlendPlacePlace2;
+    public float RibbonBlendPlacePlace1Ratio;
+    public float RibbonBlendPlacePlace2Ratio;
+    public float RibbonFadeByTwistMin;
+    public float RibbonFadeByTwistMax;
+    public float RibbonWindBlendRateS;
+    public float RibbonWindBlendRateR;
+    public float RibbonWindBlendCurveS;
+    public float RibbonWindBlendCurveR;
+    public float RibbonWindBlendScale;
+    public float RibbonMinWindSpeed;
+    public float RibbonMaxWindSpeed;
+    public float RibbonLimitAngle;
+
+	// REasy: the attribute's own flags word sits between the ribbon block and the material (+264 in MHWilds).
+	[RszVersion(EfxVersion.MHWilds)] public uint Flags;
 
 	[RszConstructorParams(nameof(Version)), RszSwitch(
 		nameof(Version), ">=", EfxVersion.DD2, typeof(EfxMaterialStructV2),
@@ -487,22 +492,22 @@ public partial class EFXAttributeTypeRibbonChainMaterialExpression : EFXAttribut
 
 	public EFXAttributeTypeRibbonChainMaterialExpression() : base(EfxAttributeType.TypeRibbonChainMaterialExpression) { }
 
-    public uint unkn1_0;
-    public uint unkn1_1;
-    public uint unkn1_2;
-    public uint unkn1_3;
-    public uint unkn1_4;
-    public uint unkn1_5;
-    public uint unkn1_6;
-    public uint unkn1_7;
-    public uint unkn1_8;
-    public uint unkn1_9;
-    public uint unkn1_10;
-    public uint unkn1_12;
-    public uint unkn1_13;
-    public uint unkn1_14;
-    public uint unkn1_15;
-    public uint unkn1_16;
+    public uint EnableFlags;
+    public int RibbonMaterialColor;
+    public int RibbonMaterialColorRange;
+    public int RibbonMaterialAlpha;
+    public int RibbonMaterialAlphaRange;
+    public int RibbonMaterialSizeScalar;
+    public int RibbonMaterialSizeScalarRange;
+    public int RibbonMaterialWidth;
+    public int RibbonMaterialWidthRange;
+    public int ColorPlaceHeadColor;
+    public int ColorPlaceHeadAlpha;
+    public int ColorPlacePlace1Color;
+    public int ColorPlacePlace1Alpha;
+    public int ColorPlacePlace2Color;
+    public int ColorPlacePlace2Alpha;
+    public uint SolverSize;
     public uint unkn1_17;
     public uint unkn1_18;
 
@@ -579,23 +584,23 @@ public partial class EFXAttributeTypeRibbonFixEndExpression : ReeLib.Efx.EFXAttr
 	} };
     public ExpressionAssignType color;
     public ExpressionAssignType alpha;
-    public ExpressionAssignType unkn3;
-    public ExpressionAssignType unkn4;
-    public ExpressionAssignType unkn5;
-    public ExpressionAssignType unkn6;
-    public ExpressionAssignType unkn7;
-    [RszVersion(EfxVersion.RE8, EndAt = nameof(unkn9))]
-    public ExpressionAssignType unkn8;
-    public ExpressionAssignType unkn9;
-    [RszVersion(EfxVersion.RE4, EndAt = nameof(unkn17))]
-    public ExpressionAssignType unkn10;
-    public ExpressionAssignType unkn11;
+    public ExpressionAssignType ColorRange;
+    public ExpressionAssignType ColorRangeAlpha;
+    public ExpressionAssignType ColorRateEmissionRateContrastRateInnerIntensityMultiplyColorRate;
+    public ExpressionAssignType BackIntensityOuterIntensityMultiplyBlackRate;
+    public ExpressionAssignType SizeScalar;
+    [RszVersion(EfxVersion.RE8, EndAt = nameof(AlphaRate))]
+    public ExpressionAssignType SizeScalarRange;
+    public ExpressionAssignType AlphaRate;
+    [RszVersion(EfxVersion.RE4, EndAt = nameof(Place2Alpha))]
+    public ExpressionAssignType Width;
+    public ExpressionAssignType WidthRange;
     public ExpressionAssignType color2; // may be emissive color
-    public ExpressionAssignType unkn13;
+    public ExpressionAssignType HeadAlpha;
     public ExpressionAssignType color3; // may be emissive color
-    public ExpressionAssignType unkn15;
-    public ExpressionAssignType unkn16;
-    public ExpressionAssignType unkn17;
+    public ExpressionAssignType Place1Alpha;
+    public ExpressionAssignType Place2Color;
+    public ExpressionAssignType Place2Alpha;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
 
@@ -604,42 +609,42 @@ public partial class EFXAttributeTypeRibbonFixEndMaterial : EFXAttribute
 {
 	public EFXAttributeTypeRibbonFixEndMaterial() : base(EfxAttributeType.TypeRibbonFixEndMaterial) { }
 
-	public uint unkn0;
+	public uint RibbonBlendTypeParamsFlags;
 	public via.Color color1;
 	public via.Color color2;
-	public float unkn3;
-	public UndeterminedFieldType unkn4;
-	public UndeterminedFieldType unkn5;
-	public UndeterminedFieldType unkn6;
-	public uint unkn7;
-	public float unkn8;
-	public float unkn9;
-	public float unkn10;
-	public float unkn11;
-	public float unkn12;
-	public float unkn13;
-	public float unkn14;
-	public uint unkn15;
-	public float unkn16;
-	public float unkn17;
-	public uint	unkn18;
+	public float RibbonBlendTypeParamsColorRate;
+	public float RibbonBlendTypeParamsIntensity;
+	public float RibbonBlendTypeParamsEdgeBlendRange;
+	public float RibbonBlendTypeParamsAlphaRate;
+	public uint RibbonFlags;
+	public float RibbonSizeScalarS;
+	public float RibbonSizeScalarR;
+	public float RibbonWidthS;
+	public float RibbonWidthR;
+	public float RibbonShapeDivision;
+	public float RibbonTexRepeatNum;
+	public float RibbonShadowMultiplier;
+	public float RibbonFadeSide;
+	public float RibbonFlagsFixEnd;
+	public float RibbonBasingPointS;
+	public float	RibbonBasingPointR;
 
 	public uint unkn19;
 	public uint unkn20;
-	public float unkn21;
-    public via.Color unkn39;
-    public via.Color unkn40;
-    public via.Color unkn41;
-    public float unkn42;
-    public float unkn43;
-    public float unkn44;
-    public float unkn45;
-    public float unkn46;
-    public float unkn47;
-    public float unkn48;
-    public float unkn49;
-    public float unkn50;
-    public uint unkn51;
+	public float RibbonReleaseInterpolation;
+    public via.Color RibbonColorPlaceHead;
+    public via.Color RibbonColorPlacePlace1;
+    public via.Color RibbonColorPlacePlace2;
+    public float RibbonColorPlacePlace1Ratio;
+    public float RibbonColorPlacePlace2Ratio;
+    public float RibbonScalePlaceHead;
+    public float RibbonScalePlacePlace1;
+    public float RibbonScalePlacePlace2;
+    public float RibbonScalePlacePlace1Ratio;
+    public float RibbonScalePlacePlace2Ratio;
+    public float RibbonFadeByTwistMin;
+    public float RibbonFadeByTwistMax;
+    public uint Flags;
 
 	[RszConstructorParams(nameof(Version)), RszSwitch(
 		nameof(Version), ">=", EfxVersion.DD2, typeof(EfxMaterialStructV2),
@@ -668,22 +673,22 @@ public partial class EFXAttributeTypeRibbonFixEndMaterialExpression : EFXAttribu
 
 	public EFXAttributeTypeRibbonFixEndMaterialExpression() : base(EfxAttributeType.TypeRibbonFixEndMaterialExpression) { }
 
-    public uint unkn1_0;
-    public uint unkn1_1;
-    public uint unkn1_2;
-    public uint unkn1_3;
-    public uint unkn1_4;
-    public uint unkn1_5;
-    public uint unkn1_6;
-    public uint unkn1_7;
-    public uint unkn1_8;
-    public uint unkn1_9;
-    public uint unkn1_10;
-    public uint unkn1_12;
-    public uint unkn1_13;
-    public uint unkn1_14;
-    public uint unkn1_15;
-    public uint unkn1_16;
+    public uint EnableFlags;
+    public int RibbonMaterialColor;
+    public int RibbonMaterialColorRange;
+    public int RibbonMaterialAlpha;
+    public int RibbonMaterialAlphaRange;
+    public int RibbonMaterialSizeScalar;
+    public int RibbonMaterialSizeScalarRange;
+    public int RibbonMaterialWidth;
+    public int RibbonMaterialWidthRange;
+    public int ColorPlaceHeadColor;
+    public int ColorPlaceHeadAlpha;
+    public int ColorPlacePlace1Color;
+    public int ColorPlacePlace1Alpha;
+    public int ColorPlacePlace2Color;
+    public int ColorPlacePlace2Alpha;
+    public uint SolverSize;
     public uint unkn1_17;
     public uint unkn1_18;
 
@@ -775,24 +780,24 @@ public partial class EFXAttributeTypeRibbonFollowExpression : EFXAttribute, IExp
 		[4] = nameof(scaleRand),
 	} };
 	public ExpressionAssignType color;
-	public ExpressionAssignType unkn2;
+	public ExpressionAssignType ColorAlpha;
 	public ExpressionAssignType scale;
 	public ExpressionAssignType scaleRand;
-	public ExpressionAssignType unkn5;
-	public ExpressionAssignType unkn6;
-	public ExpressionAssignType unkn7;
+	public ExpressionAssignType ColorRateEmissionRateContrastRateInnerIntensityMultiplyColorRate;
+	public ExpressionAssignType BackIntensityOuterIntensityMultiplyBlackRate;
+	public ExpressionAssignType SizeScalar;
 
-    [RszVersion(EfxVersion.DD2, EndAt = nameof(unkn17))]
-	public ExpressionAssignType unkn8;
-	public ExpressionAssignType unkn9;
-	public ExpressionAssignType unkn10;
-	public ExpressionAssignType unkn11;
-	public ExpressionAssignType unkn12;
-	public ExpressionAssignType unkn13;
-	public ExpressionAssignType unkn14;
-	public ExpressionAssignType unkn15;
-	public ExpressionAssignType unkn16;
-	public ExpressionAssignType unkn17;
+    [RszVersion(EfxVersion.DD2, EndAt = nameof(Place2Alpha))]
+	public ExpressionAssignType SizeScalarRange;
+	public ExpressionAssignType AlphaRate;
+	public ExpressionAssignType Width;
+	public ExpressionAssignType WidthRange;
+	public ExpressionAssignType HeadColor;
+	public ExpressionAssignType HeadAlpha;
+	public ExpressionAssignType Place1Color;
+	public ExpressionAssignType Place1Alpha;
+	public ExpressionAssignType Place2Color;
+	public ExpressionAssignType Place2Alpha;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
 
@@ -822,7 +827,7 @@ public partial class EFXAttributeTypeRibbonFollowMaterial : EFXAttribute
     public Vector2 StretchDistance;
     public uint ShapeDivision;
     public uint SplineDivision;
-    public uint Unkn1;
+    public int RibbonIntervalFrame;
     public via.Color HeadColor;
     public via.Color ColorPlace1;
     public via.Color ColorPlace2;
@@ -836,9 +841,9 @@ public partial class EFXAttributeTypeRibbonFollowMaterial : EFXAttribute
     public float ScalePlace2Ratio;
 
 
-    public float Unkn2;
-    public float Unkn3;
-    public float Unkn4;
+    public float RibbonFadeByTwistMin;
+    public float RibbonFadeByTwistMax;
+    public float RibbonGhostStretchS;
     public float FadeByTwistMin;
     public uint FadeByTwistFlags; // TODO recheck
 
@@ -872,24 +877,24 @@ public partial class EFXAttributeTypeRibbonFollowMaterialExpression : EFXAttribu
 	public EFXAttributeTypeRibbonFollowMaterialExpression() : base(EfxAttributeType.TypeRibbonFollowMaterialExpression) { }
 
 	[RszClassInstance] public BitSet expressionBits = new BitSet(15);
-    public ExpressionAssignType unkn1;
-    public ExpressionAssignType unkn2;
-    public ExpressionAssignType unkn3;
-    public ExpressionAssignType unkn4;
-    public ExpressionAssignType unkn5;
-    public ExpressionAssignType unkn6;
-    public ExpressionAssignType unkn7;
-    public ExpressionAssignType unkn8;
+    public ExpressionAssignType Color;
+    public ExpressionAssignType ColorRange;
+    public ExpressionAssignType Alpha;
+    public ExpressionAssignType AlphaRange;
+    public ExpressionAssignType SizeScalar;
+    public ExpressionAssignType SizeScalarRange;
+    public ExpressionAssignType Width;
+    public ExpressionAssignType WidthRange;
     public ExpressionAssignType color1;
-    public ExpressionAssignType unkn10;
+    public ExpressionAssignType HeadAlpha;
     public ExpressionAssignType color2;
-    public ExpressionAssignType unkn12;
+    public ExpressionAssignType Place1Alpha;
     public ExpressionAssignType color3;
-    public ExpressionAssignType unkn14;
+    public ExpressionAssignType Place2Alpha;
 
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 
-	public ExpressionAssignType unkn15;
+	public uint MaterialFlags;
 	public uint materialExpressionCount;
 
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXMaterialExpressionList? materialExpressions;
@@ -900,25 +905,25 @@ public partial class EFXAttributeTypeRibbonLightweight : EFXAttribute
 {
 	public EFXAttributeTypeRibbonLightweight() : base(EfxAttributeType.TypeRibbonLightweight) { }
 
-	public uint unkn1;
+	public uint BlendTypeParamsFlags;
 	public via.Color color0;
 	public via.Color color1;
-	public float unkn2_0;
-	public uint unkn2_1;
-	public uint unkn2_2;
-	public float unkn2_3;
-	public float unkn2_4;
-	public float unkn2_5;
-	public float unkn2_6;
+	public float BlendTypeParamsColorRate;
+	public float BlendTypeParamsIntensity;
+	public float BlendTypeParamsEdgeBlendRange;
+	public float BlendTypeParamsAlphaRate;
+	public float Flags;
+	public float SizeScalarS;
+	public float SizeScalarR;
     [RszVersion(EfxVersion.RERT)]
-	public float sb_unkn0;
-	public float unkn2_7;
+	public float WidthS;
+	public float WidthR;
     [RszVersion(EfxVersion.DD2)]
-	public float dd2_unkn;
-	public uint unkn2_8;
-    [RszVersion(EfxVersion.RE3, EndAt = nameof(unkn2_10))]
-	public float unkn2_9;
-	public float unkn2_10;
+	public float ShadowMultiplier;
+	public int ShapeDivision;
+    [RszVersion(EfxVersion.RE3, EndAt = nameof(FadeByTwistMax))]
+	public float FadeByTwistMin;
+	public float FadeByTwistMax;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.TypeRibbonParticle, EfxVersion.DD2)]
@@ -926,41 +931,41 @@ public partial class EFXAttributeTypeRibbonParticle : EFXAttribute
 {
 	public EFXAttributeTypeRibbonParticle() : base(EfxAttributeType.TypeRibbonParticle) { }
 
-	public uint ukn1;
+	public uint BlendTypeParamsFlags;
 	public via.Color color1;
 	public via.Color color2;
-	public float ukn5;
-	public uint ukn6;
-	public uint ukn7;
-	public float ukn8;
-	public uint ukn9;
+	public float BlendTypeParamsColorRate;
+	public float BlendTypeParamsIntensity;
+	public float BlendTypeParamsEdgeBlendRange;
+	public float BlendTypeParamsAlphaRate;
+	public uint Flags;
 
-	public float ukn10;
-	public float ukn11;
-	public float ukn12;
-	public float ukn14;
-	public float ukn15;
-	public float ukn16;
-	public float ukn17;
+	public float SizeScalarS;
+	public float SizeScalarR;
+	public float WidthS;
+	public float WidthR;
+	public float ShapeDivision;
+	public float TexRepeatNum;
+	public float ShadowMultiplier;
 	public uint color3;
 	public uint color4;
 	public uint color5;
-	public uint ukn18;
-	public float ukn19;
-	public float ukn20;
-	public float ukn21;
-	public via.Color ukn22;
-	public via.Color ukn23;
-	public via.Color ukn24;
-	public float ukn25;
-	public float ukn26;
-	public float ukn27;
-	public float ukn28;
-	public float ukn29;
-	public float ukn30;
-	public float ukn31;
-	public float ukn32;
-	public float ukn33;
+	public int IntervalFrame;
+	public float SegmentAppearFrame;
+	public float SegmentKeepFrame;
+	public float SegmentVanishFrame;
+	public via.Color ColorPlaceHead;
+	public via.Color ColorPlacePlace1;
+	public via.Color ColorPlacePlace2;
+	public float ColorPlacePlace1Ratio;
+	public float ColorPlacePlace2Ratio;
+	public float ScalePlaceHead;
+	public float ScalePlacePlace1;
+	public float ScalePlacePlace2;
+	public float ScalePlacePlace1Ratio;
+	public float ScalePlacePlace2Ratio;
+	public float FadeByTwistMin;
+	public float FadeByTwistMax;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.TypeRibbonTrail, EfxVersion.RE7, EfxVersion.RE2, EfxVersion.RE3, EfxVersion.RERT, EfxVersion.RE4)]
@@ -1001,22 +1006,22 @@ public partial class EFXAttributeTypeRibbonParticleExpression : EFXAttribute, IE
 		[1] = nameof(color),
 	} };
     public ExpressionAssignType color;
-    public ExpressionAssignType unkn2;
-    public ExpressionAssignType unkn3;
-    public ExpressionAssignType unkn4;
-    public ExpressionAssignType unkn5;
-    public ExpressionAssignType unkn6;
-    public ExpressionAssignType unkn7;
-    public ExpressionAssignType unkn8;
-    public ExpressionAssignType unkn9;
-    public ExpressionAssignType unkn10;
-    public ExpressionAssignType unkn11;
-    public ExpressionAssignType unkn12;
-    public ExpressionAssignType unkn13;
-    public ExpressionAssignType unkn14;
-    public ExpressionAssignType unkn15;
-    public ExpressionAssignType unkn16;
-    public ExpressionAssignType unkn17;
+    public ExpressionAssignType ColorAlpha;
+    public ExpressionAssignType ColorRange;
+    public ExpressionAssignType ColorRangeAlpha;
+    public ExpressionAssignType ColorRateEmissionRateContrastRateInnerIntensityMultiplyColorRate;
+    public ExpressionAssignType BackIntensityOuterIntensityMultiplyBlackRate;
+    public ExpressionAssignType SizeScalar;
+    public ExpressionAssignType SizeScalarRange;
+    public ExpressionAssignType AlphaRate;
+    public ExpressionAssignType Width;
+    public ExpressionAssignType WidthRange;
+    public ExpressionAssignType HeadColor;
+    public ExpressionAssignType HeadAlpha;
+    public ExpressionAssignType Place1Color;
+    public ExpressionAssignType Place1Alpha;
+    public ExpressionAssignType Place2Color;
+    public ExpressionAssignType Place2Alpha;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
 
@@ -1042,15 +1047,16 @@ public partial class EFXAttributeTypeGpuRibbonFollow : EFXAttribute
 
 	// re4.exe：加载器 3d999e0 读 0x44 字节，与这里 RE4 读的字段总长一致；GPU 类型，CPU 不逐粒子模拟。
 	// FollowFlags：位 0、1、10 和 (flags>>2)&0xff 分别存入不同开关，含义未追。
-	// 文本解析器只给出 SizeScalar 一个引擎名，其余名字未核实。
-	[RszVersion(EfxVersion.RE4, EndAt = nameof(ControlPointNum))]
+	// 其余名字取自 REasy（https://github.com/seifhassine/REasy，MIT）：RE4 在 ParticleNum 前多一个 BufferType，
+	// 语料里 ControlPointNum 恒为 SegmentNum + 1。
+	[RszVersion(EfxVersion.RE4)]
     public uint FollowFlags;
+	[RszVersionExact(EfxVersion.RE4)]
+    public uint BufferType;
+	[RszVersion(EfxVersion.RE4, EndAt = nameof(ControlPointNum))]
     public uint ParticleNum;
     public uint SegmentNum;
     public uint ControlPointNum;
-	// RE4 语料里恒等于 ControlPointNum + 1（含义未追）；exe 存放位置与 ControlPointNum 互换。
-	[RszVersionExact(EfxVersion.RE4)]
-    public uint re4_unkn5;
     public via.Range SizeScalar;
 	[RszVersion(EfxVersion.RE3)]
     public Vector2 StretchDistance;
@@ -1101,7 +1107,7 @@ public partial class EFXAttributeTypeGpuRibbonLength : EFXAttribute
 	// RE4 在 SizeScalar 前多一个 dword（存入 attr+0x28，含义未知，语料恒 0）。
 	// 旧代码没有这个字段，于是把它当成 SizeScalar.s，后面的名字整体错开一格。
 	[RszVersionExact(EfxVersion.RE4)]
-    public uint unkn_re4;
+    public int BufferType;
     public via.Range SizeScalar;
 	// 引擎名 WidthSize（旧名 Width）。
     public via.Range WidthSize;
@@ -1135,16 +1141,16 @@ public partial class EFXAttributeTypeGpuRibbonLengthExpression : EFXAttribute, I
     public ExpressionAssignType color;
     public ExpressionAssignType alpha;
     public ExpressionAssignType alphaRate;
-    public ExpressionAssignType unkn4;
-    public ExpressionAssignType unkn5;
-    public ExpressionAssignType unkn6;
-    public ExpressionAssignType unkn7;
-    public ExpressionAssignType unkn8;
-    public ExpressionAssignType unkn9;
-    public ExpressionAssignType unkn10;
-    public ExpressionAssignType unkn12;
-    public ExpressionAssignType unkn13;
-    public ExpressionAssignType unkn14;
+    public ExpressionAssignType ColorRangeAlpha;
+    public ExpressionAssignType ColorRateEmissionRateContrastRateInnerIntensityMultiplyColorRate;
+    public ExpressionAssignType BackIntensityOuterIntensityMultiplyBlackRate;
+    public ExpressionAssignType AlphaRate;
+    public ExpressionAssignType SizeScalar;
+    public ExpressionAssignType SizeScalarRange;
+    public ExpressionAssignType WidthSize;
+    public ExpressionAssignType WidthSizeRange;
+    public ExpressionAssignType Length;
+    public ExpressionAssignType LengthRange;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
 
@@ -1153,42 +1159,42 @@ public partial class EFXAttributeTypeRibbonParticleMaterial : EFXAttribute
 {
 	public EFXAttributeTypeRibbonParticleMaterial() : base(EfxAttributeType.TypeRibbonParticleMaterial) { }
 
-	public uint ukn1;
+	public uint RibbonBlendTypeParamsFlags;
 	public via.Color color1;
 	public via.Color color2;
-	public float ukn5;
-	public uint ukn6;
-	public uint ukn7;
-	public float ukn8;
-	public uint ukn9;
+	public float RibbonBlendTypeParamsColorRate;
+	public float RibbonBlendTypeParamsIntensity;
+	public float RibbonBlendTypeParamsEdgeBlendRange;
+	public float RibbonBlendTypeParamsAlphaRate;
+	public uint RibbonFlags;
 
-	public float ukn10;
-	public float ukn11;
-	public float ukn12;
-	public float ukn14;
-	public int ukn15;
-	public float ukn16;
-	public float ukn17;
-	public float ukn18;
-	public uint ukn19;
-	public uint ukn20;
-	public uint ukn21;
-	public float ukn22;
-	public float ukn23;
-	public float ukn24;
+	public float RibbonSizeScalarS;
+	public float RibbonSizeScalarR;
+	public float RibbonWidthS;
+	public float RibbonWidthR;
+	public int RibbonShapeDivision;
+	public float RibbonTexRepeatNum;
+	public float RibbonShadowMultiplier;
+	public float RibbonFadeSide;
+	public uint RibbonFlagsParticle;
+	public int RibbonSplineDivision;
+	public int RibbonIntervalFrame;
+	public float RibbonSegmentAppearFrame;
+	public float RibbonSegmentKeepFrame;
+	public float RibbonSegmentVanishFrame;
 	public via.Color color3;
 	public via.Color color4;
 	public via.Color color5;
-	public float ukn25;
-	public float ukn26;
-	public float ukn27;
-	public float ukn28;
-	public float ukn29;
-	public float ukn30;
-	public float ukn31;
-	public float ukn32;
-	public float ukn33;
-	public uint ukn34;
+	public float RibbonColorPlacePlace1Ratio;
+	public float RibbonColorPlacePlace2Ratio;
+	public float RibbonScalePlaceHead;
+	public float RibbonScalePlacePlace1;
+	public float RibbonScalePlacePlace2;
+	public float RibbonScalePlacePlace1Ratio;
+	public float RibbonScalePlacePlace2Ratio;
+	public float RibbonFadeByTwistMin;
+	public float RibbonFadeByTwistMax;
+	public uint Flags;
 
     [RszConstructorParams(nameof(Version)), RszSwitch(
 		nameof(Version), ">=", EfxVersion.DD2, typeof(EfxMaterialStructV2),
@@ -1220,24 +1226,24 @@ public partial class EFXAttributeTypeRibbonParticleMaterialExpression : EFXAttri
 	public EFXAttributeTypeRibbonParticleMaterialExpression() : base(EfxAttributeType.TypeRibbonParticleMaterialExpression) { }
 
 	[RszClassInstance] public BitSet expressionBits = new BitSet(14);
-    public ExpressionAssignType unkn1;
-    public ExpressionAssignType unkn2;
-    public ExpressionAssignType unkn3;
-    public ExpressionAssignType unkn4;
-    public ExpressionAssignType unkn5;
-    public ExpressionAssignType unkn6;
-    public ExpressionAssignType unkn7;
-    public ExpressionAssignType unkn8;
+    public ExpressionAssignType Color;
+    public ExpressionAssignType ColorRange;
+    public ExpressionAssignType Alpha;
+    public ExpressionAssignType AlphaRange;
+    public ExpressionAssignType SizeScalar;
+    public ExpressionAssignType SizeScalarRange;
+    public ExpressionAssignType Width;
+    public ExpressionAssignType WidthRange;
     public ExpressionAssignType color1;
-    public ExpressionAssignType unkn10;
+    public ExpressionAssignType HeadAlpha;
     public ExpressionAssignType color2;
-    public ExpressionAssignType unkn12;
+    public ExpressionAssignType Place1Alpha;
     public ExpressionAssignType color3;
-    public ExpressionAssignType unkn14;
+    public ExpressionAssignType Place2Alpha;
 
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 
-	public ExpressionAssignType unkn15;
+	public uint MaterialFlags;
 	public uint materialExpressionCount;
 
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXMaterialExpressionList? materialExpressions;

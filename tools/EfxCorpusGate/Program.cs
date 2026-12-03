@@ -267,7 +267,7 @@ static int RunBoneAlign(string[] args)
         if (!inlineCache.TryGetValue(type, out var member))
         {
             member = null;
-            foreach (var name in new[] { "BoneName", "boneName", "JointName" })
+            foreach (var name in new[] { "BoneName", "boneName", "JointName", "TerminalJointName" })
             {
                 if (type.GetField(name) is { } f && f.FieldType == typeof(string)) { member = f; break; }
                 if (type.GetProperty(name) is { } p && p.PropertyType == typeof(string)) { member = p; break; }

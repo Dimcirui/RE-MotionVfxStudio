@@ -1,4 +1,4 @@
-// Structural edits the preview window sends (through PreviewEditorSession, without the window):
+﻿// Structural edits the preview window sends (through PreviewEditorSession, without the window):
 // add_attribute with RE4 default fields, add_entry from a Type template, duplicate, copy/paste and remove
 // entries, and the preview target following its entry while positions shift.
 // Usage: dotnet run -c Release --project tools/Re4StructureTests
@@ -134,7 +134,7 @@ var savedEntry = savedFile.Read() ? savedFile.Entries[decalEntry] : null;
 var savedBehavior = savedEntry?.Attributes.OfType<ReeLib.Efx.Structs.Pt.EFXAttributePtBehavior>().SingleOrDefault();
 var expected = decal.Parameters.Select(p => p.Name == "DecalPrefab" ? burnt : p.Value).ToArray();
 Check(savedEntry != null && savedEntry.Attributes.Select(a => a.type.ToString()).SequenceEqual(decal.Carrier) &&
-      savedBehavior is { behaviorString: PreviewBehaviorTemplates.Decal, unkn1: 2 } &&
+      savedBehavior is { behaviorString: PreviewBehaviorTemplates.Decal, Flags: 2 } &&
       savedBehavior.properties.Select(p => p.behaviorProperty).SequenceEqual(decal.Parameters.Select(p => p.Name)) &&
       savedBehavior.properties.Select(p => p.ValueText()).SequenceEqual(expected),
     "a decal carrier entry (NoDraw + EffectDecal) saves with RE4's carrier attributes and parameters; the prefab path changed to Burnt",
