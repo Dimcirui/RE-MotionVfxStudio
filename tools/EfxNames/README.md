@@ -68,6 +68,24 @@ python -I -X utf8 oni_scan.py          # → out\oni_parsers.json；需要 out\e
 
 属性 vtable 有 28 个槽，文本解析器在槽 20（与 Wilds 相同）。所有属性类型的槽 13 都指向同一个函数，按它找到 254 个 vtable，其中 162 个的解析器是空函数。脚本按名字集合把每个非空解析器匹配到 Wilds / RE4 的类型，列出多出的名字；匹配只靠名字，相似度低的多半是 Wilds / RE4 没有对应解析器的新类型。类型 id 和文件偏移还没走通，语料也还没有解包。
 
+## REasy 对照
+
+[REasy](https://github.com/seifhassine/REasy)（MIT，Copyright (c) 2025 Battlezone）的 `resources/data/efx` 给出各版本 EFX 属性的字段布局、名字、位名和枚举。这些脚本只把它当数据读，不运行 REasy 的代码。改名只取 RE4 与 MHWilds 两作一致的结果，因为只有这两作有语料门禁。改完要跑 `tools/EfxCorpusGate` 的 roundtrip 和 bonealign。
+
+```powershell
+dotnet run -c Debug --project CsDump -- out\cs_post.json            # 当前 C# 字段表（默认 RE4 与 MHWilds；可在后面列出版本名）
+python -I -X utf8 reasy_join.py <REasy> out\cs_post.json out\reasy_join.json     # 按类型 id 和偏移逐项对照
+python -I -X utf8 reasy_names.py out\reasy_join.json out\reasy_names.json        # 未知字段的候选名；两作不一致或错位的单列
+python -I -X utf8 reasy_slots.py <REasy> out\cs_post.json out\reasy_slots.json   # Expression 属性按槽位顺序取名
+python -I -X utf8 reasy_apply.py out\reasy_names.json                            # 在类体内改名（及 f32/i32/u32 类型）
+python -I -X utf8 reasy_apply_data.py out\reasy_names.json                       # 同步 FieldSemantics.re4.json 与 re4-attribute-defaults.json 的键
+python -I -X utf8 reasy_semantics.py <REasy>                                     # 生成 VfxStudio.LiveEditor\FieldSemantics.reasy.json
+python -I -X utf8 reasy_cs.py <REasy> <类型或结构名> <版本号>                     # 打印 REasy 布局对应的 C# 字段，用于新写或重写类
+```
+
+- `reasy_join.py` 的偏移只覆盖定长字段；Expression 属性以位集对象开头，偏移对不上，所以另用 `reasy_slots.py` 按槽位顺序对应。两边槽位数不同的类不处理，列在输出的 `count_mismatch` 里。
+- `FieldSemantics.reasy.json` 只补 `FieldSemantics.re4.json`（读自 re4.exe）没写的说明和位组。
+
 ## 未知字段清单
 
 ```powershell

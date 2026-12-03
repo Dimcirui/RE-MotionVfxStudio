@@ -4,6 +4,8 @@
 
 收录条件：字段名含 unk，或类型是 UndeterminedFieldType。
 
+> 2026-12-03：本清单早于 REasy 对照（`tools/EfxNames/README.md` 的“REasy 对照”一节）。那次对照按 REasy 的布局改名或重写了大部分这里列出的字段，RE4 剩 103 个、Wilds 剩 139 个未知名字段；下文的字段名和偏移已经过时，以 C# 定义为准。重新生成需要 exe 分析的中间数据（`ext.json`、`allmap.json` 等），本机 `out/` 里没有。
+
 ## 总览
 
 | 分类 | RE4 | Wilds | 说明 |

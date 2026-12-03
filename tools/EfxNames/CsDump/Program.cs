@@ -1,9 +1,15 @@
 using System.Text.Json;
 using ReeLib; using ReeLib.Efx;
 var res = new Dictionary<string, object>();
-foreach (var ver in new[]{EfxVersion.RE4, EfxVersion.MHWilds}) {
+var versions = args.Length > 1
+  ? args.Skip(1).Select(Enum.Parse<EfxVersion>).ToArray()
+  : new[]{EfxVersion.RE4, EfxVersion.MHWilds};
+foreach (var ver in versions) {
   var list = new List<object>();
-  foreach (var (id, kind) in EfxAttributeTypeRemapper.GetAllTypes(ver).OrderBy(p=>p.Key)) {
+  IEnumerable<KeyValuePair<int, EfxAttributeType>> types;
+  try { types = EfxAttributeTypeRemapper.GetAllTypes(ver).OrderBy(p=>p.Key).ToList(); }
+  catch (Exception e) { Console.WriteLine($"{ver}: {e.Message}"); continue; }
+  foreach (var (id, kind) in types) {
     string cls=null; int size=-1; string err=null; List<string[]> fields=new();
     try {
       var a = EFXAttribute.Create(ver, kind);
