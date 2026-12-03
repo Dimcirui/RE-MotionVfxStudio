@@ -17,8 +17,12 @@ namespace VfxStudio.Re4Render;
 /// <param name="Actions">PtLife triggers of a top-level entry whose Action the preview runs (Action indices).</param>
 /// <param name="Action">For an embedded entry: the Action that plays it, and its position in the embedded file.</param>
 /// <param name="Decal">An EffectDecal PtBehavior on the entry: the preview lays an approximate decal under its particles.</param>
+/// <param name="StandIn">A GPU Type run as this CPU Type (<see cref="PreviewGpuStandIn"/>); the picture is approximate.
+/// <paramref name="Offset"/> and <paramref name="Document"/> then refer to the stand-in copy (<see cref="PreviewScene.SimulationPath"/>).</param>
+/// <param name="DropTypes">Attribute type ids the worker reads but leaves out of the emitter.</param>
 public sealed record PreviewSceneEntry(int Position, int Index, string Name, string Type, PreviewDocument? Document, string? Excluded,
-    bool Logic = false, int Offset = 0, IReadOnlyList<int>? Actions = null, int? Action = null, int? Child = null, PreviewDecal? Decal = null)
+    bool Logic = false, int Offset = 0, IReadOnlyList<int>? Actions = null, int? Action = null, int? Child = null, PreviewDecal? Decal = null,
+    string? StandIn = null, IReadOnlyList<int>? DropTypes = null)
 {
     public bool Shown => (Document != null || Logic) && Excluded == null;
     /// <summary>Resources that were not found and are drawn with the checker placeholder (billboard and decal).</summary>
@@ -159,6 +163,9 @@ public sealed class PreviewScene
     public const int MaxEntries = 64;
 
     public string Path { get; }
+    /// <summary>The file the native worker loads: <see cref="Path"/>, or a copy whose GPU Types are replaced by their
+    /// CPU stand-ins (<see cref="PreviewGpuStandIn"/>). Entry offsets and documents refer to this file.</summary>
+    public string SimulationPath { get; }
     public IReadOnlyList<PreviewSceneEntry> Entries { get; }
     /// <summary>Entries embedded in child Actions that the scene runs (or left out, with the reason).</summary>
     public IReadOnlyList<PreviewSceneEntry> Children { get; }
@@ -166,9 +173,9 @@ public sealed class PreviewScene
     /// <summary>The file's structure (entries, Actions, trigger links), read with the same file.</summary>
     public PreviewEffectGraph Graph { get; }
 
-    private PreviewScene(string path, IReadOnlyList<PreviewSceneEntry> entries, IReadOnlyList<PreviewSceneEntry> children, PreviewEffectGraph graph)
+    private PreviewScene(string path, string simulationPath, IReadOnlyList<PreviewSceneEntry> entries, IReadOnlyList<PreviewSceneEntry> children, PreviewEffectGraph graph)
     {
-        Path = path; Entries = entries; Children = children; Graph = graph;
+        Path = path; SimulationPath = simulationPath; Entries = entries; Children = children; Graph = graph;
         Shown = entries.Where(e => e.Shown).Concat(children.Where(e => e.Shown)).ToArray();
     }
 
@@ -206,12 +213,12 @@ public sealed class PreviewScene
         return new
         {
             command = "load",
-            entries = Shown.Where(e => !e.Embedded).Select(e => new { path = Path, offset = e.Offset, stress_particles = e.Position == stressPosition ? stressParticles : 0,
+            entries = Shown.Where(e => !e.Embedded).Select(e => new { path = SimulationPath, offset = e.Offset, drop_types = e.DropTypes ?? [], stress_particles = e.Position == stressPosition ? stressParticles : 0,
                 ribbon_points = e.Document?.RibbonPointsPerParticle ?? 0, logic = e.Logic,
                 triggers = (e.Actions ?? []).Select(a => new { type = PtLifeTypeId, action = a }).ToArray() }).ToArray(),
             // Every Action a shown entry fires, with its embedded entries in table order.
             actions = Shown.Where(e => e.Embedded).GroupBy(e => e.Action!.Value)
-                .Select(g => new { index = g.Key, entries = g.Select(c => new { path = Path, offset = c.Offset }).ToArray() }).ToArray(),
+                .Select(g => new { index = g.Key, entries = g.Select(c => new { path = SimulationPath, offset = c.Offset }).ToArray() }).ToArray(),
             uvs_resources = uvs
         };
     }
@@ -227,32 +234,40 @@ public sealed class PreviewScene
 
     /// <param name="excluded">Entries to leave out, by position, with the reason (for example a native
     /// fault seen earlier in this document).</param>
-    public static PreviewScene Read(string path, Re4ResourceSource source, IReadOnlyDictionary<int, string>? excluded = null)
+    public static PreviewScene Read(string path, Re4ResourceSource resources, IReadOnlyDictionary<int, string>? excluded = null)
     {
         path = System.IO.Path.GetFullPath(path);
-        EfxFile file;
-        using (var stream = File.OpenRead(path))
+        var bytes = File.ReadAllBytes(path);
+        var file = new EfxFile(new FileHandler(new MemoryStream(bytes, writable: false), path) { FileVersion = (int)EfxVersion.RE4 });
+        if (!file.Read()) throw new InvalidDataException("无法读取 EFX 文件：" + path);
+        // GPU entries run as their CPU stand-ins from a copy; the copy keeps every entry and attribute position.
+        string simulationPath = file.Entries.Any(PreviewGpuStandIn.IsGpu) ? PreviewGpuStandIn.WriteStandInCopy(path, bytes) ?? path : path;
+        var simulated = file;
+        if (simulationPath != path)
         {
-            file = new EfxFile(new FileHandler(stream, path) { FileVersion = (int)EfxVersion.RE4 });
-            if (!file.Read()) throw new InvalidDataException("无法读取 EFX 文件：" + path);
+            simulated = new EfxFile(new FileHandler(new MemoryStream(File.ReadAllBytes(simulationPath), writable: false), simulationPath) { FileVersion = (int)EfxVersion.RE4 });
+            if (!simulated.Read() || simulated.Entries.Count != file.Entries.Count) throw new InvalidDataException("GPU 类型替身文件与原文件的 entry 不一致：" + path);
         }
-        // Actions the preview can run: a PlayEmitter with at least one embedded entry of a supported kind.
+        // Actions the preview can run: a PlayEmitter with at least one embedded entry of a supported kind (offsets of the
+        // embedded entries are those of the simulated file).
         var playable = new Dictionary<int, EFXAttributePlayEmitter>();
-        for (int a = 0; a < file.Actions.Count; a++)
-            if (file.Actions[a].Attributes.OfType<EFXAttributePlayEmitter>().FirstOrDefault() is { efxrData: { } inner } play &&
+        for (int a = 0; a < simulated.Actions.Count; a++)
+            if (simulated.Actions[a].Attributes.OfType<EFXAttributePlayEmitter>().FirstOrDefault() is { efxrData: { } inner } play &&
                 inner.Entries.Any(e => ChildKind(PreviewDocument.KindOf(e))))
                 playable[a] = play;
         var entries = new List<PreviewSceneEntry>();
         int shown = 0;
         for (int position = 0; position < file.Entries.Count; position++)
         {
-            var entry = file.Entries[position];
-            string type = entry.TypeAttribute?.type.ToString() ?? "无";
+            var source = file.Entries[position];
+            var entry = simulated.Entries[position];
+            string type = source.TypeAttribute?.type.ToString() ?? "无";
+            string? standIn = PreviewGpuStandIn.CpuTypeOf(source.TypeAttribute);
             string? reason = null; PreviewDocument? document = null;
             var actions = entry.Attributes.OfType<ReeLib.Efx.Structs.Pt.EFXAttributePtLife>().Select(l => l.ActionIndex).Where(playable.ContainsKey).Distinct().ToArray();
             bool logic = false;
-            var decal = entry.Attributes.OfType<ReeLib.Efx.Structs.Pt.EFXAttributePtBehavior>().Select(b => PreviewDecal.From(b, source)).FirstOrDefault(d => d != null)
-                ?.WithCarrierUvs(entry, source);
+            var decal = entry.Attributes.OfType<ReeLib.Efx.Structs.Pt.EFXAttributePtBehavior>().Select(b => PreviewDecal.From(b, resources)).FirstOrDefault(d => d != null)
+                ?.WithCarrierUvs(entry, resources);
             if (excluded != null && excluded.TryGetValue(position, out var known)) reason = known;
             else if (entry.TypeAttribute == null) reason = "没有 Type 属性，不产生粒子。";
             else if (entry.TypeAttribute is EFXAttributeTypeNoDraw && (actions.Length > 0 || decal != null))
@@ -267,7 +282,7 @@ public sealed class PreviewScene
             else if (shown >= MaxEntries) reason = $"一次最多预览 {MaxEntries} 个 entry。";
             else
             {
-                try { document = PreviewDocument.Read(path, (int)entry.Start, source); shown++; }
+                try { document = PreviewDocument.Read(simulationPath, (int)entry.Start, resources); shown++; }
                 catch (Exception ex) when (ex is NotSupportedException or InvalidDataException or FileNotFoundException or ArgumentException)
                 {
                     // A decal carrier whose own particles cannot be drawn (RE4's often have no UVSequence) still places its
@@ -276,7 +291,8 @@ public sealed class PreviewScene
                     else reason = ex.Message;
                 }
             }
-            entries.Add(new(position, entry.index, entry.name ?? "", type, document, reason, logic, (int)entry.Start, actions.Length > 0 ? actions : null, Decal: decal));
+            entries.Add(new(position, entry.index, entry.name ?? "", type, document, reason, logic, (int)entry.Start, actions.Length > 0 ? actions : null, Decal: decal,
+                StandIn: standIn, DropTypes: standIn == null ? null : PreviewGpuStandIn.DroppedTypeIds(source)));
         }
         // Embedded entries of the Actions that shown entries fire, in Action order.
         var children = new List<PreviewSceneEntry>();
@@ -296,14 +312,14 @@ public sealed class PreviewScene
                 else if (shown >= MaxEntries) reason = $"一次最多预览 {MaxEntries} 个 entry。";
                 else
                 {
-                    try { document = PreviewDocument.Read(path, offset, source); shown++; }
+                    try { document = PreviewDocument.Read(simulationPath, offset, resources); shown++; }
                     catch (Exception ex) when (ex is NotSupportedException or InvalidDataException or FileNotFoundException or ArgumentException)
                     { reason = ex.Message; }
                 }
                 children.Add(new(key, entry.index, entry.name ?? "", type, document, reason, Offset: offset, Action: a, Child: j));
             }
         }
-        return new(path, entries, children, PreviewEffectGraph.Build(file, System.IO.Path.GetFileName(path)));
+        return new(path, simulationPath, entries, children, PreviewEffectGraph.Build(file, System.IO.Path.GetFileName(path)));
     }
 }
 

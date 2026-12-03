@@ -169,6 +169,7 @@ internal static class PreviewControlReports
         ["position"] = e.Position, ["index"] = e.Index, ["name"] = e.Name, ["type"] = e.Type,
         ["shown"] = e.Shown, ["selected"] = e.Position == selected, ["excluded"] = e.Excluded,
         ["logicOnly"] = e.Logic ? true : null, ["firesActions"] = e.Actions == null ? null : new JsonArray(e.Actions.Select(a => (JsonNode?)a).ToArray()),
+        ["approximateAs"] = e.StandIn,
         ["missingResources"] = e.Missing.Count == 0 ? null : new JsonArray(e.Missing.Select(m => (JsonNode?)m).ToArray())
     }).ToArray());
 

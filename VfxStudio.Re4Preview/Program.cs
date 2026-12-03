@@ -1229,7 +1229,9 @@ void DrawComposition()
 void DrawEntrySelector()
 {
     var current=scene!.Entries.FirstOrDefault(e=>e.Position==displayedManifest?.EntryPosition);
-    string Label(PreviewSceneEntry e)=>$"[{e.Position}] {e.Name} · {e.Type}{(e.Shown?"":" · 未显示")}{(e.Missing.Count>0?" · 缺资源（占位贴图）":"")}";
+    static string StandInNote(PreviewSceneEntry e)=>$"{e.Type} 的粒子由游戏的计算着色器生成，预览拿不到逐粒子数据。这里把它当作 {e.StandIn} 用 re4.exe 的 CPU 代码模拟：随机数、Box 外壳、Life 阶段等与 GPU 有差异"+
+        (e.DropTypes is {Count:>0}?"；MeshEmitter、DepthOcclusion 与 GPU 类型自己的 Expression 不参与模拟":"")+"。";
+    string Label(PreviewSceneEntry e)=>$"[{e.Position}] {e.Name} · {e.Type}{(e.Shown && e.StandIn!=null?" · 近似":"")}{(e.Shown?"":" · 未显示")}{(e.Missing.Count>0?" · 缺资源（占位贴图）":"")}";
     int topShown=scene.Entries.Count(e=>e.Shown);
     ImGui.Text($"显示 {topShown} / {scene.Entries.Count} 个 entry");
     if(scene.Children.Count>0)
@@ -1247,6 +1249,7 @@ void DrawEntrySelector()
             if(ImGui.Selectable(Label(e),e.Position==current?.Position,selectable?ImGuiSelectableFlags.None:ImGuiSelectableFlags.Disabled) && selectable && (e.Position!=current?.Position || editorState?.Target!=null) && editorState!=null)
                 StartEditorCommand(new PreviewEditCommand("select_entry",editorState.Revision,EntryPosition:e.Position));
             if(e.Excluded!=null && ImGui.IsItemHovered()) ImGui.SetTooltip(e.Excluded);
+            else if(e.Shown && e.StandIn!=null && ImGui.IsItemHovered()) ImGui.SetTooltip(StandInNote(e));
             else if(e.Missing.Count>0 && ImGui.IsItemHovered()) ImGui.SetTooltip("找不到这些资源，用黄白格子占位贴图代替：\n"+string.Join("\n",e.Missing));
         }
         ImGui.EndCombo();
@@ -1287,6 +1290,7 @@ void DrawEntrySelector()
     ImGui.TextDisabled("把 .efx 文件拖进窗口即可打开");
     // Editing does not depend on drawing: a selected entry the preview cannot draw is still edited normally.
     if(current?.Excluded is {} reason) ImGui.TextDisabled("所选 entry 不绘制（"+reason.TrimEnd('。')+"），属性照常编辑。");
+    else if(current is {Shown:true,StandIn:not null}) {ImGui.TextColored(new Vector4(1,.75f,.35f,1),$"所选 entry 按 {current.StandIn} 近似绘制");if(ImGui.IsItemHovered()) ImGui.SetTooltip(StandInNote(current));}
     var placeholders=scene.Entries.Concat(scene.Children).Where(e=>e.Shown && e.Missing.Count>0).ToArray();
     if(placeholders.Length>0)
     {

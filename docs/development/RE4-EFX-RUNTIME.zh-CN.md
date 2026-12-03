@@ -1187,7 +1187,7 @@ RE4 语料的 4141 条 Range 全部 X == Y、基本为 0，取值写在 Z、W（
 
 #### 4.3.12 GPU 类型
 
-GPU 类型的出生、运动、动画都在计算着色器里完成；CPU 只把各属性的区间与参数作为常量上传（共享 tick 3e1b4e0 依次调用每个属性的 GPU 常量写入函数）。GpuBillboard 的计算着色器见 [RE4-EFX-GPU-BILLBOARD](RE4-EFX-GPU-BILLBOARD.zh-CN.md)（Velocity3D、Attractor、ScaleAnim 与更新顺序已读）；其余 GPU 类型仍按 CPU 公式近似：**折中实现**。
+GPU 类型的出生、运动、动画都在计算着色器里完成；CPU 只把各属性的区间与参数作为常量上传（共享 tick 3e1b4e0 依次调用每个属性的 GPU 常量写入函数）。GpuBillboard 的计算着色器见 [RE4-EFX-GPU-BILLBOARD](RE4-EFX-GPU-BILLBOARD.zh-CN.md)（Velocity3D、Attractor、ScaleAnim 与更新顺序已读）；其余 GPU 类型仍按 CPU 公式近似：**折中实现**。离线预览把 GPU entry 换成对应的 CPU 类型交给原生模拟，字段对应见 [RENDER-HOST](RE4-EFX-RENDER-HOST.zh-CN.md) §5.8。
 
 | 类型 | CPU 侧已知 | 状态 | 依据 |
 |---|---|---|---|

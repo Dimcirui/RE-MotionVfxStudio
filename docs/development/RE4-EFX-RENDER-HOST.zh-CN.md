@@ -326,7 +326,25 @@ CPU 条带走 primitivevfx 家族，宽度展开未读，折中实现为同一�
 
 ### 5.8 GPU 类型
 
-GPU 类型的出生、运动、寿命都在计算着色器中（规格 §4.3.12），原生 CPU 循环只上传常量，辅助进程拿不到逐粒子数据。阶段 1–5 中显示为占位：发射器位置处的包围框与类型名。后续两条路线：在承载器里按 CPU 公式近似（`EfxSimulator` 的经验可复用，§8.1），或在 D3D12 对照渲染器里运行游戏的计算着色器。GPU 类型在语料中的占比未统计，按占比决定先后。
+GPU 类型的出生、运动、寿命都在计算着色器中（规格 §4.3.12），原生 CPU 循环只上传常量，辅助进程拿不到逐粒子数据。预览把 GPU entry 当作对应的 CPU 类型，用 re4.exe 的 CPU 代码模拟（`PreviewGpuStandIn`）。画面是近似，界面在 entry 名后标"近似"，MCP 的 entry 列表给出 `approximateAs`。
+
+RE4 语料 48598 个 entry 中，GPU 类型 2497 个：GpuBillboard 1574、GpuMesh 489、GpuRibbonFollow 351、GpuRibbonLength 72、GpuPolygon 11。
+
+做法：
+
+- 读场景时，若文件含 GPU entry，就写一份副本到 `%TEMP%\VfxStudio\gpu-standin`，按副本内容的哈希命名，不写源文件。副本把 GPU Type 属性原位换成 CPU Type，其余属性不动，所以 entry 位置与属性序号与源文件一致。原生加载与外观读取都用副本（`PreviewScene.SimulationPath`）。
+- Spawn：GPU 文件的 MaxParticles 与 ParticleInterval 都是 1，池容量在 Type 的 ParticleNum 里。副本把两者都设为 ParticleNum 向上取 64 的倍数，上限 10000。ParticleInterval 必须等于 MaxParticles，否则池子成为一组，每 tick 只接一个粒子（规格 §2.3.1）。
+- 不参与模拟的属性：GPU Type 自己的 Expression 与 Clip；MeshEmitter 与 DepthOcclusion。后两者的更新（槽 23：3d8cbe0、3dca210）分别要读挂载的蒙皮网格和雨效的遮挡深度图，预览里没有，原生运行会崩溃。替身只从 EmitterShape3D 发射，也不做深度遮挡。这些属性在加载命令的 `drop_types` 里，字节照常读过。
+
+| GPU 类型 | 替身 | 字段对应 | 状态 |
+|---|---|---|---|
+| GpuBillboard | Billboard3D | 颜色头 7 个字相同；Rotation、SizeScalar、SizeX、SizeY 为同样的 (c, s)；Flags 位 0 → ParticleIgnoreScale 位 3；Offset 照搬 | 已确认（字段）；画面差异见下 |
+| GpuPolygon | Polygon | 颜色头；6 个 (c, s) 区间；RotationOrder 取 ZXY（CPU Polygon 97% 的取值） | RotationOrder 为折中 |
+| GpuRibbonLength | RibbonLength | 同名字段一一对应，BasingPoint = (width, length)；ShapeDivision < 2 时取 2；头尾渐变取中性值（GPU 段构建无渐变，规格 §7.2） | 已确认（字段） |
+| GpuRibbonFollow | RibbonFollow | ShapeDivision = ControlPointNum，无样条点；WidthSize 1（全宽 = SizeScalar）；StretchDistance > 0 时开绳模式（FollowFlags 位 0），把它当绳长 | 推定，未读计算着色器 |
+| GpuMesh | Mesh | GpuMesh Flags 位 2-3 → Mesh 位 8-9；Flags2 2、EmissiveColor 白、EmissiveRate 1（CPU Mesh 全部如此）；材质取 MaterialPath，无覆盖参数 | 位 27 等其余 Flags 位未对应 |
+
+与游戏画面的已知差异：随机数生成器不同（GPU 为 Wang hash，[GPU-BILLBOARD](RE4-EFX-GPU-BILLBOARD.zh-CN.md) §5.1），同一种子的粒子分布不同；Box 外壳只映射一个轴、Life 只在出生时抽第一个阶段、SizeScalar 夹在 0 以上（同上 §5）；Velocity 的 GPU 类型重映射与延迟、Attractor、GPU Noise 的位移式写法都按 CPU 公式算。
 
 ## 6. 颜色与 alpha 合成
 
@@ -540,7 +558,7 @@ P1 的游戏录像外观对照和完整分辨率一万粒子 60 fps 仍是未完
 | 5 | 同一进程内重跑的确定性 | 拖动与编辑重跑 | 整节恢复可写节与竞技场；P1 验收 |
 | 6 | LegacyMode2016 / 2018 发行版取值（规格 §8 第 4 项） | 首批出生时刻、ScaleAnim 首帧、类型分派位置 | 按 0 运行；`set_globals` 提供切换 |
 | 7 | 子 Action 不运行（嵌套加载器 3cfadc0 未解析） | 依赖 PtLife / PtColliderAction 的特效不完整 | P6 |
-| 8 | GPU 类型没有原生逐粒子数据 | GPU 类型只有近似 | §5.8 |
+| 8 | GPU 类型没有原生逐粒子数据 | GPU 类型按 CPU 替身近似，MeshEmitter 不参与 | §5.8；需要逐粒子一致时在 D3D12 对照渲染器里运行计算着色器 |
 | 9 | 辅助进程启动耗时与可写节恢复耗时未测 | 崩溃恢复、重跑延迟 | P0 / P1 实测，必要时预启动备用进程 |
 
 ## 12. 实施状态补充（2026-11-15）
