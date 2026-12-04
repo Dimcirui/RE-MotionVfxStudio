@@ -29,7 +29,7 @@ public partial class EFXAttributeTransform2DClip : EFXAttribute, IClipAttribute
 	public EFXAttributeTransform2DClip() : base(EfxAttributeType.Transform2DClip) { }
 
 	[RszClassInstance] public BitSet clipBits = new BitSet(32);
-    public int UserData;
+    public uint UserData;
 	[RszClassInstance] public EfxClipData clipData = new();
 }
 
@@ -56,8 +56,8 @@ public partial class EFXAttributeTransform2DModifierDelayFrame : EFXAttribute
 {
 	public EFXAttributeTransform2DModifierDelayFrame() : base(EfxAttributeType.Transform2DModifierDelayFrame) { }
 
-	public uint frameDelay;
-	public uint unkn1;
+	public int DelayFrameS;
+	public int DelayFrameR;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.Transform3D, EfxVersion.DMC5, EfxVersion.RE4, EfxVersion.Pragmata)]
@@ -109,7 +109,7 @@ public partial class EFXAttributeTransform3DClip : EFXAttribute, IClipAttribute
     public EFXAttributeTransform3DClip() : base(EfxAttributeType.Transform3DClip) { }
 
 	[RszClassInstance] public BitSet clipBits = new BitSet(9);
-    uint unkn1;
+    uint UserData;
 	[RszClassInstance] public EfxClipData clipData = new();
 }
 
@@ -118,8 +118,8 @@ public partial class EFXAttributeTransform3DModifierDelayFrame : EFXAttribute
 {
 	public EFXAttributeTransform3DModifierDelayFrame() : base(EfxAttributeType.Transform3DModifierDelayFrame) { }
 
-	public uint frameDelay;
-	public uint unkn1;
+	public int DelayFrameS;
+	public int DelayFrameR;
 
 }
 
@@ -136,35 +136,35 @@ public partial class EFXAttributeTransform3DModifier : ReeLib.Efx.EFXAttribute
     public uint Flags;
 
     // 起始值：对应组的 bit6-8 置位时替换 Transform3D 的值。
-    public CenterSpread TranslationStartX;
-    public CenterSpread TranslationStartY;
-    public CenterSpread TranslationStartZ;
-    public CenterSpread RotationStartX;
-    public CenterSpread RotationStartY;
-    public CenterSpread RotationStartZ;
-    public CenterSpread ScaleStartX;
-    public CenterSpread ScaleStartY;
-    public CenterSpread ScaleStartZ;
+    public CenterSpread TranslateX;
+    public CenterSpread TranslateY;
+    public CenterSpread TranslateZ;
+    public CenterSpread RotateX;
+    public CenterSpread RotateY;
+    public CenterSpread RotateZ;
+    public CenterSpread ScaleX;
+    public CenterSpread ScaleY;
+    public CenterSpread ScaleZ;
 
     // 每轴 {速度, 系数}：每 1/60 秒一帧 值 += n·v，然后 v *= Coef^n（n = dt·60）。速度单位是每帧，不是每秒；缩放不夹到 0。
-    public CenterSpread TranslationVelocityX;
-    public CenterSpread TranslationVelocityXCoef;
-    public CenterSpread TranslationVelocityY;
-    public CenterSpread TranslationVelocityYCoef;
-    public CenterSpread TranslationVelocityZ;
-    public CenterSpread TranslationVelocityZCoef;
-    public CenterSpread RotationVelocityX;
-    public CenterSpread RotationVelocityXCoef;
-    public CenterSpread RotationVelocityY;
-    public CenterSpread RotationVelocityYCoef;
-    public CenterSpread RotationVelocityZ;
-    public CenterSpread RotationVelocityZCoef;
-    public CenterSpread ScaleVelocityX;
-    public CenterSpread ScaleVelocityXCoef;
-    public CenterSpread ScaleVelocityY;
-    public CenterSpread ScaleVelocityYCoef;
-    public CenterSpread ScaleVelocityZ;
-    public CenterSpread ScaleVelocityZCoef;
+    public CenterSpread TranslateXAdd;
+    public CenterSpread TranslateXAddCoef;
+    public CenterSpread TranslateYAdd;
+    public CenterSpread TranslateYAddCoef;
+    public CenterSpread TranslateZAdd;
+    public CenterSpread TranslateZAddCoef;
+    public CenterSpread RotateXAdd;
+    public CenterSpread RotateXAddCoef;
+    public CenterSpread RotateYAdd;
+    public CenterSpread RotateYAddCoef;
+    public CenterSpread RotateZAdd;
+    public CenterSpread RotateZAddCoef;
+    public CenterSpread ScaleXAdd;
+    public CenterSpread ScaleXAddCoef;
+    public CenterSpread ScaleYAdd;
+    public CenterSpread ScaleYAddCoef;
+    public CenterSpread ScaleZAdd;
+    public CenterSpread ScaleZAddCoef;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.PtTransform2D, EfxVersion.DMC5, EfxVersion.RE8)]
@@ -173,9 +173,9 @@ public partial class EFXAttributePtTransform2D : ReeLib.Efx.EFXAttribute
     public EFXAttributePtTransform2D() : base(EfxAttributeType.PtTransform2D) { }
 
     // 字段名取自 MonsterHunterWilds.exe 文本解析器（vtable e100830），布局与 Transform2D 相同。
-    public Vector2 LocalPosition;
+    public Vector2 Position;
     public float LocalRotation;
-    public Vector2 LocalScale;
+    public Vector2 Scale;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.PtTransform2DClip, EfxVersion.RE8)]
@@ -187,7 +187,7 @@ public partial class EFXAttributePtTransform2DClip : EFXAttribute, IClipAttribut
 	public EFXAttributePtTransform2DClip() : base(EfxAttributeType.PtTransform2DClip) { }
 
 	[RszClassInstance] public BitSet clipBits = new BitSet(5);
-    public UndeterminedFieldType unkn1;
+    public uint UserData;
 	[RszClassInstance] public EfxClipData clipData = new();
 }
 
@@ -211,7 +211,7 @@ public partial class EFXAttributePtTransform3DClip : EFXAttribute, IClipAttribut
     public EFXAttributePtTransform3DClip() : base(EfxAttributeType.PtTransform3DClip) { }
 
 	[RszClassInstance] public BitSet clipBits = new BitSet(9);
-    public uint unkn1;
+    public uint UserData;
 	[RszClassInstance] public EfxClipData clipData = new();
 }
 
@@ -224,25 +224,25 @@ public partial class EFXAttributePtTransform3DExpression : EFXAttribute, IExpres
 	public EFXAttributePtTransform3DExpression() : base(EfxAttributeType.PtTransform3DExpression) { }
 
 	[RszClassInstance] public BitSet expressionBits = new BitSet(9) { BitNameDict = new () {
-		[1] = nameof(posX),
-		[2] = nameof(posY),
-		[3] = nameof(posZ),
-		[4] = nameof(rotationX),
-		[5] = nameof(rotationY),
-		[6] = nameof(rotationZ),
-		[7] = nameof(scaleX),
-		[8] = nameof(scaleY),
-		[9] = nameof(scaleZ),
+		[1] = nameof(LocalPositionX),
+		[2] = nameof(LocalPositionY),
+		[3] = nameof(LocalPositionZ),
+		[4] = nameof(LocalRotationX),
+		[5] = nameof(LocalRotationY),
+		[6] = nameof(LocalRotationZ),
+		[7] = nameof(LocalScaleX),
+		[8] = nameof(LocalScaleY),
+		[9] = nameof(LocalScaleZ),
 	} };
-	public ExpressionAssignType posX;
-	public ExpressionAssignType posY;
-	public ExpressionAssignType posZ;
-	public ExpressionAssignType rotationX;
-	public ExpressionAssignType rotationY;
-	public ExpressionAssignType rotationZ;
-	public ExpressionAssignType scaleX;
-	public ExpressionAssignType scaleY;
-	public ExpressionAssignType scaleZ;
+	public ExpressionAssignType LocalPositionX;
+	public ExpressionAssignType LocalPositionY;
+	public ExpressionAssignType LocalPositionZ;
+	public ExpressionAssignType LocalRotationX;
+	public ExpressionAssignType LocalRotationY;
+	public ExpressionAssignType LocalRotationZ;
+	public ExpressionAssignType LocalScaleX;
+	public ExpressionAssignType LocalScaleY;
+	public ExpressionAssignType LocalScaleZ;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
 
@@ -272,8 +272,8 @@ public partial class EFXAttributeRotateAnimDelayFrame : EFXAttribute
 {
 	public EFXAttributeRotateAnimDelayFrame() : base(EfxAttributeType.RotateAnimDelayFrame) { }
 
-	public uint frameDelay;
-	public uint unkn2;
+	public int DelayFrameS;
+	public int DelayFrameR;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.RotateAnimExpression, EfxVersion.RE7, EfxVersion.DMC5, EfxVersion.RE4)]
@@ -328,8 +328,8 @@ public partial class EFXAttributeScaleAnimDelayFrame : EFXAttribute
 {
 	public EFXAttributeScaleAnimDelayFrame() : base(EfxAttributeType.ScaleAnimDelayFrame) { }
 
-	public uint frameDelay;
-	public uint unkn2;
+	public int DelayFrameS;
+	public int DelayFrameR;
 
 }
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.ScaleAnimExpression, EfxVersion.DMC5, EfxVersion.RE4)]

@@ -55,7 +55,7 @@ public static class PreviewFieldActivity
             }
             if (c.In != null && !c.In.Any(v => Same(text, v))) result = false;
             if (c.Not != null && c.Not.Any(v => Same(text, v))) result = false;
-            if (c.NonZero == true && (text is "false" or "" || IsZero(text))) result = false;
+            if (c.NonZero == true && (text.Length == 0 || string.Equals(text, "false", StringComparison.OrdinalIgnoreCase) || IsZero(text))) result = false;
         }
         if (c.All != null)
             foreach (var child in c.All)

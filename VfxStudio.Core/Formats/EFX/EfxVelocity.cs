@@ -13,18 +13,19 @@ public partial class EFXAttributeVelocity2D : EFXAttribute
 	// 字段名取自 MonsterHunterWilds.exe 的文本解析器（vtable e0fa910 槽 20），偏移由块构建器（槽 16）对回文件。
 	// Angle / Speed / SpeedCoef / GravityRate 在引擎里各是一对 float，采样方式没读，所以用 via.Range。
 	// 引擎的 Offset、Size 也各是两个 float；这里拆成 X / Y，与 Velocity2DExpression 的槽名一致。
+	// SpeedDelayFrame、GravityDelayFrame 两个名字取自 REasy 的布局。它们的位置与 Velocity3D 的同名字段一致，
+	// 由 Flags 的 bit 0、bit 1 打开。DMC5 一代没有 Flags 和这两组帧数，Offset 紧接在 SpeedCoef 后面。
+	// REasy 从 SF6 起就是新布局，这里沿用 RE4 起的门槛，因为 SF6 没有语料可核对。
 	[RszVersion(EfxVersion.RE4)]
 	public uint Flags;
 
 	public via.Range Angle;
 	public via.Range Speed;
 	public via.Range SpeedCoef;
+	[RszVersion(EfxVersion.RE4)]
+	public via.RangeI SpeedDelayFrame;
 
-	public float unkn1_6;
-    [RszVersion(EfxVersion.RE4)]
-	public uint re4_unkn0;
 	public float OffsetX;
-    [RszVersion(EfxVersion.RE4)]
 	public float OffsetY;
 
 	public float SizeX;
@@ -32,17 +33,16 @@ public partial class EFXAttributeVelocity2D : EFXAttribute
 	// 解析器按枚举名 Direction / Normal / Radial 读入。
 	public uint VelocityType;
 	public via.Range GravityRate;
-    [RszVersion(EfxVersion.RE4, EndAt = nameof(re4_unkn2_1))]
-	public uint re4_unkn2_0;
-	public uint re4_unkn2_1;
+	[RszVersion(EfxVersion.RE4)]
+	public via.RangeI GravityDelayFrame;
 }
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.Velocity2DDelayFrame, EfxVersion.MHWilds)]
 public partial class EFXAttributeVelocity2DDelayFrame : EFXAttribute
 {
 	public EFXAttributeVelocity2DDelayFrame() : base(EfxAttributeType.Velocity2DDelayFrame) { }
 
-	public uint DelayFrames;
-	public uint Unkn1;
+	public int DelayFrameS;
+	public int DelayFrameR;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.Velocity2DExpression, EfxVersion.RERT, EfxVersion.RE4, EfxVersion.DD2)]
@@ -54,13 +54,13 @@ public partial class EFXAttributeVelocity2DExpression : EFXAttribute, IExpressio
 	public EFXAttributeVelocity2DExpression() : base(EfxAttributeType.Velocity2DExpression) { }
 
 	// re4.exe 槽位（A 类：引擎没有槽位名，按 applier 写回的宿主字段命名，bit i = 槽位 i）。运算 = op(文件原值, 表达式)，每帧重算；Angle 槽按角度。
-	[RszClassInstance] public BitSet expressionBits = new BitSet(13) { BitNames = [ nameof(Speed), nameof(SpeedRange), nameof(SpeedCoef), nameof(SpeedCoefRange), nameof(GravityRate), nameof(GravityRateRange), nameof(Angle), nameof(AngleRange), nameof(OffsetX), nameof(OffsetY), nameof(SizeX), nameof(SizeY), nameof(VelocityType) ] };
+	[RszClassInstance] public BitSet expressionBits = new BitSet(13) { BitNames = [ nameof(Speed), nameof(SpeedRange), nameof(SpeedCoef), nameof(SpeedCoefRange), nameof(Gravity), nameof(GravityRange), nameof(Angle), nameof(AngleRange), nameof(OffsetX), nameof(OffsetY), nameof(SizeX), nameof(SizeY), nameof(VelocityType) ] };
     public ExpressionAssignType Speed;
     public ExpressionAssignType SpeedRange;
     public ExpressionAssignType SpeedCoef;
     public ExpressionAssignType SpeedCoefRange;
-    public ExpressionAssignType GravityRate;
-    public ExpressionAssignType GravityRateRange;
+    public ExpressionAssignType Gravity;
+    public ExpressionAssignType GravityRange;
     public ExpressionAssignType Angle;
     public ExpressionAssignType AngleRange;
     [RszVersion(EfxVersion.RE4, EndAt = nameof(VelocityType))]
@@ -105,8 +105,8 @@ public partial class EFXAttributeVelocity3DDelayFrame : EFXAttribute
 {
 	public EFXAttributeVelocity3DDelayFrame() : base(EfxAttributeType.Velocity3DDelayFrame) { }
 
-	public uint frameDelay;
-	public uint unkn2;
+	public int DelayFrameS;
+	public int DelayFrameR;
 
 }
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.Velocity3DExpression, EfxVersion.RE3, EfxVersion.RE8, EfxVersion.RERT, EfxVersion.RE4)]
@@ -125,19 +125,19 @@ public partial class EFXAttributeVelocity3DExpression : EFXAttribute, IExpressio
 	public Vector2 range3;
 
 	// re4.exe 槽位（A 类：引擎没有槽位名，按 applier 写回的宿主字段命名，bit i = 槽位 i）。运算 = op(文件原值, 表达式)，每帧重算；
-	[RszClassInstance] public BitSet expressionBits = new BitSet(19) { BitNames = [ nameof(Speed), nameof(SpeedRange), nameof(SpeedCoef), nameof(SpeedCoefRange), nameof(GravityRate), nameof(GravityRateRange), nameof(DirX), nameof(DirXRange), nameof(DirY), nameof(DirYRange), nameof(DirZ), nameof(DirZRange), nameof(OffsetX), nameof(OffsetY), nameof(OffsetZ), nameof(SizeX), nameof(SizeY), nameof(SizeZ), nameof(VelocityType) ] };
+	[RszClassInstance] public BitSet expressionBits = new BitSet(19) { BitNames = [ nameof(Speed), nameof(SpeedRange), nameof(SpeedCoef), nameof(SpeedCoefRange), nameof(Gravity), nameof(GravityRange), nameof(DirectionX), nameof(DirectionXRange), nameof(DirectionY), nameof(DirectionYRange), nameof(DirectionZ), nameof(DirectionZRange), nameof(OffsetX), nameof(OffsetY), nameof(OffsetZ), nameof(SizeX), nameof(SizeY), nameof(SizeZ), nameof(VelocityType) ] };
 	public ExpressionAssignType Speed;
 	public ExpressionAssignType SpeedRange;
 	public ExpressionAssignType SpeedCoef;
 	public ExpressionAssignType SpeedCoefRange;
-	public ExpressionAssignType GravityRate;
-	public ExpressionAssignType GravityRateRange;
-	public ExpressionAssignType DirX;
-	public ExpressionAssignType DirXRange;
-	public ExpressionAssignType DirY;
-	public ExpressionAssignType DirYRange;
-	public ExpressionAssignType DirZ;
-	public ExpressionAssignType DirZRange;
+	public ExpressionAssignType Gravity;
+	public ExpressionAssignType GravityRange;
+	public ExpressionAssignType DirectionX;
+	public ExpressionAssignType DirectionXRange;
+	public ExpressionAssignType DirectionY;
+	public ExpressionAssignType DirectionYRange;
+	public ExpressionAssignType DirectionZ;
+	public ExpressionAssignType DirectionZRange;
 
     [RszVersion(">", EfxVersion.RERT, EndAt = nameof(OffsetY))]
 	public ExpressionAssignType OffsetX;
@@ -177,8 +177,8 @@ public partial class EFXAttributeAngularVelocity2DDelayFrame : EFXAttribute
 {
 	public EFXAttributeAngularVelocity2DDelayFrame() : base(EfxAttributeType.AngularVelocity2DDelayFrame) { }
 
-	public uint DelayFrames;
-	public uint Unkn1;
+	public int DelayFrameS;
+	public int DelayFrameR;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.AngularVelocity3D, EfxVersion.DMC5, EfxVersion.RE4)]
@@ -187,7 +187,7 @@ public partial class EFXAttributeAngularVelocity3D : EFXAttribute
 	public EFXAttributeAngularVelocity3D() : base(EfxAttributeType.AngularVelocity3D) { }
 
 	public uint Flags;
-	public RotationOrder RotationOrder;
+	public RotationOrder Order;
 	public via.Range Radius;
 	public via.Range AddRadius;
 	public float AddRadiusCoef;
@@ -205,8 +205,8 @@ public partial class EFXAttributeAngularVelocity3DDelayFrame : EFXAttribute
 {
 	public EFXAttributeAngularVelocity3DDelayFrame() : base(EfxAttributeType.AngularVelocity3DDelayFrame) { }
 
-	public uint frameDelay;
-	public uint unkn1;
+	public int DelayFrameS;
+	public int DelayFrameR;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.PtVelocity2D, EfxVersion.RERT)]
@@ -249,7 +249,7 @@ public partial class EFXAttributePtVelocity3DClip : EFXAttribute, IClipAttribute
     public EFXAttributePtVelocity3DClip() : base(EfxAttributeType.PtVelocity3DClip) { }
 
 	[RszClassInstance] public BitSet clipBits = new BitSet(4);
-    uint unkn1;
+    uint UserData;
 	[RszClassInstance] public EfxClipData clipData = new();
 }
 

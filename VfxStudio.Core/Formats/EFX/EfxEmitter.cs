@@ -33,7 +33,7 @@ public partial class EFXAttributeEmitterColorClip : EFXAttribute, IClipAttribute
     /// </summary>
 	// public uint colorClipBits;
 	[RszClassInstance] public BitSet clipBits = new BitSet(4) { BitNames = ["R", "G", "B", "A"] };
-	public uint unkn1;
+	public uint UserData;
 	[RszClassInstance] public EfxClipData clipData = new();
 
     public override string ToString() => $"PtColorClip: {clipBits}";
@@ -88,14 +88,14 @@ public partial class EFXAttributeEmitterShape3D : EFXAttribute
     public InnerOuter RangeZ;
     public Shape3DType ShapeType;
 	public uint RangeDivideNum;
-	public AxisXYZ RangeDivideAxis;
+	public AxisXYZ DivideAxis;
 	[RszVersion(">", EfxVersion.RE3, EndAt = nameof(RangeDivideVerticalNum))]
 	public uint RangeDivideHorizontalNum;
 	public uint RangeDivideVerticalNum;
     public Vector3 LocalRotation;
 
     public RotationOrder RotationOrder;
-	[RszVersion(EfxVersion.RE2, EndAt = nameof(ScaleVertical))]
+	[RszVersion(EfxVersion.RE2, EndAt = nameof(BoxScaleZ))]
     public RotationCorrectType RotationCorrect;
 
     [RszVersion(EfxVersion.RE4, EndAt = nameof(DivideEquidistantRecalcEveryFrameData))]
@@ -106,8 +106,8 @@ public partial class EFXAttributeEmitterShape3D : EFXAttribute
 	[RszVersion('>', EfxVersion.RE3)]
     public bool UseExtension;
 
-    public StartSpan ScaleHorizontal;//Cylinder angle on cylinder shape
-    public StartSpan ScaleVertical;
+    public StartSpan BoxScaleX;//Cylinder angle on cylinder shape
+    public StartSpan BoxScaleZ;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.EmitterShape3DExpression, EfxVersion.RE7, EfxVersion.DMC5, EfxVersion.RE3, EfxVersion.RE4)]
@@ -149,10 +149,10 @@ public partial class EFXAttributeMeshEmitter : EFXAttribute
 {
     public EFXAttributeMeshEmitter() : base(EfxAttributeType.MeshEmitter) { }
 
-	public uint Flags;
+	public uint Attribute;
 	public float YNormalRange;
-	public int PartsNumber;
-	public int ClusterNumber;
+	public int PartsNo;
+	public int ClusterNo;
 
 	public RotationOrder RotationOrder;
 	public Vector3 LocalScale;
@@ -197,10 +197,10 @@ public partial class EFXAttributeMeshEmitterV2 : EFXAttribute
 {
     public EFXAttributeMeshEmitterV2() : base(EfxAttributeType.MeshEmitter) { }
 
-	public uint Flags;
+	public uint Attribute;
 	public float YNormalRange;
-	public int PartsNumber;
-	public int ClusterNumber;
+	public int PartsNo;
+	public int ClusterNo;
 
 	public RotationOrder RotationOrder;
 	public Vector3 LocalScale;
@@ -240,7 +240,7 @@ public partial class EFXAttributeMeshEmitterClip : ReeLib.Efx.EFXAttribute, ICli
     public EFXAttributeMeshEmitterClip() : base(EfxAttributeType.MeshEmitterClip) { }
 
 	[RszClassInstance] public BitSet clipBits = new BitSet(9);
-    public uint unkn1;
+    public uint UserData;
 	[RszClassInstance] public EfxClipData clipData = new();
 }
 
@@ -290,7 +290,7 @@ public partial class EFXAttributeEmitterHSV : EFXAttribute
 
 	public uint Flags;
 	public uint Hue;
-	public via.Color color;
+	public via.Color Saturate;
 	public via.RangeI Range1;
 	public via.RangeI Range2;
 	public via.RangeI Range3;

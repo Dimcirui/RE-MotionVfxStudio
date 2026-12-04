@@ -59,10 +59,18 @@ def spec_for(name, version):
     return None
 
 
+def type_size(t):
+    # REasy writes arrays as <scalar>x<count>, e.g. i32x2 for an int range, u32x8 for a block of words.
+    if t in TYPE_SIZE:
+        return TYPE_SIZE[t]
+    m = re.fullmatch(r'([a-z]+\d+)x(\d+)', t)
+    return TYPE_SIZE[m.group(1)] * int(m.group(2)) if m and m.group(1) in TYPE_SIZE else None
+
+
 def reasy_fields(spec):
     out = []
     for f in spec['fields']:
-        size = TYPE_SIZE.get(f['type'])
+        size = type_size(f['type'])
         out.append({'at': f['at'], 'size': size, 'type': f['type'], 'name': f.get('name'),
                     'bits': f.get('bits'), 'enum': f.get('enum'), 'enums': f.get('enums')})
     return out
@@ -82,8 +90,10 @@ for game, entries in cs.items():
                'reasy_size': spec['size'] if spec else None, 'fields': []}
         rf = reasy_fields(spec) if spec else []
         at, fixed = 0, True
-        for name, t in e['fields']:
-            size = SZ.get(t)
+        for field in e['fields']:
+            name, t = field[0], field[1]
+            # CsDump gives the byte length of fields whose size depends on the instance (BitSet).
+            size = int(field[2]) if len(field) > 2 else SZ.get(t)
             if size is None or not fixed:
                 fixed = False
                 row['fields'].append({'name': name, 'type': t, 'at': None})

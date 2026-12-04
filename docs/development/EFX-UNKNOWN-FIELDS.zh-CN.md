@@ -4,7 +4,7 @@
 
 收录条件：字段名含 unk，或类型是 UndeterminedFieldType。
 
-> 2026-12-03：本清单早于 REasy 对照（`tools/EfxNames/README.md` 的“REasy 对照”一节）。那次对照按 REasy 的布局改名或重写了大部分这里列出的字段，RE4 剩 103 个、Wilds 剩 139 个未知名字段；下文的字段名和偏移已经过时，以 C# 定义为准。重新生成需要 exe 分析的中间数据（`ext.json`、`allmap.json` 等），本机 `out/` 里没有。
+> 2026-12-03：本清单早于 REasy 对照（`tools/EfxNames/README.md` 的“REasy 对照”一节）。那次对照按 REasy 的布局改名或重写了大部分这里列出的字段，RE4 剩 103 个、Wilds 剩 139 个未知名字段；下文的字段名和偏移已经过时，以 C# 定义为准。2026-12-04 修正对照脚本后又按 REasy 改了 Velocity2D 的 4 个字段和另外 89 个字段（各 DelayFrame 类、Clip 的 UserData / MaterialFlags、FluidSimulator2D、TypeGpuMeshTrailExpression 等），RE4 剩 7 个、Wilds 剩 17 个名字含 unk 的字段；下文只删掉了 Velocity2D 一节。重新生成需要 exe 分析的中间数据（`ext.json`、`allmap.json` 等），本机 `out/` 里没有。
 
 ## 总览
 
@@ -127,9 +127,6 @@
 
 ### TypeStrainRibbon（id 114，语料 164，1 个）
 - **已对上，引擎不给名字**：`unkn3_4` +48
-
-### Velocity2D（id 78，语料 78，4 个）
-- **已对上，引擎不给名字**：`unkn1_6` +28、`re4_unkn0` +32、`re4_unkn2_0` +64、`re4_unkn2_1` +68
 
 ### TypeGpuRibbonLength（id 249，语料 72，1 个）
 - **已对上，引擎不给名字**：`unkn_re4` +32
@@ -593,9 +590,6 @@
 
 ### VectorFieldParameterClip（id 184，语料 0，1 个）
 - **解析器是空函数**：`unkn1` ?
-
-### Velocity2D（id 81，语料 0，4 个）
-- **已对上，引擎不给名字**：`unkn1_6` +28、`re4_unkn0` +32、`re4_unkn2_0` +64、`re4_unkn2_1` +68
 
 ### Velocity2DDelayFrame（id 80，语料 0，1 个）
 - **解析器是空函数**：`Unkn1` +4

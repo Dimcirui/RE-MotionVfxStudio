@@ -160,22 +160,22 @@ public partial class EFXAttributeTypeStrainRibbonV3 : EFXAttribute, IBoneRelatio
     public Vector3 InitialPosition;
 	// 终点：在 boneName 骨骼（找不到时为发射器）坐标系里。
     public Vector3 TerminalPosition;
-    public int SegmentNum;
+    public int DivisionNum;
     public CenterSpread Width;
 	// 绳长；两端距离 < Length × 尺寸且 SegmentNum ≥ 2 时沿 SagAxis 下垂成悬链线（3d5d3c0）。
     public CenterSpread Length;
     public float ShadowMultiplier;
     public uint FrontDirectionType;
 	// 下垂轴：{+X, +Y, +Z, −X, −Y, −Z} 的索引，4 = 向下。
-    public uint SagAxis;
+    public uint CatenaryAxis;
 	// 度（×π/180，3d60608）。
     public via.Range AxisRotation;
 	// 渐变色块（3cffac0 读取；名字按 TypeRibbonLength 的同类字段推断）。
-    public via.Color HeadColor;
-    public via.Color ColorPlace1;
-    public via.Color ColorPlace2;
-	public float ColorPlace1Ratio;
-    public float ColorPlace2Ratio;
+    public via.Color Head;
+    public via.Color Place1;
+    public via.Color Place2;
+	public float Place1Ratio;
+    public float Place2Ratio;
     public float FadeByTwistMin;
     public float FadeByTwistMax;
 	// 断绳（Flags 0x400）：拉伸超过 EnduranceLength 并持续超过 EnduranceFrame 帧后断开；断开后的逻辑 3d5fb30 未追。
@@ -186,7 +186,7 @@ public partial class EFXAttributeTypeStrainRibbonV3 : EFXAttribute, IBoneRelatio
     public via.Range CutoffBendScaleCoef;
     public via.Range CutoffBendSmooth;
 	// Flags 0x2000 时按长度平铺 UV 用的系数（名字为推测）。
-    public float LengthUVScale;
+    public float TextureRepeatNum;
 
 	// 内嵌的 EmitterShape3D（加载器读 UniqueID + 0x54 字节），只在 Flags 0x2 时用于终点抖动；字段同 EmitterShape3D。
     public uint ShapeUniqueID;
@@ -315,14 +315,14 @@ public partial class EFXAttributeTypeStrainRibbonExpression : EFXAttribute, IExp
 
 	// TODO bitset versioning
 	[RszClassInstance] public BitSet expressionBits = new BitSet(24) { BitNameDict = new () {
-		[3] = nameof(posX), // rert: moved up by 2 (xyz = 567)
-		[4] = nameof(posY),
+		[3] = nameof(ColorRange), // rert: moved up by 2 (xyz = 567)
+		[4] = nameof(ColorRangeAlpha),
 		[5] = nameof(posZ),
 	} };
 	public ExpressionAssignType Color;
 	public ExpressionAssignType ColorAlpha;
-	public ExpressionAssignType posX;
-	public ExpressionAssignType posY;
+	public ExpressionAssignType ColorRange;
+	public ExpressionAssignType ColorRangeAlpha;
 	public ExpressionAssignType posZ;
 	public ExpressionAssignType BackIntensityOuterIntensityMultiplyBlackRate;
 	public ExpressionAssignType HeadColor;
@@ -586,7 +586,7 @@ public partial class EFXAttributeTypeStrainRibbonMaterialClip : EFXAttribute, IM
     public EFXAttributeTypeStrainRibbonMaterialClip() : base(EfxAttributeType.TypeStrainRibbonMaterialClip) { }
 
 	[RszClassInstance] public BitSet clipBits = new BitSet(1);
-    public uint unkn1;
+    public uint MaterialFlags;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public readonly EfxMaterialClipData clipData = new();
 }
 
@@ -607,33 +607,33 @@ public partial class EFXAttributeTypeStrainRibbonMaterialExpression : EFXAttribu
 		[2] = nameof(ColorRange),
 		[3] = nameof(Alpha),
 		[4] = nameof(AlphaRange),
-		[5] = nameof(posX),
-		[6] = nameof(posY),
-		[7] = nameof(posZ),
-		[8] = nameof(terminalPosX),
-		[9] = nameof(terminalPosY),
-		[10] = nameof(terminalPosZ),
+		[5] = nameof(InitialPositionX),
+		[6] = nameof(InitialPositionY),
+		[7] = nameof(InitialPositionZ),
+		[8] = nameof(TerminalPositionX),
+		[9] = nameof(TerminalPositionY),
+		[10] = nameof(TerminalPositionZ),
 		[11] = nameof(Width),
 		[12] = nameof(WidthRange),
 		[13] = nameof(Length),
 		[14] = nameof(LengthRange),
-		[15] = nameof(color2),
+		[15] = nameof(HeadColor),
 		[16] = nameof(HeadAlpha),
-		[17] = nameof(color3),
+		[17] = nameof(Place1Color),
 		[18] = nameof(Place1Alpha),
-		[19] = nameof(color4),
+		[19] = nameof(Place2Color),
 		[20] = nameof(Place2Alpha),
 	} };
 	public ExpressionAssignType color;
 	public ExpressionAssignType ColorRange;
 	public ExpressionAssignType Alpha;
 	public ExpressionAssignType AlphaRange;
-	public ExpressionAssignType posX;
-	public ExpressionAssignType posY;
-	public ExpressionAssignType posZ;
-	public ExpressionAssignType terminalPosX;
-	public ExpressionAssignType terminalPosY;
-	public ExpressionAssignType terminalPosZ;
+	public ExpressionAssignType InitialPositionX;
+	public ExpressionAssignType InitialPositionY;
+	public ExpressionAssignType InitialPositionZ;
+	public ExpressionAssignType TerminalPositionX;
+	public ExpressionAssignType TerminalPositionY;
+	public ExpressionAssignType TerminalPositionZ;
 	public ExpressionAssignType Width;
 	public ExpressionAssignType WidthRange;
 	public ExpressionAssignType Length;
@@ -641,13 +641,13 @@ public partial class EFXAttributeTypeStrainRibbonMaterialExpression : EFXAttribu
 	[RszVersion(EfxVersion.MHWilds)]
 	public ExpressionAssignType TerminalJointName;
 	/// <summary>Colour place head colour.</summary>
-	public ExpressionAssignType color2;
+	public ExpressionAssignType HeadColor;
 	public ExpressionAssignType HeadAlpha;
 	/// <summary>Colour place 1 colour.</summary>
-	public ExpressionAssignType color3;
+	public ExpressionAssignType Place1Color;
 	public ExpressionAssignType Place1Alpha;
 	/// <summary>Colour place 2 colour.</summary>
-	public ExpressionAssignType color4;
+	public ExpressionAssignType Place2Color;
 	public ExpressionAssignType Place2Alpha;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 	/// <summary>REasy MaterialParameterExpressionFlags.materialFlags.</summary>

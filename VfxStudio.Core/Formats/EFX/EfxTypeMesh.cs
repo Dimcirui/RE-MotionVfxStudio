@@ -130,7 +130,7 @@ public partial class EFXAttributeTypeMeshV2 : EFXAttribute
     public int OrientDirectionUpVector;
     [RszVersion(EfxVersion.DD2)]
     public float DirectionSmoothness;
-    [RszArraySizeField(nameof(texPaths))] public int texCount;
+    [RszArraySizeField(nameof(texPaths))] public int TextureNum;
     [RszVersion(EfxVersion.DD2)]
     public int BufferNum;
     [RszInlineWString(ByteSize = true)] public string? MeshPath;
@@ -142,7 +142,7 @@ public partial class EFXAttributeTypeMeshV2 : EFXAttribute
 	public List<MdfProperty> properties = new();
 
 	public int texPathBlockLength;
-	[RszInlineWString, RszList(nameof(texCount))] public string[]? texPaths;
+	[RszInlineWString, RszList(nameof(TextureNum))] public string[]? texPaths;
 
     protected override bool DoRead(FileHandler handler)
     {
@@ -194,7 +194,7 @@ public partial class EFXAttributeTypeMeshClip : EFXAttribute, IMaterialClipAttri
 	[RszVersion("<=", EfxVersion.DMC5), RszArraySizeField(nameof(clipData))] public int mdfPropertyCount;
 	[RszVersion(nameof(Version), ">=", EfxVersion.RE3, "&&", nameof(Version), "<=", EfxVersion.RERT), RszArraySizeField(nameof(clipData), DoubleSize = true)] // else if
 	public int mdfPropertyCountDouble;
-	[RszVersion(EfxVersion.RE4)] public uint unkn1; // else
+	[RszVersion(EfxVersion.RE4)] public uint UserData; // else
 
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public readonly EfxMaterialClipData clipData = new();
 }
@@ -382,7 +382,7 @@ public partial class EFXAttributeTypeGpuMesh : EFXAttribute
     [RszVersion(EfxVersion.DD2)]
     public float DirectionSmoothness;
 
-    [RszArraySizeField(nameof(texturePaths))] public int texCount;
+    [RszArraySizeField(nameof(texturePaths))] public int TextureNum;
     [RszVersion(EfxVersion.DD2)]
     public uint BufferNum;
     [RszInlineWString(ByteSize = true)] public string? MeshPath;
@@ -392,7 +392,7 @@ public partial class EFXAttributeTypeGpuMesh : EFXAttribute
     [RszFixedSizeArray(nameof(unknDataSize))] public byte[]? unknData;
 
     public int texBlockLength;
-    [RszList(nameof(texCount)), RszInlineWString] public string[]? texturePaths;
+    [RszList(nameof(TextureNum)), RszInlineWString] public string[]? texturePaths;
 
     protected override bool DoRead(FileHandler handler)
     {
@@ -419,7 +419,7 @@ public partial class EFXAttributeTypeGpuMeshClip : EFXAttribute, IMaterialClipAt
 	public EFXAttributeTypeGpuMeshClip() : base(EfxAttributeType.TypeGpuMeshClip) { }
 
 	[RszClassInstance] public BitSet clipBits = new BitSet(5);
-    public uint unkn1;
+    public uint UserData;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public readonly EfxMaterialClipData clipData = new();
 }
 
@@ -434,16 +434,16 @@ public partial class EFXAttributeTypeGpuMeshExpression : EFXAttribute, IExpressi
 
 	[RszClassInstance] public BitSet expressionBits = new BitSet(19) { BitNameDict = new () {
 		[1] = nameof(color),
-		[2] = nameof(colorRand),
+		[2] = nameof(ColorRange),
 		[3] = nameof(alpha),
-		[4] = nameof(alphaRate),
-		[12] = nameof(size),
-		[13] = nameof(sizeRand),
+		[4] = nameof(AlphaRange),
+		[12] = nameof(SizeScalar),
+		[13] = nameof(SizeScalarRange),
 	} };
 	public ExpressionAssignType color;
-	public ExpressionAssignType colorRand;
+	public ExpressionAssignType ColorRange;
 	public ExpressionAssignType alpha;
-	public ExpressionAssignType alphaRate;
+	public ExpressionAssignType AlphaRange;
 	public ExpressionAssignType ColorRate;
 	public ExpressionAssignType RotationX;
 	public ExpressionAssignType RotationXRange;
@@ -451,8 +451,8 @@ public partial class EFXAttributeTypeGpuMeshExpression : EFXAttribute, IExpressi
 	public ExpressionAssignType RotationYRange;
 	public ExpressionAssignType RotationZ;
 	public ExpressionAssignType RotationZRange;
-	public ExpressionAssignType size;
-	public ExpressionAssignType sizeRand;
+	public ExpressionAssignType SizeScalar;
+	public ExpressionAssignType SizeScalarRange;
 	public ExpressionAssignType SizeX;
 	public ExpressionAssignType SizeXRange;
 	public ExpressionAssignType SizeY;
@@ -546,12 +546,12 @@ public partial class EFXAttributeTypeGpuMeshTrailV2 : EFXAttribute
     [RszVersion(EfxVersion.MHWilds)]
     public int ParticleNum;
 	public int CbSize;
-	public via.Color color1;
-	public via.Color color2;
+	public via.Color Color;
+	public via.Color ColorRange;
 	public float ColorRate;
 	public int MaxPartsNum;
-	public uint unkn7;
-	public uint unkn8;
+	public int PartsStartNoS;
+	public int PartsStartNoR;
 	public float PlaySpeedS;
 	public float PlaySpeedR;
 	public float PlaySpeedCoefS;
@@ -559,18 +559,18 @@ public partial class EFXAttributeTypeGpuMeshTrailV2 : EFXAttribute
 	public int PlayType;
 	public int PlayOrder;
 	public int RotationOrder;
-	public float Rotation0S;
-	public float Rotation0R;
-	public float Rotation1S;
-	public float Rotation1R;
-	public float Rotation2S;
-	public float Rotation2R;
-	public float Size0S;
-	public float Size0R;
-	public float Size1S;
-	public float Size1R;
-	public float Size2S;
-	public float Size2R;
+	public float RotationXS;
+	public float RotationXR;
+	public float RotationYS;
+	public float RotationYR;
+	public float RotationZS;
+	public float RotationZR;
+	public float SizeXS;
+	public float SizeXR;
+	public float SizeYS;
+	public float SizeYR;
+	public float SizeZS;
+	public float SizeZR;
 	public float SizeScalarS;
 	public float SizeScalarR;
 	public int OrientDirectionUpVector;
@@ -670,7 +670,7 @@ public partial class EFXAttributeTypeGpuMeshTrailClip : EFXAttribute, IMaterialC
 		[22] = "MdfProperty6",
 		[23] = "MdfProperty7",
 	}};
-    public uint unkn1;
+    public uint UserData;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public readonly EfxMaterialClipData clipData = new();
 }
 
@@ -684,31 +684,34 @@ public partial class EFXAttributeTypeGpuMeshTrailExpression : EFXAttribute
 
 	public EFXAttributeTypeGpuMeshTrailExpression() : base(EfxAttributeType.TypeGpuMeshTrailExpression) { }
 
-	[RszClassInstance] public BitSet expressionBits = new BitSet(21) { BitNameDict = new () {
-		[2] = nameof(color1R),
-		[3] = nameof(color1G),
-		[4] = nameof(color1B),
-	}};
-    public ExpressionAssignType unkn1;
-    public ExpressionAssignType color1R;
-    public ExpressionAssignType color1G;
-    public ExpressionAssignType color1B;
-    public ExpressionAssignType unkn5;
-    public ExpressionAssignType unkn6;
-    public ExpressionAssignType unkn7;
-    public ExpressionAssignType unkn8;
-    public ExpressionAssignType unkn9;
-    public ExpressionAssignType unkn10;
-    public ExpressionAssignType unkn12;
-    public ExpressionAssignType unkn13;
-    public ExpressionAssignType unkn14;
-    public ExpressionAssignType unkn15;
-    public ExpressionAssignType unkn16;
-    public ExpressionAssignType unkn17;
-    public ExpressionAssignType unkn18;
-    public ExpressionAssignType unkn19;
-    public ExpressionAssignType unkn20;
-    public ExpressionAssignType unkn21;
+	// DD2 has the first 20 slots, Wilds adds the last 6 (REasy layout). Bit i is the i-th slot of the file's version.
+	[RszClassInstance] public BitSet expressionBits = new BitSet(26);
+    public ExpressionAssignType Color;
+    public ExpressionAssignType ColorRange;
+    public ExpressionAssignType Alpha;
+    public ExpressionAssignType AlphaRange;
+    public ExpressionAssignType TransPlace1Ratio;
+    public ExpressionAssignType TransPlace2Ratio;
+    public ExpressionAssignType TrailRotation;
+    public ExpressionAssignType TrailRotationRandom;
+    public ExpressionAssignType HeadRotation;
+    public ExpressionAssignType HeadRotationRandom;
+    public ExpressionAssignType Place1Rotation;
+    public ExpressionAssignType Place2Rotation;
+    public ExpressionAssignType TailRotation;
+    public ExpressionAssignType TailRotationRandom;
+    public ExpressionAssignType TrailScale;
+    public ExpressionAssignType TrailScaleRandom;
+    public ExpressionAssignType HeadScale;
+    public ExpressionAssignType HeadScaleRandom;
+    public ExpressionAssignType Place1Scale;
+    public ExpressionAssignType Place2Scale;
+    [RszVersion(EfxVersion.MHWilds)] public ExpressionAssignType TailScale;
+    [RszVersion(EfxVersion.MHWilds)] public ExpressionAssignType TailScaleRandom;
+    [RszVersion(EfxVersion.MHWilds)] public ExpressionAssignType HeadDirectionOffsetX;
+    [RszVersion(EfxVersion.MHWilds)] public ExpressionAssignType HeadDirectionOffsetY;
+    [RszVersion(EfxVersion.MHWilds)] public ExpressionAssignType TailDirectionOffsetX;
+    [RszVersion(EfxVersion.MHWilds)] public ExpressionAssignType TailDirectionOffsetY;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 	public int materialExpressionCount;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXMaterialExpressionList? materialExpressions;

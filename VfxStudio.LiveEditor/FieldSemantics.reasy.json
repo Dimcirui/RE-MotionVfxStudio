@@ -137,7 +137,7 @@
      ]
     }
    },
-   "Repeat": {
+   "Flags2D": {
     "bits": {
      "summary": "REasy：flags2D",
      "groups": [
@@ -386,7 +386,7 @@
    }
   },
   "TypeRibbonFollow": {
-   "BlendFlags": {
+   "BlendTypeParamsFlags": {
     "bits": {
      "summary": "REasy：blendTypeParams.flags",
      "groups": [
@@ -484,7 +484,7 @@
      ]
     }
    },
-   "FollowFlags": {
+   "FlagsFollow": {
     "bits": {
      "summary": "REasy：flagsFollow",
      "groups": [
@@ -533,7 +533,7 @@
    }
   },
   "TypeRibbonLength": {
-   "BlendFlags": {
+   "BlendTypeParamsFlags": {
     "bits": {
      "summary": "REasy：blendTypeParams.flags",
      "groups": [
@@ -631,7 +631,7 @@
      ]
     }
    },
-   "LengthFlags": {
+   "FlagsLength": {
     "bits": {
      "summary": "REasy：flagsLength",
      "groups": [
@@ -700,7 +700,7 @@
    }
   },
   "TypeRibbonChain": {
-   "BlendFlags": {
+   "BlendTypeParamsFlags": {
     "bits": {
      "summary": "REasy：blendTypeParams.flags",
      "groups": [
@@ -798,7 +798,7 @@
      ]
     }
    },
-   "ChainFlags": {
+   "FlagsChain": {
     "bits": {
      "summary": "REasy：flagsChain",
      "groups": [
@@ -887,7 +887,7 @@
    }
   },
   "TypeRibbonFixEnd": {
-   "BlendFlags": {
+   "BlendTypeParamsFlags": {
     "bits": {
      "summary": "REasy：blendTypeParams.flags",
      "groups": [
@@ -985,7 +985,7 @@
      ]
     }
    },
-   "FixEndFlags": {
+   "FlagsFixEnd": {
     "bits": {
      "summary": "REasy：flagsFixEnd",
      "groups": [
@@ -1029,7 +1029,7 @@
    }
   },
   "TypePolygon": {
-   "Flags": {
+   "BlendTypeParamsFlags": {
     "bits": {
      "summary": "REasy：belndTypeParams.flags",
      "groups": [
@@ -1058,7 +1058,7 @@
      ]
     }
    },
-   "Flags2": {
+   "Flags": {
     "bits": {
      "summary": "REasy：flags",
      "groups": [
@@ -1180,7 +1180,7 @@
    }
   },
   "TypePolygonTrail": {
-   "Flags": {
+   "BlendTypeParamsFlags": {
     "bits": {
      "summary": "REasy：blendTypeParams.flags",
      "groups": [
@@ -1209,7 +1209,7 @@
      ]
     }
    },
-   "TrailFlags": {
+   "Flags": {
     "bits": {
      "summary": "REasy：flags",
      "groups": [
@@ -1675,7 +1675,7 @@
    "ShapeType": {
     "help": "取值（REasy Shape3DType）：0 Box、1 Sphere、2 Cylinder"
    },
-   "RangeDivideAxis": {
+   "DivideAxis": {
     "help": "取值（REasy AxisXYZ）：0 X、1 Y、2 Z"
    },
    "RotationOrder": {
@@ -1793,7 +1793,7 @@
    "FrontDirectionType": {
     "help": "取值（REasy FrontDirectionType）：0 ParallelCamera、1 ToCamera"
    },
-   "SagAxis": {
+   "CatenaryAxis": {
     "help": "取值（REasy AxisType）：0 PositiveX、1 PositiveY、2 PositiveZ、3 NegativeX、4 NegativeY、5 NegativeZ"
    }
   },
@@ -1948,7 +1948,7 @@
    }
   },
   "UnitCulling": {
-   "Flags": {
+   "Attribute": {
     "bits": {
      "summary": "REasy：attribute",
      "groups": [
@@ -2104,7 +2104,7 @@
    }
   },
   "LuminanceBleed": {
-   "BleedType": {
+   "Type": {
     "help": "取值（REasy LuminanceBleedType）：0 None、1 Transparent、2 PostTransparent"
    },
    "SamplingType": {
@@ -2323,7 +2323,7 @@
    }
   },
   "MeshEmitter": {
-   "Flags": {
+   "Attribute": {
     "bits": {
      "summary": "REasy：attribute",
      "groups": [
@@ -2679,7 +2679,7 @@
    }
   },
   "DepthOcclusion": {
-   "Flags": {
+   "Attribute": {
     "bits": {
      "summary": "REasy：attribute",
      "groups": [
@@ -2784,8 +2784,8 @@
      ]
     }
    },
-   "RotationOrder": {
-    "help": "取值（REasy RotationOrder）：0 XYZ、1 YZX、2 ZXY、3 ZYX、4 YXZ、5 XZY"
+   "Order": {
+    "help": "取值（REasy Order）：0 XYZ、1 YZX、2 ZXY、3 ZYX、4 YXZ、5 XZY"
    }
   },
   "AngularVelocity2D": {
@@ -2942,7 +2942,7 @@
    }
   },
   "TypeGpuBillboard": {
-   "BlendFlags": {
+   "BlendTypeParameterFlags": {
     "bits": {
      "summary": "REasy：blendTypeParameter.flags",
      "groups": [
@@ -2993,7 +2993,7 @@
    }
   },
   "TypeGpuPolygon": {
-   "BlendFlags": {
+   "BlendTypeParamsFlags": {
     "bits": {
      "summary": "REasy：blendTypeParams.flags",
      "groups": [
@@ -3049,7 +3049,7 @@
    }
   },
   "TypeGpuRibbonFollow": {
-   "BlendFlags": {
+   "BlendTypeParamsFlags": {
     "bits": {
      "summary": "REasy：blendTypeParams.flags",
      "groups": [
@@ -3078,7 +3078,7 @@
      ]
     }
    },
-   "FollowFlags": {
+   "Flags": {
     "bits": {
      "summary": "REasy：flags",
      "groups": [
@@ -3110,7 +3110,7 @@
    }
   },
   "TypeGpuRibbonLength": {
-   "BlendFlags": {
+   "BlendTypeParamsFlags": {
     "bits": {
      "summary": "REasy：blendTypeParams.flags",
      "groups": [

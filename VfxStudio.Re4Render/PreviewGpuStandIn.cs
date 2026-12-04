@@ -74,7 +74,7 @@ public static class PreviewGpuStandIn
     private static EFXAttributeTypeBillboard3D Billboard(EFXAttributeTypeGpuBillboard g) => new()
     {
         Version = EfxVersion.RE4,
-        Flags = g.BlendFlags,
+        Flags = g.BlendTypeParameterFlags,
         Color = g.Color, ColorRange = g.ColorRange, ColorRate = g.ColorRate, Intensity = g.Intensity,
         EdgeBlendRange = g.EdgeBlendRange, AlphaRate = g.AlphaRate,
         Rotation = Pair(g.Rotation), SizeScalar = Pair(g.SizeScalar), SizeX = Pair(g.SizeX), SizeY = Pair(g.SizeY),
@@ -88,7 +88,7 @@ public static class PreviewGpuStandIn
     private static EFXAttributeTypePolygon Polygon(EFXAttributeTypeGpuPolygon g) => new()
     {
         Version = EfxVersion.RE4,
-        Flags = g.BlendFlags,
+        BlendTypeParamsFlags = g.BlendTypeParamsFlags,
         Color = g.Color, ColorRange = g.ColorRange, ColorRate = g.ColorRate, Intensity = g.Intensity,
         EdgeBlendRange = g.EdgeBlendRange, AlphaRate = g.AlphaRate,
         RotationOrder = RotationOrder.RotationOrder_ZXY,
@@ -106,16 +106,16 @@ public static class PreviewGpuStandIn
     private static EFXAttributeTypeRibbonFollow RibbonFollow(EFXAttributeTypeGpuRibbonFollow g) => new()
     {
         Version = EfxVersion.RE4,
-        BlendFlags = g.BlendFlags,
+        BlendTypeParamsFlags = g.BlendTypeParamsFlags,
         Color = g.Color, ColorRange = g.ColorRange, ColorRate = g.ColorRate, Intensity = g.Intensity,
         EdgeBlendRange = g.EdgeBlendRange, AlphaRate = g.AlphaRate,
-        SizeScalar = Pair(g.SizeScalar), WidthSize = new CenterSpread(1, 0),
-        TextureRepeatNum = 1, ShadowMultiplier = 1,
-        FollowFlags = g.FollowFlags | (g.StretchDistance.X > 0 ? 1u : 0u),
+        SizeScalar = Pair(g.SizeScalar), Width = new CenterSpread(1, 0),
+        TexRepeatNum = 1, ShadowMultiplier = 1,
+        FlagsFollow = g.Flags | (g.StretchDistance.X > 0 ? 1u : 0u),
         StretchDistance = new CenterSpread(g.StretchDistance.X, g.StretchDistance.Y),
         ShapeDivision = Math.Clamp(g.ControlPointNum, 2u, 1000u), SplineDivision = 0, IntervalFrame = 0,
-        HeadColor = White, ColorPlace1 = White, ColorPlace2 = White, ColorPlace1Ratio = 0.5f, ColorPlace2Ratio = 1,
-        HeadScale = 1, ScalePlace1 = 1, ScalePlace2 = 1, ScalePlace1Ratio = 0.5f, ScalePlace2Ratio = 1,
+        ColorPlaceHead = White, ColorPlacePlace1 = White, ColorPlacePlace2 = White, ColorPlacePlace1Ratio = 0.5f, ColorPlacePlace2Ratio = 1,
+        ScalePlaceHead = 1, ScalePlacePlace1 = 1, ScalePlacePlace2 = 1, ScalePlacePlace1Ratio = 0.5f, ScalePlacePlace2Ratio = 1,
         FadeByTwistMin = 1, FadeByTwistMax = 1,
         GhostStretch = new MinExtra(1, 0),
     };
@@ -127,16 +127,16 @@ public static class PreviewGpuStandIn
     private static EFXAttributeTypeRibbonLength RibbonLength(EFXAttributeTypeGpuRibbonLength g) => new()
     {
         Version = EfxVersion.RE4,
-        BlendFlags = g.BlendFlags,
+        BlendTypeParamsFlags = g.BlendTypeParamsFlags,
         Color = g.Color, ColorRange = g.ColorRange, ColorRate = g.ColorRate, Intensity = g.Intensity,
         EdgeBlendRange = g.EdgeBlendRange, AlphaRate = g.AlphaRate,
-        SizeScalar = Pair(g.SizeScalar), WidthSize = Pair(g.WidthSize),
-        TextureRepeatNum = g.TextureRepeatNum, ShadowMultiplier = 1,
+        SizeScalar = Pair(g.SizeScalar), Width = Pair(g.Width),
+        TexRepeatNum = g.TexRepeatNum, ShadowMultiplier = 1,
         Length = Pair(g.Length), ShapeDivision = Math.Max(2u, g.ShapeDivision),
         BasingPoint = new AnchorPair(g.BasingPoint.s, g.BasingPoint.r),
-        DirX = Pair(g.DirX), DirY = Pair(g.DirY), DirZ = Pair(g.DirZ),
-        HeadColor = White, ColorPlace1 = White, ColorPlace2 = White, ColorPlace1Ratio = 0.5f, ColorPlace2Ratio = 1,
-        HeadScale = 1, ScalePlace1 = 1, ScalePlace2 = 1, ScalePlace1Ratio = 0.5f, ScalePlace2Ratio = 1,
+        DirectionX = Pair(g.DirectionX), DirectionY = Pair(g.DirectionY), DirectionZ = Pair(g.DirectionZ),
+        ColorPlaceHead = White, ColorPlacePlace1 = White, ColorPlacePlace2 = White, ColorPlacePlace1Ratio = 0.5f, ColorPlacePlace2Ratio = 1,
+        ScalePlaceHead = 1, ScalePlacePlace1 = 1, ScalePlacePlace2 = 1, ScalePlacePlace1Ratio = 0.5f, ScalePlacePlace2Ratio = 1,
         GhostStretch = new ReeLib.via.Range { s = 1, r = 0 },
     };
 

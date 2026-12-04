@@ -50,7 +50,7 @@ public partial class EFXAttributePtColorMixerClip : EFXAttribute, IClipAttribute
     public EFXAttributePtColorMixerClip() : base(EfxAttributeType.PtColorMixerClip) { }
 
     [RszClassInstance] public BitSet clipBits = new BitSet(32);
-    public int UserData;
+    public uint UserData;
     [RszClassInstance] public EfxClipData clipData = new();
 }
 

@@ -78,9 +78,9 @@ public sealed record PreviewDocument(string Path, int Offset, EFXEntry Entry, st
     };
     private static uint FlagsOf(EFXAttribute? type) => type switch
     {
-        EFXAttributeTypeBillboard3D b => b.Flags, EFXAttributeTypePolygon p => p.Flags, EFXAttributeTypeBillboard2D b2 => b2.Flags,
-        EFXAttributeTypeRibbonFollow r => r.BlendFlags, EFXAttributeTypeRibbonLength l => l.BlendFlags,
-        EFXAttributeTypeRibbonFixEnd f => f.BlendFlags, EFXAttributeTypePolygonTrail t => t.Flags, _ => 0
+        EFXAttributeTypeBillboard3D b => b.Flags, EFXAttributeTypePolygon p => p.BlendTypeParamsFlags, EFXAttributeTypeBillboard2D b2 => b2.Flags,
+        EFXAttributeTypeRibbonFollow r => r.BlendTypeParamsFlags, EFXAttributeTypeRibbonLength l => l.BlendTypeParamsFlags,
+        EFXAttributeTypeRibbonFixEnd f => f.BlendTypeParamsFlags, EFXAttributeTypePolygonTrail t => t.BlendTypeParamsFlags, _ => 0
     };
     public object LoadCommand(int stressParticles = 0) => new
     {

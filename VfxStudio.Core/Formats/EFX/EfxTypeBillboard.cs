@@ -23,7 +23,7 @@ public partial class EFXAttributeTypeBillboard2D : ReeLib.Efx.EFXAttribute
     public CenterSpread SizeX;
     public CenterSpread SizeY;
     // 低 2 位写入粒子标志位 30-31（re4.exe 3d1756d）；语料 0 / 3。作用在渲染侧，未追。
-    public Repeat Repeat;
+    public Repeat Flags2D;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.TypeBillboard2DExpression, EfxVersion.RE7, EfxVersion.RERT, EfxVersion.RE4, EfxVersion.DD2)]
@@ -187,7 +187,7 @@ public partial class EFXAttributeTypeBillboard3DMaterialExpression : EFXAttribut
 
 	[RszClassInstance] public BitSet expressionBits = new BitSet(13) { BitNameDict = new () {
 		[1] = nameof(color),
-		[7] = nameof(size),
+		[7] = nameof(SizeScalar),
 	} };
 	public ExpressionAssignType color;
 	public ExpressionAssignType Alpha;
@@ -195,7 +195,7 @@ public partial class EFXAttributeTypeBillboard3DMaterialExpression : EFXAttribut
 	public ExpressionAssignType AlphaRange;
 	public ExpressionAssignType Rotation;
 	public ExpressionAssignType RotationRange;
-	public ExpressionAssignType size;
+	public ExpressionAssignType SizeScalar;
 	public ExpressionAssignType SizeScalarRange;
 	public ExpressionAssignType SizeX;
 	public ExpressionAssignType SizeXRange;
@@ -275,41 +275,41 @@ public partial class EFXAttributeTypeNodeBillboardExpression : EFXAttribute, IEx
 	public EFXAttributeTypeNodeBillboardExpression() : base(EfxAttributeType.TypeNodeBillboardExpression) { }
 
 	[RszClassInstance] public BitSet expressionBits = new BitSet(42){ BitNameDict = new () {
-		[1] = nameof(posX_1),
-		[2] = nameof(posY_1),
-		[3] = nameof(posZ_1),
-		[4] = nameof(rangeX_1),
-		[5] = nameof(rangeY_1),
-		[6] = nameof(rangeZ_1),
-		[7] = nameof(color_1),
-		[8] = nameof(alpha_1),
+		[1] = nameof(PathXPosX),
+		[2] = nameof(PathXPosY),
+		[3] = nameof(PathXPosZ),
+		[4] = nameof(PathXSizeX),
+		[5] = nameof(PathXSizeY),
+		[6] = nameof(PathXSizeZ),
+		[7] = nameof(PathXColor),
+		[8] = nameof(PathXAlpha),
 
-		[9] = nameof(posX_2),
-		[10] = nameof(posY_2),
-		[11] = nameof(posZ_2),
-		[12] = nameof(rangeX_2),
-		[13] = nameof(rangeY_2),
-		[14] = nameof(rangeZ_2),
-		[15] = nameof(color_2),
-		[16] = nameof(alpha_2),
+		[9] = nameof(PathYPosX),
+		[10] = nameof(PathYPosY),
+		[11] = nameof(PathYPosZ),
+		[12] = nameof(PathYSizeX),
+		[13] = nameof(PathYSizeY),
+		[14] = nameof(PathYSizeZ),
+		[15] = nameof(PathYColor),
+		[16] = nameof(PathYAlpha),
 
-		[17] = nameof(posX_3),
-		[18] = nameof(posY_3),
-		[19] = nameof(posZ_3),
-		[20] = nameof(rangeX_3),
-		[21] = nameof(rangeY_3),
-		[22] = nameof(rangeZ_3),
-		[23] = nameof(color_3),
-		[24] = nameof(alpha_3),
+		[17] = nameof(PathZPosX),
+		[18] = nameof(PathZPosY),
+		[19] = nameof(PathZPosZ),
+		[20] = nameof(PathZSizeX),
+		[21] = nameof(PathZSizeY),
+		[22] = nameof(PathZSizeZ),
+		[23] = nameof(PathZColor),
+		[24] = nameof(PathZAlpha),
 
-		[25] = nameof(posX_4),
-		[26] = nameof(posY_4),
-		[27] = nameof(posZ_4),
-		[28] = nameof(rangeX_4),
-		[29] = nameof(rangeY_4),
-		[30] = nameof(rangeZ_4),
-		[31] = nameof(color_4),
-		[32] = nameof(alpha_4),
+		[25] = nameof(PathWPosX),
+		[26] = nameof(PathWPosY),
+		[27] = nameof(PathWPosZ),
+		[28] = nameof(PathWSizeX),
+		[29] = nameof(PathWSizeY),
+		[30] = nameof(PathWSizeZ),
+		[31] = nameof(PathWColor),
+		[32] = nameof(PathWAlpha),
 
 		[35] = nameof(Size),
 		[36] = nameof(SizeRange),
@@ -319,38 +319,38 @@ public partial class EFXAttributeTypeNodeBillboardExpression : EFXAttribute, IEx
 		[40] = nameof(SpeedRange),
 	} };
 
-	public ExpressionAssignType posX_1;
-	public ExpressionAssignType posY_1;
-	public ExpressionAssignType posZ_1;
-	public ExpressionAssignType rangeX_1;
-	public ExpressionAssignType rangeY_1;
-	public ExpressionAssignType rangeZ_1;
-	public ExpressionAssignType color_1;
-	public ExpressionAssignType alpha_1;
-	public ExpressionAssignType posX_2;
-	public ExpressionAssignType posY_2;
-	public ExpressionAssignType posZ_2;
-	public ExpressionAssignType rangeX_2;
-	public ExpressionAssignType rangeY_2;
-	public ExpressionAssignType rangeZ_2;
-	public ExpressionAssignType color_2;
-	public ExpressionAssignType alpha_2;
-	public ExpressionAssignType posX_3;
-	public ExpressionAssignType posY_3;
-	public ExpressionAssignType posZ_3;
-	public ExpressionAssignType rangeX_3;
-	public ExpressionAssignType rangeY_3;
-	public ExpressionAssignType rangeZ_3;
-	public ExpressionAssignType color_3;
-	public ExpressionAssignType alpha_3;
-	public ExpressionAssignType posX_4;
-	public ExpressionAssignType posY_4;
-	public ExpressionAssignType posZ_4;
-	public ExpressionAssignType rangeX_4;
-	public ExpressionAssignType rangeY_4;
-	public ExpressionAssignType rangeZ_4;
-	public ExpressionAssignType color_4;
-	public ExpressionAssignType alpha_4;
+	public ExpressionAssignType PathXPosX;
+	public ExpressionAssignType PathXPosY;
+	public ExpressionAssignType PathXPosZ;
+	public ExpressionAssignType PathXSizeX;
+	public ExpressionAssignType PathXSizeY;
+	public ExpressionAssignType PathXSizeZ;
+	public ExpressionAssignType PathXColor;
+	public ExpressionAssignType PathXAlpha;
+	public ExpressionAssignType PathYPosX;
+	public ExpressionAssignType PathYPosY;
+	public ExpressionAssignType PathYPosZ;
+	public ExpressionAssignType PathYSizeX;
+	public ExpressionAssignType PathYSizeY;
+	public ExpressionAssignType PathYSizeZ;
+	public ExpressionAssignType PathYColor;
+	public ExpressionAssignType PathYAlpha;
+	public ExpressionAssignType PathZPosX;
+	public ExpressionAssignType PathZPosY;
+	public ExpressionAssignType PathZPosZ;
+	public ExpressionAssignType PathZSizeX;
+	public ExpressionAssignType PathZSizeY;
+	public ExpressionAssignType PathZSizeZ;
+	public ExpressionAssignType PathZColor;
+	public ExpressionAssignType PathZAlpha;
+	public ExpressionAssignType PathWPosX;
+	public ExpressionAssignType PathWPosY;
+	public ExpressionAssignType PathWPosZ;
+	public ExpressionAssignType PathWSizeX;
+	public ExpressionAssignType PathWSizeY;
+	public ExpressionAssignType PathWSizeZ;
+	public ExpressionAssignType PathWColor;
+	public ExpressionAssignType PathWAlpha;
 	public ExpressionAssignType Rotation;
 	public ExpressionAssignType RotationRange;
 	public ExpressionAssignType Size;
@@ -371,7 +371,7 @@ public partial class EFXAttributeTypeGpuBillboard : EFXAttribute
 
     [RszVersion('<', EfxVersion.RE4)]
 	public uint instanceCount;
-    public uint BlendFlags;
+    public uint BlendTypeParameterFlags;
     [RszVersion(nameof(Version), ">=", EfxVersion.RE8, "&&", nameof(Version), '<', EfxVersion.RE4)]
 	public uint unkn3; // TODO is this also instance count?
 

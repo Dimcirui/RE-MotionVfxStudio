@@ -317,13 +317,13 @@ public partial class EFXAttributePtBehavior : EFXAttribute
     public EFXAttributePtBehavior() : base(EfxAttributeType.PtBehavior) { }
 
     public uint Flags;
-    [RszStringLengthField(nameof(behaviorString))] public int behaviorStringLength;
-	[RszVersion('<', EfxVersion.MHWilds)] [RszArraySizeField(nameof(properties))] public int varCount;
-    [RszInlineString(nameof(behaviorStringLength))]
+    [RszStringLengthField(nameof(behaviorString))] public int ClassNameLength;
+	[RszVersion('<', EfxVersion.MHWilds)] [RszArraySizeField(nameof(properties))] public int PropertyNum;
+    [RszInlineString(nameof(ClassNameLength))]
 	public string? behaviorString;
 
 	[RszVersion(EfxVersion.MHWilds)] [RszArraySizeField(nameof(properties))] public int varCount_mhws;
-	[RszClassInstance, RszList(nameof(Version), '<', EfxVersion.MHWilds, '?', nameof(varCount), ':', nameof(varCount_mhws)), RszConstructorParams(nameof(Version))]
+	[RszClassInstance, RszList(nameof(Version), '<', EfxVersion.MHWilds, '?', nameof(PropertyNum), ':', nameof(varCount_mhws)), RszConstructorParams(nameof(Version))]
 	public List<PtBehaviorVariable> properties = new();
 
     public override string ToString() => $"{behaviorString}";
@@ -347,8 +347,8 @@ public partial class EFXAttributePtColliderAction : EFXAttribute
 
 	// found in RE2RT（RE4 的加载器不读这一段，语料里也没有 bit10）
 	[RszConditional("(Flags & (1 << 10)) != 0", EndAt = nameof(ukn_flag2_11))]
-	public uint ukn_flag2_0; // likely some sort of shape type + data
-    public float ukn_flag2_2;
+	public uint DelayFrameCollisionS; // likely some sort of shape type + data
+    public float DelayFrameCollisionR;
     public float ukn_flag2_3;
     public float ukn_flag2_4;
     public float ukn_flag2_5;
@@ -409,7 +409,7 @@ public partial class EFXAttributePtCollision : EFXAttribute
     // 引擎里是一个区间对 ProjectionCorrectDist（first + u·second），RE4 存两个 float；旧名 unkn12 / unkn13。
     public float ProjectionCorrectDist;
 	[RszVersion('<', EfxVersion.MHWilds, EndAt = nameof(DelayFrameCollision))]
-    public float ProjectionCorrectDistExtra;
+    public float ProjectionCorrectDistR;
 	[RszVersion('>', EfxVersion.RE3, EndAt = nameof(DelayFrameCollision))]
     // Freeze 时沿碰撞法线的偏移。
     public float LookNormalDirectionOffset;
@@ -450,9 +450,9 @@ public partial class EFXAttributePtColor : EFXAttribute
 
 	public PtColorOperator ColorOperator;
 	public PtColorOperator AlphaOperator;
-	public via.Color ElementColor;   // re4.exe 文本解析器名；原生标记实验：文件 +8 → 块
+	public via.Color Color;   // re4.exe 文本解析器名；原生标记实验：文件 +8 → 块
 
-	public override string ToString() => $"PtColor: {ElementColor}";
+	public override string ToString() => $"PtColor: {Color}";
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.PtColorClip, EfxVersion.DMC5)]
@@ -469,7 +469,7 @@ public partial class EFXAttributePtColorClip : ReeLib.Efx.EFXAttribute, IClipAtt
     /// </summary>
     // public uint colorClipBits;
 	[RszClassInstance] public BitSet clipBits = new BitSet(4) { BitNames = ["R", "G", "B", "A"] };
-    public uint unkn1;
+    public uint UserData;
 	[RszClassInstance] public EfxClipData clipData = new();
 
     public override string ToString() => $"PtColorClip: {clipBits}";
@@ -481,10 +481,10 @@ public partial class EFXAttributePtColorMixer : EFXAttribute
 	public EFXAttributePtColorMixer() : base(EfxAttributeType.PtColorMixer) { }
 
 	public uint Flags;
-	[RszArraySizeField(nameof(Colors))] public int colorCount;
+	[RszArraySizeField(nameof(Colors))] public int ColorListNum;
 	public int GradationMode;
 	public float BlendRate;
-	[RszFixedSizeArray(nameof(colorCount))] public via.Color[]? Colors;
+	[RszFixedSizeArray(nameof(ColorListNum))] public via.Color[]? Colors;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.PtLife, EfxVersion.RE7, EfxVersion.RE2, EfxVersion.DMC5, EfxVersion.RE3, EfxVersion.RE8, EfxVersion.RERT, EfxVersion.RE4)]
@@ -535,7 +535,7 @@ public partial class EFXAttributePtUvSequenceClip : EFXAttribute, IClipAttribute
     public EFXAttributePtUvSequenceClip() : base(EfxAttributeType.PtUvSequenceClip) { }
 
 	[RszClassInstance] public BitSet clipBits = new BitSet(3);
-    uint unkn1;
+    uint UserData;
 	[RszClassInstance] public EfxClipData clipData = new();
 }
 
@@ -572,7 +572,7 @@ public partial class EFXAttributePtPathTranslate : EFXAttribute
 	public uint Flags;
 	public int PathTranslateType;
 	public float PathLength;
-	public int dataSize;
+	public int PathCount;
 	public float SpeedX;
 	public float SpeedY;
 	public float CoefX;
@@ -582,14 +582,14 @@ public partial class EFXAttributePtPathTranslate : EFXAttribute
 	public float LocalPositionX;
 	public float LocalPositionY;
 	public float LocalPositionZ;
-	public Vector3 rotation;
-	public Vector3 scale;
-	[RszFixedSizeArray(nameof(dataSize))] public PtPathTranslateSubstruct[]? substruct2;
+	public Vector3 LocalRotation;
+	public Vector3 LocalScale;
+	[RszFixedSizeArray(nameof(PathCount))] public PtPathTranslateSubstruct[]? substruct2;
 
 	[RszVersion(EfxVersion.MHWilds)]
 	public uint nameFlags;
 	[RszVersion(EfxVersion.MHWilds)]
-	[RszList(nameof(dataSize)), RszClassInstance] public List<PtPathTranslateName>? names;
+	[RszList(nameof(PathCount)), RszClassInstance] public List<PtPathTranslateName>? names;
 
     public struct PtPathTranslateSubstruct
     {

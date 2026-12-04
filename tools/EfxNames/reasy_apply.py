@@ -1,6 +1,8 @@
 """Apply out/reasy_names.json to the C# EFX classes: rename each field inside its class body (declaration,
 nameof and other uses) and switch its type where REasy gives a plain f32/i32/u32 for an untyped field.
-References outside the class body are left for the compiler to report."""
+Renames go through a placeholder so chains (A -> B, B -> C) stay apart. Entries marked "collide" are skipped.
+References outside the class body are left for the compiler to report. A field named like its own type
+(`Repeat Repeat`) has the type token renamed too and needs a hand fix."""
 import collections, glob, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -50,14 +52,21 @@ for path in files:
             continue
         a, b = span
         body = text[a:b]
-        for r in items:
-            new_body = re.sub(r'(?<![\w.])' + re.escape(r['old']) + r'\b', r['new'], body)
-            new_body = re.sub(r'(?<=[\w)])\.' + re.escape(r['old']) + r'\b', '.' + r['new'], new_body)
+        items = [r for r in items if not r.get('collide')]
+        for i, r in enumerate(items):
+            mark = '__RN' + str(i) + '__'
+            new_body = re.sub(r'(?<![\w.])' + re.escape(r['old']) + r'\b', mark, body)
+            new_body = re.sub(r'(?<=[\w)])\.' + re.escape(r['old']) + r'\b', '.' + mark, new_body)
             if new_body == body:
                 print('not found', cls, r['old'])
                 continue
             body = new_body
-            if r['type']:
+        for i, r in enumerate(items):
+            mark = '__RN' + str(i) + '__'
+            if mark not in body:
+                continue
+            body = body.replace(mark, r['new'])
+            if r.get('type'):
                 body, n = re.subn(r'(public\s+)(\w+)(\s+' + re.escape(r['new']) + r'\s*[;=])',
                                   lambda m: m.group(1) + KEYWORD[r['type']] + m.group(3), body)
                 if n != 1:

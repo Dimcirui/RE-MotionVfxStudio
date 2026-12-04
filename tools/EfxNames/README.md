@@ -76,6 +76,7 @@ python -I -X utf8 oni_scan.py          # → out\oni_parsers.json；需要 out\e
 dotnet run -c Debug --project CsDump -- out\cs_post.json            # 当前 C# 字段表（默认 RE4 与 MHWilds；可在后面列出版本名）
 python -I -X utf8 reasy_join.py <REasy> out\cs_post.json out\reasy_join.json     # 按类型 id 和偏移逐项对照
 python -I -X utf8 reasy_names.py out\reasy_join.json out\reasy_names.json        # 未知字段的候选名；两作不一致或错位的单列
+python -I -X utf8 reasy_names_all.py out\reasy_join.json out\reasy_names_all.json  # 所有字段的 REasy 名（规则见脚本开头）
 python -I -X utf8 reasy_slots.py <REasy> out\cs_post.json out\reasy_slots.json   # Expression 属性按槽位顺序取名
 python -I -X utf8 reasy_apply.py out\reasy_names.json                            # 在类体内改名（及 f32/i32/u32 类型）
 python -I -X utf8 reasy_apply_data.py out\reasy_names.json                       # 同步 FieldSemantics.re4.json 与 re4-attribute-defaults.json 的键
@@ -83,7 +84,14 @@ python -I -X utf8 reasy_semantics.py <REasy>                                    
 python -I -X utf8 reasy_cs.py <REasy> <类型或结构名> <版本号>                     # 打印 REasy 布局对应的 C# 字段，用于新写或重写类
 ```
 
-- `reasy_join.py` 的偏移只覆盖定长字段；Expression 属性以位集对象开头，偏移对不上，所以另用 `reasy_slots.py` 按槽位顺序对应。两边槽位数不同的类不处理，列在输出的 `count_mismatch` 里。
+- `reasy_join.py` 按字节偏移对照，遇到字符串、列表这类变长字段就停止对位。位集（BitSet）的长度由 CsDump 按实例的位数写在字段表第三项，所以 Expression 和 Clip 属性也能按偏移对上。`reasy_slots.py` 按槽位顺序对应 Expression 槽，两边槽位数不同的类不处理，列在输出的 `count_mismatch` 里。
+- REasy 的数组类型写成 `<标量>x<个数>`（如 `i32x2`、`u32x8`），长度按这个格式推算。2026-12-04 之前 `reasy_join.py` 只认识 `f32x2` 这类列在表里的写法，191 个 `i32x2`（延迟帧、序列号、分段数）和位集之后的字段都没对上，补上后又改了 89 个名字。
+- `reasy_apply_data.py` 可以在参数里指定改名表和字段表，默认仍读 `out/reasy_names.json` 与 `out/cs_all.json`。
+- 字段名以 REasy 为准：`reasy_names_all.py out\reasy_join.json out\reasy_names_all.json` 对所有字段（不只未知字段）给出 REasy 名，输出格式与 `reasy_names.py` 相同，再交给 `reasy_apply.py` 和 `reasy_apply_data.py`。规则写在脚本开头；两作不一致的列在 `conflicts`，新名与类里另一个未改名字段相同的标 `collide`，不改。2026-12-04 按它改了 484 个名字，拆出 V2 类之后又改了 71 个，加上此前未知字段的 89 个，共 644 个，全部记录在 `reasy-renames.tsv`（类、旧名、新名、REasy 路径），文档和脚本里遇到旧名可以在这里查。
+- 有旧名被另一字段接用的类（A → B、C → A，例如 TypePolygonTrail 的 `Flags` → `BlendTypeParamsFlags`、`TrailFlags` → `Flags`），类外引用旧名的代码照样能编译，编译器查不出。改完要把这些新名临时加后缀再编译，所有项目都要编（`tools` 下多数测试项目不在解决方案里）。
+- 同一个名字在不同版本处在不同位置时，按 FluidSimulator2D 的做法另写 `V2` 类：TypeRibbonFollow / Length / Chain / FixEnd 从 MHWilds 起用 `EFXAttributeTypeRibbon*V2`（REasy 5571972 布局，ShapeDivision 移到 TexRepeatNum 之前，之后是 float 的 FadeSide 和类型自己的 flags），旧类只管 RE4 及更早版本和 DD2。按类型匹配的代码（如 `EfxSimulator`）两种类都要处理。
+- 只差宽度的字段用一个成员：Spawn 的五个开关在 DD2 之前是 4 字节、之后是 1 字节 bool，现在都是 bool，早期版本用 `RszPaddingAfter(3, ...)` 补 3 字节（RE4 语料里只有 0 和 1）。CsDump 把带补齐的 bool 的长度写在字段表第三项，`reasy_join.py` 按它算偏移。
+- 未改：TypeRibbonTrail 的颜色头。re4.exe 把 +0..+27 读成标准颜色头（与 REasy 的 RE4 布局一致），语料数值却和现在的 C# 布局吻合，见 RE4-EFX-RUNTIME §8 第 17 项；REasy 的 RE4 与 Wilds 布局也不一致。ShaderSettings 两类另有会话在改，也未动。
 - `FieldSemantics.reasy.json` 只补 `FieldSemantics.re4.json`（读自 re4.exe）没写的说明和位组。
 
 ## 未知字段清单

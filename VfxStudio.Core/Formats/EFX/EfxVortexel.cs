@@ -141,7 +141,7 @@ public partial class EFXAttributeVortexelCollider : EFXAttribute
 {
     public EFXAttributeVortexelCollider() : base(EfxAttributeType.VortexelCollider) { }
 
-    public uint Flags;
+    public uint Shape;
     public float SizeX;
     public float SizeY;
     public float SizeZ;
@@ -156,7 +156,7 @@ public partial class EFXAttributeVortexelIndoorMask : EFXAttribute
 {
     public EFXAttributeVortexelIndoorMask() : base(EfxAttributeType.VortexelIndoorMask) { }
 
-    public uint Flags;
+    public uint Shape;
     public float SizeX;
     public float SizeY;
     public float SizeZ;

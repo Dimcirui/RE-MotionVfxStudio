@@ -164,7 +164,7 @@ static string Locate(EfxFile efx, long offset, long baseOffset, string prefix)
         string name = prefix + owner + ":" + attr.type;
         if (attr is EFXAttributePlayEmitter { efxrData: not null } emitter)
         {
-            // PlayEmitter 的写出：4 字节 efxrSize，随后是以 (Start+4) 为原点的嵌入 EFX。
+            // PlayEmitter 的写出：4 字节 StreamSize，随后是以 (Start+4) 为原点的嵌入 EFX。
             long inner = start + 4;
             if (offset >= inner) return Locate(emitter.efxrData, offset, inner, name + ">");
         }

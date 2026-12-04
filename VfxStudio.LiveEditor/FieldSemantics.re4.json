@@ -22,33 +22,33 @@
           { "shift": 8, "width": 1, "label": "位 8：用 ScaleStart 替换缩放（三轴一起）" }
         ] }
       },
-      "TranslationStartX": { "help": "起始平移，Flags 位 6 时替换 Transform3D。", "unit": "米", "when": {"field": "Flags", "shift": 6, "in": [1], "why": "Flags 位 6（替换平移）未置位"} },
-      "TranslationStartY": { "help": "起始平移，Flags 位 6 时替换 Transform3D。", "unit": "米", "when": {"field": "Flags", "shift": 6, "in": [1], "why": "Flags 位 6（替换平移）未置位"} },
-      "TranslationStartZ": { "help": "起始平移，Flags 位 6 时替换 Transform3D。", "unit": "米", "when": {"field": "Flags", "shift": 6, "in": [1], "why": "Flags 位 6（替换平移）未置位"} },
-      "RotationStartX": { "help": "起始旋转，Flags 位 7 时替换 Transform3D。0 ± π = 每次播放朝向随机。", "unit": "弧度", "when": {"field": "Flags", "shift": 7, "in": [1], "why": "Flags 位 7（替换旋转）未置位"} },
-      "RotationStartY": { "help": "起始旋转，Flags 位 7 时替换 Transform3D。0 ± π = 每次播放朝向随机。", "unit": "弧度", "when": {"field": "Flags", "shift": 7, "in": [1], "why": "Flags 位 7（替换旋转）未置位"} },
-      "RotationStartZ": { "help": "起始旋转，Flags 位 7 时替换 Transform3D。0 ± π = 每次播放朝向随机。", "unit": "弧度", "when": {"field": "Flags", "shift": 7, "in": [1], "why": "Flags 位 7（替换旋转）未置位"} },
-      "ScaleStartX": { "help": "起始缩放，Flags 位 8 时替换 Transform3D。", "when": {"field": "Flags", "shift": 8, "in": [1], "why": "Flags 位 8（替换缩放）未置位"} },
-      "ScaleStartY": { "help": "起始缩放，Flags 位 8 时替换 Transform3D。", "when": {"field": "Flags", "shift": 8, "in": [1], "why": "Flags 位 8（替换缩放）未置位"} },
-      "ScaleStartZ": { "help": "起始缩放，Flags 位 8 时替换 Transform3D。", "when": {"field": "Flags", "shift": 8, "in": [1], "why": "Flags 位 8（替换缩放）未置位"} },
-      "TranslationVelocityX": { "help": "每帧 值 += n·v，随后 v *= Coef^n（n = dt·60）。Flags 位 0 启用。", "unit": "米/帧", "when": {"field": "Flags", "shift": 0, "in": [1], "why": "Flags 位 0（平移速度）未置位"} },
-      "TranslationVelocityY": { "help": "每帧 值 += n·v，随后 v *= Coef^n（n = dt·60）。Flags 位 0 启用。", "unit": "米/帧", "when": {"field": "Flags", "shift": 0, "in": [1], "why": "Flags 位 0（平移速度）未置位"} },
-      "TranslationVelocityZ": { "help": "每帧 值 += n·v，随后 v *= Coef^n（n = dt·60）。Flags 位 0 启用。", "unit": "米/帧", "when": {"field": "Flags", "shift": 0, "in": [1], "why": "Flags 位 0（平移速度）未置位"} },
-      "RotationVelocityX": { "help": "每帧 角度 += n·v，随后 v *= Coef^n。Flags 位 1 启用。", "unit": "弧度/帧", "when": {"field": "Flags", "shift": 1, "in": [1], "why": "Flags 位 1（旋转速度）未置位"} },
-      "RotationVelocityY": { "help": "每帧 角度 += n·v，随后 v *= Coef^n。Flags 位 1 启用。", "unit": "弧度/帧", "when": {"field": "Flags", "shift": 1, "in": [1], "why": "Flags 位 1（旋转速度）未置位"} },
-      "RotationVelocityZ": { "help": "每帧 角度 += n·v，随后 v *= Coef^n。Flags 位 1 启用。", "unit": "弧度/帧", "when": {"field": "Flags", "shift": 1, "in": [1], "why": "Flags 位 1（旋转速度）未置位"} },
-      "ScaleVelocityX": { "help": "每帧 缩放 += n·v，随后 v *= Coef^n；不夹到 0，负缩放会镜像。Flags 位 2 启用。", "unit": "每帧", "when": {"field": "Flags", "shift": 2, "in": [1], "why": "Flags 位 2（缩放速度）未置位"} },
-      "ScaleVelocityY": { "help": "每帧 缩放 += n·v，随后 v *= Coef^n；不夹到 0，负缩放会镜像。Flags 位 2 启用。", "unit": "每帧", "when": {"field": "Flags", "shift": 2, "in": [1], "why": "Flags 位 2（缩放速度）未置位"} },
-      "ScaleVelocityZ": { "help": "每帧 缩放 += n·v，随后 v *= Coef^n；不夹到 0，负缩放会镜像。Flags 位 2 启用。", "unit": "每帧", "when": {"field": "Flags", "shift": 2, "in": [1], "why": "Flags 位 2（缩放速度）未置位"} },
-      "TranslationVelocityXCoef": { "help": "速度的每帧系数：1 匀速，< 1 逐渐停下，0 = 第一步后速度归零。", "when": {"field": "Flags", "shift": 0, "in": [1], "why": "Flags 位 0（平移速度）未置位"} },
-      "TranslationVelocityYCoef": { "help": "速度的每帧系数：1 匀速，< 1 逐渐停下，0 = 第一步后速度归零。", "when": {"field": "Flags", "shift": 0, "in": [1], "why": "Flags 位 0（平移速度）未置位"} },
-      "TranslationVelocityZCoef": { "help": "速度的每帧系数：1 匀速，< 1 逐渐停下，0 = 第一步后速度归零。", "when": {"field": "Flags", "shift": 0, "in": [1], "why": "Flags 位 0（平移速度）未置位"} },
-      "RotationVelocityXCoef": { "help": "速度的每帧系数：1 匀速，< 1 逐渐停下，0 = 第一步后速度归零。", "when": {"field": "Flags", "shift": 1, "in": [1], "why": "Flags 位 1（旋转速度）未置位"} },
-      "RotationVelocityYCoef": { "help": "速度的每帧系数：1 匀速，< 1 逐渐停下，0 = 第一步后速度归零。", "when": {"field": "Flags", "shift": 1, "in": [1], "why": "Flags 位 1（旋转速度）未置位"} },
-      "RotationVelocityZCoef": { "help": "速度的每帧系数：1 匀速，< 1 逐渐停下，0 = 第一步后速度归零。", "when": {"field": "Flags", "shift": 1, "in": [1], "why": "Flags 位 1（旋转速度）未置位"} },
-      "ScaleVelocityXCoef": { "help": "速度的每帧系数：1 匀速，< 1 逐渐停下，0 = 第一步后速度归零。", "when": {"field": "Flags", "shift": 2, "in": [1], "why": "Flags 位 2（缩放速度）未置位"} },
-      "ScaleVelocityYCoef": { "help": "速度的每帧系数：1 匀速，< 1 逐渐停下，0 = 第一步后速度归零。", "when": {"field": "Flags", "shift": 2, "in": [1], "why": "Flags 位 2（缩放速度）未置位"} },
-      "ScaleVelocityZCoef": { "help": "速度的每帧系数：1 匀速，< 1 逐渐停下，0 = 第一步后速度归零。", "when": {"field": "Flags", "shift": 2, "in": [1], "why": "Flags 位 2（缩放速度）未置位"} }
+      "TranslateX": { "help": "起始平移，Flags 位 6 时替换 Transform3D。", "unit": "米", "when": {"field": "Flags", "shift": 6, "in": [1], "why": "Flags 位 6（替换平移）未置位"} },
+      "TranslateY": { "help": "起始平移，Flags 位 6 时替换 Transform3D。", "unit": "米", "when": {"field": "Flags", "shift": 6, "in": [1], "why": "Flags 位 6（替换平移）未置位"} },
+      "TranslateZ": { "help": "起始平移，Flags 位 6 时替换 Transform3D。", "unit": "米", "when": {"field": "Flags", "shift": 6, "in": [1], "why": "Flags 位 6（替换平移）未置位"} },
+      "RotateX": { "help": "起始旋转，Flags 位 7 时替换 Transform3D。0 ± π = 每次播放朝向随机。", "unit": "弧度", "when": {"field": "Flags", "shift": 7, "in": [1], "why": "Flags 位 7（替换旋转）未置位"} },
+      "RotateY": { "help": "起始旋转，Flags 位 7 时替换 Transform3D。0 ± π = 每次播放朝向随机。", "unit": "弧度", "when": {"field": "Flags", "shift": 7, "in": [1], "why": "Flags 位 7（替换旋转）未置位"} },
+      "RotateZ": { "help": "起始旋转，Flags 位 7 时替换 Transform3D。0 ± π = 每次播放朝向随机。", "unit": "弧度", "when": {"field": "Flags", "shift": 7, "in": [1], "why": "Flags 位 7（替换旋转）未置位"} },
+      "ScaleX": { "help": "起始缩放，Flags 位 8 时替换 Transform3D。", "when": {"field": "Flags", "shift": 8, "in": [1], "why": "Flags 位 8（替换缩放）未置位"} },
+      "ScaleY": { "help": "起始缩放，Flags 位 8 时替换 Transform3D。", "when": {"field": "Flags", "shift": 8, "in": [1], "why": "Flags 位 8（替换缩放）未置位"} },
+      "ScaleZ": { "help": "起始缩放，Flags 位 8 时替换 Transform3D。", "when": {"field": "Flags", "shift": 8, "in": [1], "why": "Flags 位 8（替换缩放）未置位"} },
+      "TranslateXAdd": { "help": "每帧 值 += n·v，随后 v *= Coef^n（n = dt·60）。Flags 位 0 启用。", "unit": "米/帧", "when": {"field": "Flags", "shift": 0, "in": [1], "why": "Flags 位 0（平移速度）未置位"} },
+      "TranslateYAdd": { "help": "每帧 值 += n·v，随后 v *= Coef^n（n = dt·60）。Flags 位 0 启用。", "unit": "米/帧", "when": {"field": "Flags", "shift": 0, "in": [1], "why": "Flags 位 0（平移速度）未置位"} },
+      "TranslateZAdd": { "help": "每帧 值 += n·v，随后 v *= Coef^n（n = dt·60）。Flags 位 0 启用。", "unit": "米/帧", "when": {"field": "Flags", "shift": 0, "in": [1], "why": "Flags 位 0（平移速度）未置位"} },
+      "RotateXAdd": { "help": "每帧 角度 += n·v，随后 v *= Coef^n。Flags 位 1 启用。", "unit": "弧度/帧", "when": {"field": "Flags", "shift": 1, "in": [1], "why": "Flags 位 1（旋转速度）未置位"} },
+      "RotateYAdd": { "help": "每帧 角度 += n·v，随后 v *= Coef^n。Flags 位 1 启用。", "unit": "弧度/帧", "when": {"field": "Flags", "shift": 1, "in": [1], "why": "Flags 位 1（旋转速度）未置位"} },
+      "RotateZAdd": { "help": "每帧 角度 += n·v，随后 v *= Coef^n。Flags 位 1 启用。", "unit": "弧度/帧", "when": {"field": "Flags", "shift": 1, "in": [1], "why": "Flags 位 1（旋转速度）未置位"} },
+      "ScaleXAdd": { "help": "每帧 缩放 += n·v，随后 v *= Coef^n；不夹到 0，负缩放会镜像。Flags 位 2 启用。", "unit": "每帧", "when": {"field": "Flags", "shift": 2, "in": [1], "why": "Flags 位 2（缩放速度）未置位"} },
+      "ScaleYAdd": { "help": "每帧 缩放 += n·v，随后 v *= Coef^n；不夹到 0，负缩放会镜像。Flags 位 2 启用。", "unit": "每帧", "when": {"field": "Flags", "shift": 2, "in": [1], "why": "Flags 位 2（缩放速度）未置位"} },
+      "ScaleZAdd": { "help": "每帧 缩放 += n·v，随后 v *= Coef^n；不夹到 0，负缩放会镜像。Flags 位 2 启用。", "unit": "每帧", "when": {"field": "Flags", "shift": 2, "in": [1], "why": "Flags 位 2（缩放速度）未置位"} },
+      "TranslateXAddCoef": { "help": "速度的每帧系数：1 匀速，< 1 逐渐停下，0 = 第一步后速度归零。", "when": {"field": "Flags", "shift": 0, "in": [1], "why": "Flags 位 0（平移速度）未置位"} },
+      "TranslateYAddCoef": { "help": "速度的每帧系数：1 匀速，< 1 逐渐停下，0 = 第一步后速度归零。", "when": {"field": "Flags", "shift": 0, "in": [1], "why": "Flags 位 0（平移速度）未置位"} },
+      "TranslateZAddCoef": { "help": "速度的每帧系数：1 匀速，< 1 逐渐停下，0 = 第一步后速度归零。", "when": {"field": "Flags", "shift": 0, "in": [1], "why": "Flags 位 0（平移速度）未置位"} },
+      "RotateXAddCoef": { "help": "速度的每帧系数：1 匀速，< 1 逐渐停下，0 = 第一步后速度归零。", "when": {"field": "Flags", "shift": 1, "in": [1], "why": "Flags 位 1（旋转速度）未置位"} },
+      "RotateYAddCoef": { "help": "速度的每帧系数：1 匀速，< 1 逐渐停下，0 = 第一步后速度归零。", "when": {"field": "Flags", "shift": 1, "in": [1], "why": "Flags 位 1（旋转速度）未置位"} },
+      "RotateZAddCoef": { "help": "速度的每帧系数：1 匀速，< 1 逐渐停下，0 = 第一步后速度归零。", "when": {"field": "Flags", "shift": 1, "in": [1], "why": "Flags 位 1（旋转速度）未置位"} },
+      "ScaleXAddCoef": { "help": "速度的每帧系数：1 匀速，< 1 逐渐停下，0 = 第一步后速度归零。", "when": {"field": "Flags", "shift": 2, "in": [1], "why": "Flags 位 2（缩放速度）未置位"} },
+      "ScaleYAddCoef": { "help": "速度的每帧系数：1 匀速，< 1 逐渐停下，0 = 第一步后速度归零。", "when": {"field": "Flags", "shift": 2, "in": [1], "why": "Flags 位 2（缩放速度）未置位"} },
+      "ScaleZAddCoef": { "help": "速度的每帧系数：1 匀速，< 1 逐渐停下，0 = 第一步后速度归零。", "when": {"field": "Flags", "shift": 2, "in": [1], "why": "Flags 位 2（缩放速度）未置位"} }
     },
     "ParentOptions": {
       "RelationPos": { "help": "平移每轴的跟随模式：0 不跟随、1 每帧跟随父级、2 只在开始时取一次、3 无效（不要用）。" },
@@ -67,17 +67,17 @@
       "ParticleInterval": { "help": "粒子池分组数：每组 MaxParticles / ParticleInterval 个连续槽位，组头先出生，组内其余槽位每帧接上一个（条带式粒子用）。等于 MaxParticles 时不分组（RE4 官方文件全部如此）。" },
       "SpawnNum": { "help": "每批粒子数，每批重抽。", "unit": "个" },
       "IntervalFrame": { "help": "两批之间的帧数，每批重抽；周期 = max(I, 1)。", "unit": "帧" },
-      "UseSpawnFrameInt": { "help": "非 0：停止条件改为发射 SpawnFrame 帧，而不是 LoopNum 批。" },
-      "SpawnFrame": { "help": "仅 UseSpawnFrameInt 开启时：可出生的帧数；{0,0} = 一直发射。", "unit": "帧", "when": {"field": "UseSpawnFrameInt", "nonZero": true, "why": "UseSpawnFrameInt 为 0：按 LoopNum 停止"} },
+      "UseSpawnFrame": { "help": "开启时：停止条件改为发射 SpawnFrame 帧，而不是 LoopNum 批。" },
+      "SpawnFrame": { "help": "仅 UseSpawnFrame 开启时：可出生的帧数；{0,0} = 一直发射。", "unit": "帧", "when": {"field": "UseSpawnFrame", "nonZero": true, "why": "UseSpawnFrame 关闭：按 LoopNum 停止"} },
       "LoopNum": { "help": "每轮发射的批数；{0,0} = 无限。", "unit": "批" },
       "EmitterDelayFrame": { "help": "开始前的延迟帧数，只在（重新）启动时生效。", "unit": "帧" },
-      "RingBufferModeInt": { "help": "仅 GPU 类型：写入位置在粒子池内循环，覆盖最旧的粒子。" },
-      "UseLoopNumRatioInt": { "help": "每轮批数改为 min + extra·t，t 由 SpawnExpression 给出。" },
-      "InterpolateInt": { "help": "按距离发射（每 DistancePerSpawn 米一个），并把本帧粒子沿发射器路径摊开。" },
-      "DistancePerSpawn": { "help": "按距离发射的间距，需要 InterpolateInt；不要填 0。", "unit": "米", "when": {"field": "InterpolateInt", "nonZero": true, "why": "InterpolateInt 为 0：不按距离发射"} },
-      "UseRevivalInt": { "help": "开启多轮发射（复活）。" },
-      "RevivalNum": { "help": "额外的轮数；{0,0} = 无限。", "when": {"field": "UseRevivalInt", "nonZero": true, "why": "UseRevivalInt 为 0：不复活"} },
-      "RevivalInterval": { "help": "一轮最后一批之后、下一轮第一批之前等待的帧数。", "unit": "帧", "when": {"field": "UseRevivalInt", "nonZero": true, "why": "UseRevivalInt 为 0：不复活"} }
+      "RingBufferMode": { "help": "仅 GPU 类型：写入位置在粒子池内循环，覆盖最旧的粒子。" },
+      "UseLoopNumRatio": { "help": "每轮批数改为 min + extra·t，t 由 SpawnExpression 给出。" },
+      "Interpolate": { "help": "按距离发射（每 DistancePerSpawn 米一个），并把本帧粒子沿发射器路径摊开。" },
+      "DistancePerSpawn": { "help": "按距离发射的间距，需要 Interpolate；不要填 0。", "unit": "米", "when": {"field": "Interpolate", "nonZero": true, "why": "Interpolate 关闭：不按距离发射"} },
+      "UseRevival": { "help": "开启多轮发射（复活）。" },
+      "RevivalNum": { "help": "额外的轮数；{0,0} = 无限。", "when": {"field": "UseRevival", "nonZero": true, "why": "UseRevival 关闭：不复活"} },
+      "RevivalInterval": { "help": "一轮最后一批之后、下一轮第一批之前等待的帧数。", "unit": "帧", "when": {"field": "UseRevival", "nonZero": true, "why": "UseRevival 关闭：不复活"} }
     },
     "Life": {
       "AppearFrame": { "help": "淡入帧数，alpha 线性 0→255；0 = 出生即满 alpha。总寿命 = Appear + Keep + Vanish。", "unit": "帧" },
@@ -122,15 +122,15 @@
       "RangeZ": { "help": "Box：内空心 / 外半边长；Sphere：内 / 外半径；Cylinder：内 / 外半径。", "unit": "米" },
       "ShapeType": { "help": "0 Box、1 Sphere、2 Cylinder。" },
       "RangeDivideNum": { "help": "均分轴的坐标按发射次数步进：(c % N)/(N − 1)·2 − 1，N = 1 时为 0（仅 Box）。", "when": {"field": "ShapeType", "in": ["Shape3DType_Box"], "why": "只有 Box 读它；Sphere、Cylinder 用 RangeDivideHorizontalNum / VerticalNum"} },
-      "RangeDivideAxis": { "help": "均分的轴（0 X、1 Y、2 Z），仅 Box；设了均分就不再随机选轴。", "when": {"all": [{"field": "ShapeType", "in": ["Shape3DType_Box"], "why": "只有 Box 读它"}, {"field": "RangeDivideNum", "nonZero": true, "why": "RangeDivideNum 为 0（不均分）"}]} },
-      "RangeDivideHorizontalNum": { "help": "方位角均分数（Sphere、Cylinder）。横向下标 = (c / V + c % V) % H，对角交错；ScaleHorizontal 跨度正好 2π 时除以 H，否则除以 H − 1（两端都取到）。", "when": {"field": "ShapeType", "in": ["Shape3DType_Sphere", "Shape3DType_Cylinder"], "why": "只有 Sphere、Cylinder 读它；Box 用 RangeDivideNum"} },
+      "DivideAxis": { "help": "均分的轴（0 X、1 Y、2 Z），仅 Box；设了均分就不再随机选轴。", "when": {"all": [{"field": "ShapeType", "in": ["Shape3DType_Box"], "why": "只有 Box 读它"}, {"field": "RangeDivideNum", "nonZero": true, "why": "RangeDivideNum 为 0（不均分）"}]} },
+      "RangeDivideHorizontalNum": { "help": "方位角均分数（Sphere、Cylinder）。横向下标 = (c / V + c % V) % H，对角交错；BoxScaleX 跨度正好 2π 时除以 H，否则除以 H − 1（两端都取到）。", "when": {"field": "ShapeType", "in": ["Shape3DType_Sphere", "Shape3DType_Cylinder"], "why": "只有 Sphere、Cylinder 读它；Box 用 RangeDivideNum"} },
       "RangeDivideVerticalNum": { "help": "纵向均分数（Sphere、Cylinder）。纵向下标 = c % V，位置 = 下标/(V − 1)，V = 1 时取中点。", "when": {"field": "ShapeType", "in": ["Shape3DType_Sphere", "Shape3DType_Cylinder"], "why": "只有 Sphere、Cylinder 读它；Box 用 RangeDivideNum"} },
       "LocalRotation": { "help": "形状旋转，按 RotationOrder 组合，每帧重建。", "unit": "弧度" },
       "RotationOrder": { "help": "同 Transform3D.RotationOrder。" },
       "RotationCorrect": { "help": "形状旋转按相机修正，LocalRotation 叠在修正之前：1 与相机朝向平行；2 只跟相机的偏航；3 形状的 +Z 指向相机；4 同 3，但只绕 Y 轴转。" },
-      "UseExtension": { "help": "0 时 ScaleHorizontal / ScaleVertical 被默认值覆盖（不起作用）。" },
-      "ScaleHorizontal": { "help": "Sphere / Cylinder：方位角区间 θ = start + t·span；Box：锥形收缩系数。", "when": {"field": "UseExtension", "nonZero": true, "why": "UseExtension 为 0：被默认值覆盖"} },
-      "ScaleVertical": { "help": "Sphere：仰角区间 φ = start + t·span；Box：锥形收缩系数；Cylinder：沿高度的收缩。", "when": {"field": "UseExtension", "nonZero": true, "why": "UseExtension 为 0：被默认值覆盖"} },
+      "UseExtension": { "help": "0 时 BoxScaleX / BoxScaleZ 被默认值覆盖（不起作用）。" },
+      "BoxScaleX": { "help": "Sphere / Cylinder：方位角区间 θ = start + t·span；Box：锥形收缩系数。", "when": {"field": "UseExtension", "nonZero": true, "why": "UseExtension 为 0：被默认值覆盖"} },
+      "BoxScaleZ": { "help": "Sphere：仰角区间 φ = start + t·span；Box：锥形收缩系数；Cylinder：沿高度的收缩。", "when": {"field": "UseExtension", "nonZero": true, "why": "UseExtension 为 0：被默认值覆盖"} },
       "DivideEquidistant": { "help": "方位角按椭圆弧长等分：椭圆截面上相邻粒子间距相等（不开时按角度等分）。引擎用 64 点弦长近似建表。", "when": {"field": "ShapeType", "in": ["Shape3DType_Cylinder"], "why": "只有 Cylinder 有等距模式"} },
       "DivideEquidistantCalcOuterCurveData": { "help": "内、外两个椭圆各建一张表，按半径插值点在两表之间；关时用平均半径建一张表。官方文件都关着。", "when": {"all": [{"field": "ShapeType", "in": ["Shape3DType_Cylinder"], "why": "只有 Cylinder 有等距模式"}, {"field": "DivideEquidistant", "nonZero": true, "why": "DivideEquidistant 未开启"}]} },
       "DivideEquidistantRecalcEveryFrameData": { "help": "每帧重建弧长表（半径或形状矩阵会变时需要）；关时只在开始时建一次。官方文件都关着。", "when": {"all": [{"field": "ShapeType", "in": ["Shape3DType_Cylinder"], "why": "只有 Cylinder 有等距模式"}, {"field": "DivideEquidistant", "nonZero": true, "why": "DivideEquidistant 未开启"}]} }
@@ -415,11 +415,11 @@
       "Rotation": { "help": "出生时的滚转角。", "unit": "弧度" },
       "SizeX": { "help": "宽度。", "unit": "像素" },
       "SizeY": { "help": "高度。", "unit": "像素" },
-      "Repeat": { "help": "低 2 位写粒子标志位 30-31，作用在渲染侧。", "status": "作用" }
+      "Flags2D": { "help": "低 2 位写粒子标志位 30-31，作用在渲染侧。", "status": "作用" }
     },
     "TypePolygon": {
-      "Flags": { "help": "公共颜色头。", "bits": "colorHeader" },
-      "Flags2": {
+      "BlendTypeParamsFlags": { "help": "公共颜色头。", "bits": "colorHeader" },
+      "Flags": {
         "help": "朝向开关。",
         "status": "各位的确切作用",
         "bits": { "summary": "Polygon 朝向", "groups": [
@@ -435,8 +435,8 @@
       "SizeScalar": { "help": "统一尺寸；不乘发射器缩放。" },
       "Width": { "help": "宽度系数，与 SizeScalar 相乘。" },
       "Height": { "help": "高度系数，与 SizeScalar 相乘。" },
-      "OrientDirectionUpVector": { "help": "Flags2 0x40 时选上方向轴。", "status": "确切作用", "when": {"field": "Flags2", "shift": 6, "in": [1], "why": "Flags2 0x40（朝向跟随运动方向）未置位"} },
-      "ColorRange": { "when": {"any": [{"field": "Flags", "shift": 4, "in": [1]}, {"field": "Flags", "shift": 0, "width": 4, "in": [3], "why": ""}], "why": "Flags 0x10（出生颜色随机）未置位，混合方式也不是 EdgeBlend"} }
+      "OrientDirectionUpVector": { "help": "Flags 0x40 时选上方向轴。", "status": "确切作用", "when": {"field": "Flags", "shift": 6, "in": [1], "why": "Flags 0x40（朝向跟随运动方向）未置位"} },
+      "ColorRange": { "when": {"any": [{"field": "BlendTypeParamsFlags", "shift": 4, "in": [1]}, {"field": "BlendTypeParamsFlags", "shift": 0, "width": 4, "in": [3], "why": ""}], "why": "BlendTypeParamsFlags 0x10（出生颜色随机）未置位，混合方式也不是 EdgeBlend"} }
     },
     "TypeMesh": {
       "Flags": {
@@ -502,45 +502,45 @@
       "SizeZ": { "help": "写入尺寸槽，供 PtLife 跟随缩放。" }
     },
     "TypeRibbonLength": {
-      "BlendFlags": { "help": "公共颜色头。", "bits": "colorHeader" },
-      "LengthFlags": {
+      "BlendTypeParamsFlags": { "help": "公共颜色头。", "bits": "colorHeader" },
+      "FlagsLength": {
         "help": "条带轴向与固定起点。",
         "bits": { "summary": "RibbonLength 轴向与起点", "groups": [
           { "shift": 0, "width": 1, "label": "位 0：条带轴取本帧位移方向" },
           { "shift": 1, "width": 1, "label": "位 1：首次取到方向后锁定" },
           { "shift": 2, "width": 1, "label": "位 2：位移改由上下文矩阵测量" },
           { "shift": 3, "width": 1, "label": "位 3：固定起点模式" },
-          { "shift": 5, "width": 1, "label": "位 5：颜色按 HeadColor / ColorPlace 渐变" },
+          { "shift": 5, "width": 1, "label": "位 5：颜色按 ColorPlaceHead / ColorPlace 渐变" },
           { "shift": 6, "width": 1, "label": "位 6：同位 5" },
-          { "shift": 7, "width": 1, "label": "位 7：尺寸按 HeadScale / ScalePlace 渐变" },
+          { "shift": 7, "width": 1, "label": "位 7：尺寸按 ScalePlaceHead / ScalePlace 渐变" },
           { "shift": 8, "width": 1, "label": "位 8：同位 7" },
           { "shift": 9, "width": 1, "label": "位 9：固定起点不随发射器重新变换" },
           { "shift": 10, "width": 1, "label": "位 10（未追踪）" }
         ] }
       },
       "SizeScalar": { "help": "统一尺寸；条带长度 L = Length × SizeScalar。" },
-      "WidthSize": { "help": "条带宽度系数；实机：宽 = SizeScalar × WidthSize。" },
+      "Width": { "help": "条带宽度系数；实机：宽 = SizeScalar × Width。" },
       "Length": { "help": "出生长度，写入 ScaleAnim 的 Y 槽（SizeYAdd 会拉长它）。", "unit": "米" },
       "ShapeDivision": { "help": "沿长度的点数，夹在 [2, 1000]。" },
       "BasingPoint": { "help": "length：纵向锚点 b，尾 = P − (1 − b)·L·d，头 = P + b·L·d（0 全在粒子后，1 全在前）；width：横向锚点，只在 GPU 路径读到。" },
-      "HeadColor": { "help": "头部点（u = 0 一端）的颜色；颜色从这里经 ColorPlace1、ColorPlace2 线性渐变。", "when": {"any": [{"field": "LengthFlags", "shift": 5, "in": [1]}, {"field": "LengthFlags", "shift": 6, "in": [1]}], "why": "LengthFlags 位 5、6 都未置位：点颜色为白"} },
-      "ColorPlace1": { "help": "第一个关键点的颜色，位于第 trunc(ColorPlace1Ratio·(N−1)) 个点（从头部数）。", "when": {"any": [{"field": "LengthFlags", "shift": 5, "in": [1]}, {"field": "LengthFlags", "shift": 6, "in": [1]}], "why": "LengthFlags 位 5、6 都未置位：点颜色为白"} },
-      "ColorPlace2": { "help": "第二个关键点的颜色；之后的点都取这个颜色。", "when": {"any": [{"field": "LengthFlags", "shift": 5, "in": [1]}, {"field": "LengthFlags", "shift": 6, "in": [1]}], "why": "LengthFlags 位 5、6 都未置位：点颜色为白"} },
-      "ColorPlace1Ratio": { "help": "ColorPlace1 的位置，0 = 头部，1 = 尾部；按点取整。", "when": {"any": [{"field": "LengthFlags", "shift": 5, "in": [1]}, {"field": "LengthFlags", "shift": 6, "in": [1]}], "why": "LengthFlags 位 5、6 都未置位：点颜色为白"} },
-      "ColorPlace2Ratio": { "help": "ColorPlace2 的位置；不大于 ColorPlace1Ratio 时 ColorPlace1 之后直接是 ColorPlace2。", "when": {"any": [{"field": "LengthFlags", "shift": 5, "in": [1]}, {"field": "LengthFlags", "shift": 6, "in": [1]}], "why": "LengthFlags 位 5、6 都未置位：点颜色为白"} },
-      "HeadScale": { "help": "头部点的宽度倍率；经 ScalePlace1、ScalePlace2 线性渐变。", "when": {"any": [{"field": "LengthFlags", "shift": 7, "in": [1]}, {"field": "LengthFlags", "shift": 8, "in": [1]}], "why": "LengthFlags 位 7、8 都未置位：点尺寸为 1"} },
-      "ScalePlace1": { "help": "第一个关键点的宽度倍率。", "when": {"any": [{"field": "LengthFlags", "shift": 7, "in": [1]}, {"field": "LengthFlags", "shift": 8, "in": [1]}], "why": "LengthFlags 位 7、8 都未置位：点尺寸为 1"} },
-      "ScalePlace2": { "help": "第二个关键点的宽度倍率；之后的点都取这个值。", "when": {"any": [{"field": "LengthFlags", "shift": 7, "in": [1]}, {"field": "LengthFlags", "shift": 8, "in": [1]}], "why": "LengthFlags 位 7、8 都未置位：点尺寸为 1"} },
-      "ScalePlace1Ratio": { "help": "ScalePlace1 的位置，0 = 头部，1 = 尾部；按点取整。", "when": {"any": [{"field": "LengthFlags", "shift": 7, "in": [1]}, {"field": "LengthFlags", "shift": 8, "in": [1]}], "why": "LengthFlags 位 7、8 都未置位：点尺寸为 1"} },
-      "ScalePlace2Ratio": { "help": "ScalePlace2 的位置；不大于 ScalePlace1Ratio 时 ScalePlace1 之后直接是 ScalePlace2。", "when": {"any": [{"field": "LengthFlags", "shift": 7, "in": [1]}, {"field": "LengthFlags", "shift": 8, "in": [1]}], "why": "LengthFlags 位 7、8 都未置位：点尺寸为 1"} },
-      "ReleaseFixEnd": { "help": "固定起点模式下拉到这个距离后释放。", "unit": "米", "when": {"field": "LengthFlags", "shift": 3, "in": [1], "why": "LengthFlags 位 3（固定起点模式）未置位"} },
-      "DirX": { "help": "LengthFlags 位 0 关时，条带轴 = normalize(DirX, DirY, DirZ)，出生时定死。", "when": {"field": "LengthFlags", "shift": 0, "not": [0], "why": "LengthFlags 位 0 置位：条带轴取本帧位移方向"} },
-      "DirY": { "help": "LengthFlags 位 0 关时，条带轴 = normalize(DirX, DirY, DirZ)，出生时定死。", "when": {"field": "LengthFlags", "shift": 0, "not": [0], "why": "LengthFlags 位 0 置位：条带轴取本帧位移方向"} },
-      "DirZ": { "help": "LengthFlags 位 0 关时，条带轴 = normalize(DirX, DirY, DirZ)，出生时定死。", "when": {"field": "LengthFlags", "shift": 0, "not": [0], "why": "LengthFlags 位 0 置位：条带轴取本帧位移方向"} }
+      "ColorPlaceHead": { "help": "头部点（u = 0 一端）的颜色；颜色从这里经 ColorPlacePlace1、ColorPlacePlace2 线性渐变。", "when": {"any": [{"field": "FlagsLength", "shift": 5, "in": [1]}, {"field": "FlagsLength", "shift": 6, "in": [1]}], "why": "FlagsLength 位 5、6 都未置位：点颜色为白"} },
+      "ColorPlacePlace1": { "help": "第一个关键点的颜色，位于第 trunc(ColorPlacePlace1Ratio·(N−1)) 个点（从头部数）。", "when": {"any": [{"field": "FlagsLength", "shift": 5, "in": [1]}, {"field": "FlagsLength", "shift": 6, "in": [1]}], "why": "FlagsLength 位 5、6 都未置位：点颜色为白"} },
+      "ColorPlacePlace2": { "help": "第二个关键点的颜色；之后的点都取这个颜色。", "when": {"any": [{"field": "FlagsLength", "shift": 5, "in": [1]}, {"field": "FlagsLength", "shift": 6, "in": [1]}], "why": "FlagsLength 位 5、6 都未置位：点颜色为白"} },
+      "ColorPlacePlace1Ratio": { "help": "ColorPlacePlace1 的位置，0 = 头部，1 = 尾部；按点取整。", "when": {"any": [{"field": "FlagsLength", "shift": 5, "in": [1]}, {"field": "FlagsLength", "shift": 6, "in": [1]}], "why": "FlagsLength 位 5、6 都未置位：点颜色为白"} },
+      "ColorPlacePlace2Ratio": { "help": "ColorPlacePlace2 的位置；不大于 ColorPlacePlace1Ratio 时 ColorPlacePlace1 之后直接是 ColorPlacePlace2。", "when": {"any": [{"field": "FlagsLength", "shift": 5, "in": [1]}, {"field": "FlagsLength", "shift": 6, "in": [1]}], "why": "FlagsLength 位 5、6 都未置位：点颜色为白"} },
+      "ScalePlaceHead": { "help": "头部点的宽度倍率；经 ScalePlacePlace1、ScalePlacePlace2 线性渐变。", "when": {"any": [{"field": "FlagsLength", "shift": 7, "in": [1]}, {"field": "FlagsLength", "shift": 8, "in": [1]}], "why": "FlagsLength 位 7、8 都未置位：点尺寸为 1"} },
+      "ScalePlacePlace1": { "help": "第一个关键点的宽度倍率。", "when": {"any": [{"field": "FlagsLength", "shift": 7, "in": [1]}, {"field": "FlagsLength", "shift": 8, "in": [1]}], "why": "FlagsLength 位 7、8 都未置位：点尺寸为 1"} },
+      "ScalePlacePlace2": { "help": "第二个关键点的宽度倍率；之后的点都取这个值。", "when": {"any": [{"field": "FlagsLength", "shift": 7, "in": [1]}, {"field": "FlagsLength", "shift": 8, "in": [1]}], "why": "FlagsLength 位 7、8 都未置位：点尺寸为 1"} },
+      "ScalePlacePlace1Ratio": { "help": "ScalePlacePlace1 的位置，0 = 头部，1 = 尾部；按点取整。", "when": {"any": [{"field": "FlagsLength", "shift": 7, "in": [1]}, {"field": "FlagsLength", "shift": 8, "in": [1]}], "why": "FlagsLength 位 7、8 都未置位：点尺寸为 1"} },
+      "ScalePlacePlace2Ratio": { "help": "ScalePlacePlace2 的位置；不大于 ScalePlacePlace1Ratio 时 ScalePlacePlace1 之后直接是 ScalePlacePlace2。", "when": {"any": [{"field": "FlagsLength", "shift": 7, "in": [1]}, {"field": "FlagsLength", "shift": 8, "in": [1]}], "why": "FlagsLength 位 7、8 都未置位：点尺寸为 1"} },
+      "ReleaseFixEnd": { "help": "固定起点模式下拉到这个距离后释放。", "unit": "米", "when": {"field": "FlagsLength", "shift": 3, "in": [1], "why": "FlagsLength 位 3（固定起点模式）未置位"} },
+      "DirectionX": { "help": "FlagsLength 位 0 关时，条带轴 = normalize(DirectionX, DirectionY, DirectionZ)，出生时定死。", "when": {"field": "FlagsLength", "shift": 0, "not": [0], "why": "FlagsLength 位 0 置位：条带轴取本帧位移方向"} },
+      "DirectionY": { "help": "FlagsLength 位 0 关时，条带轴 = normalize(DirectionX, DirectionY, DirectionZ)，出生时定死。", "when": {"field": "FlagsLength", "shift": 0, "not": [0], "why": "FlagsLength 位 0 置位：条带轴取本帧位移方向"} },
+      "DirectionZ": { "help": "FlagsLength 位 0 关时，条带轴 = normalize(DirectionX, DirectionY, DirectionZ)，出生时定死。", "when": {"field": "FlagsLength", "shift": 0, "not": [0], "why": "FlagsLength 位 0 置位：条带轴取本帧位移方向"} }
     },
     "TypeRibbonFollow": {
-      "BlendFlags": { "help": "公共颜色头。", "bits": "colorHeader" },
-      "FollowFlags": {
+      "BlendTypeParamsFlags": { "help": "公共颜色头。", "bits": "colorHeader" },
+      "FlagsFollow": {
         "help": "历史点的采样方式。",
         "bits": { "summary": "RibbonFollow 历史点", "groups": [
           { "shift": 0, "width": 1, "label": "位 0：定长绳模式（长度 = StretchDistance）" },
@@ -552,17 +552,17 @@
           { "shift": 6, "width": 1, "label": "位 6（未追踪）" }
         ] }
       },
-      "SizeScalar": { "help": "统一尺寸；宽 = SizeScalar × WidthSize。" },
-      "WidthSize": { "help": "条带宽度系数。" },
-      "StretchDistance": { "help": "仅定长绳模式（FollowFlags 位 0）：绳长。", "unit": "米", "when": {"field": "FollowFlags", "shift": 0, "in": [1], "why": "FollowFlags 位 0（定长绳模式）未置位"} },
+      "SizeScalar": { "help": "统一尺寸；宽 = SizeScalar × Width。" },
+      "Width": { "help": "条带宽度系数。" },
+      "StretchDistance": { "help": "仅定长绳模式（FlagsFollow 位 0）：绳长。", "unit": "米", "when": {"field": "FlagsFollow", "shift": 0, "in": [1], "why": "FlagsFollow 位 0（定长绳模式）未置位"} },
       "ShapeDivision": { "help": "历史点数，夹在 [2, 1000]。拖尾时长 = (ShapeDivision − 1) × IntervalFrame 帧；改 Life 不会变长。" },
       "SplineDivision": { "help": "相邻历史点之间插入的样条点数。" },
       "IntervalFrame": { "help": "采样间隔；0 = 每帧。", "unit": "帧" },
       "GhostStretch": { "help": "出生时 min + u·extra，参与渲染。", "status": "作用；可能是贴图拉伸" }
     },
     "TypeRibbonChain": {
-      "BlendFlags": { "help": "公共颜色头。", "bits": "colorHeader" },
-      "ChainFlags": {
+      "BlendTypeParamsFlags": { "help": "公共颜色头。", "bits": "colorHeader" },
+      "FlagsChain": {
         "help": "链的方向来源与混合。",
         "bits": { "summary": "RibbonChain 方向", "groups": [
           { "shift": 0, "width": 2, "label": "方向取根部本帧位移", "options": [ "否（用 Dir）", "是", "是，取反", "是" ] },
@@ -580,8 +580,8 @@
       "ShapeDivision": { "help": "关节数，夹在 [2, 1000]。" }
     },
     "TypeRibbonFixEnd": {
-      "BlendFlags": { "help": "公共颜色头。", "bits": "colorHeader" },
-      "FixEndFlags": {
+      "BlendTypeParamsFlags": { "help": "公共颜色头。", "bits": "colorHeader" },
+      "FlagsFixEnd": {
         "help": "释放与逐点渐变。",
         "bits": { "summary": "RibbonFixEnd 冻结与渐变", "groups": [
           { "shift": 0, "width": 1, "label": "位 0：释放时冻结整条（可能）" },
@@ -595,12 +595,12 @@
     },
     "TypeRibbonTrail": {
       "BlendFlags": { "help": "公共颜色头。", "bits": "colorHeader" },
-      "WidthSize": { "help": "出生时宽度 = 发射器最大轴长 × 抽样值。" },
+      "Width": { "help": "出生时宽度 = 发射器最大轴长 × 抽样值。" },
       "Division": { "help": "历史点数 = Division + 1。" },
       "IntervalFrame": { "help": "采样间隔；0 = 整数除以零，游戏崩溃。", "unit": "帧" }
     },
     "TypePolygonTrail": {
-      "TrailFlags": {
+      "Flags": {
         "help": "采样模式与逐顶点颜色。",
         "bits": { "summary": "PolygonTrail 模式", "groups": [
           { "shift": 3, "width": 1, "label": "位 3：定长模式（清零为间隔模式）" },
@@ -612,8 +612,8 @@
       },
       "Axis": { "help": "0/1/2 = 采样矩阵的 X/Y/Z 行，3/4/5 = 取反。" },
       "Length": { "help": "每粒子长度 × 发射器世界矩阵最大行长。", "unit": "米" },
-      "StretchDistance": { "help": "定长模式的长度倍数。", "when": {"field": "TrailFlags", "shift": 3, "in": [1], "why": "TrailFlags 位 3（定长模式）未置位"} },
-      "IntervalFrame": { "help": "间隔模式的采样间隔，读入时 max(1, v)。", "unit": "帧", "when": {"field": "TrailFlags", "shift": 3, "not": [0], "why": "TrailFlags 位 3 置位：定长模式不按间隔采样"} }
+      "StretchDistance": { "help": "定长模式的长度倍数。", "when": {"field": "Flags", "shift": 3, "in": [1], "why": "Flags 位 3（定长模式）未置位"} },
+      "IntervalFrame": { "help": "间隔模式的采样间隔，读入时 max(1, v)。", "unit": "帧", "when": {"field": "Flags", "shift": 3, "not": [0], "why": "Flags 位 3 置位：定长模式不按间隔采样"} }
     },
     "TypeStrainRibbon": {
       "Flags": {
@@ -682,7 +682,7 @@
       "ShadeAlphaBlendRate": {"help": "插值系数 t：参与计算的 rb = lerp(R, B, t)，alpha = lerp(A, B, t) · Opacity。"},
       "Desaturate": {"help": "去饱和程度：rgb 向亮度（0.3, 0.59, 0.11）插值。"},
       "EmissiveRate": {"help": "黑体色亮度倍率。"},
-      "EmissionPower": {"help": "强度指数：s = rb^P · R/B 权重 + G^P · G 权重。"},
+      "EmissivePower": {"help": "强度指数：s = rb^P · R/B 权重 + G^P · G 权重。"},
       "Opacity": {"help": "输出 alpha 的倍率。"},
       "UseIntEnvelope": {"help": "启用强度包络（Appear / Keep / Vanish）；官方全部未启用。", "status": "包络的时间轴"},
       "Appear": {"help": "强度包络的淡入段。", "status": "单位与时间轴"},
@@ -696,7 +696,7 @@
       "TexelAlphaHPMinValue": {"help": "下阈值 z：alpha 低于它的部分切掉；y = z 时变成硬阈值。", "status": "字段对应为推定"}
     },
     "PlayEmitter": {
-      "efxrSize": {"help": "内嵌子特效数据的字节数。"},
+      "StreamSize": {"help": "内嵌子特效数据的字节数。"},
       "efxrData": {"help": "内嵌的子特效（一段完整的 EFX）。只能挂在 Action 上，由粒子的 PtLife / PtColliderAction 按 Action 下标启动；子特效只拿到触发时粒子的位置、旋转、缩放，不继承速度、颜色、寿命。", "status": "实例矩阵的具体用法"}
     },
     "PlayEfx": {
@@ -712,7 +712,7 @@
       "boneName": {"help": "跟随的骨骼名；运行时按这个名字查，和 ParentBone 对不上时以它为准。"}
     },
     "TypeGpuBillboard": {
-      "BlendFlags": {"help": "低 4 位是混合方式。", "bits": {"summary": "混合方式", "groups": [{"shift": 0, "width": 4, "label": "混合方式", "options": ["AlphaBlend", "Physical", "AddContrast", "EdgeBlend", "Multiply"]}]}},
+      "BlendTypeParameterFlags": {"help": "低 4 位是混合方式。", "bits": {"summary": "混合方式", "groups": [{"shift": 0, "width": 4, "label": "混合方式", "options": ["AlphaBlend", "Physical", "AddContrast", "EdgeBlend", "Multiply"]}]}},
       "Color": {"help": "出生颜色在 Color 与 ColorRange 之间插值（GPU 每粒子随机）；alpha 再乘 Life 与 Blink。"},
       "ColorRange": {"help": "出生颜色随机的另一端。"},
       "ColorRate": {"help": "颜色倍率。"},
@@ -732,7 +732,7 @@
       "JointName": {"help": "区域跟随的骨骼名；运行时按这个名字查，和 ParentBone 对不上时以它为准。"}
     },
     "MeshEmitter": {
-      "Flags": {"help": "从网格表面发射。GPU 路径下三角形等概率挑选（不按面积），三角形内的点偏向第一个顶点。", "status": "其余位", "bits": {"summary": "三角形坐标系", "groups": [{"shift": 8, "width": 1, "label": "位 8：粒子的父坐标系取出生三角形，每帧从蒙皮顶点重算，粒子贴着变形的表面"}]}},
+      "Attribute": {"help": "从网格表面发射。GPU 路径下三角形等概率挑选（不按面积），三角形内的点偏向第一个顶点。", "status": "其余位", "bits": {"summary": "三角形坐标系", "groups": [{"shift": 8, "width": 1, "label": "位 8：粒子的父坐标系取出生三角形，每帧从蒙皮顶点重算，粒子贴着变形的表面"}]}},
       "MeshPath": {"help": "发射用的网格。"},
       "TargetGameObjectName": {"help": "取网格的游戏对象名（蒙皮网格随角色动作）。", "status": "与 MeshPath 的关系"}
     },
@@ -824,14 +824,14 @@
       "SpeedRange": {"help": "槽「SpeedRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 Speed 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。"},
       "SpeedCoef": {"help": "槽「SpeedCoef」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
       "SpeedCoefRange": {"help": "槽「SpeedCoefRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 SpeedCoef 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。"},
-      "GravityRate": {"help": "槽「GravityRate」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
-      "GravityRateRange": {"help": "槽「GravityRateRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 GravityRate 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。"},
-      "DirX": {"help": "槽「DirX」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
-      "DirXRange": {"help": "槽「DirXRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 DirX 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。"},
-      "DirY": {"help": "槽「DirY」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
-      "DirYRange": {"help": "槽「DirYRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 DirY 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。"},
-      "DirZ": {"help": "槽「DirZ」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
-      "DirZRange": {"help": "槽「DirZRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 DirZ 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。"},
+      "Gravity": {"help": "槽「Gravity」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
+      "GravityRange": {"help": "槽「GravityRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 Gravity 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。"},
+      "DirectionX": {"help": "槽「DirectionX」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
+      "DirectionXRange": {"help": "槽「DirectionXRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 DirectionX 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。"},
+      "DirectionY": {"help": "槽「DirectionY」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
+      "DirectionYRange": {"help": "槽「DirectionYRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 DirectionY 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。"},
+      "DirectionZ": {"help": "槽「DirectionZ」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
+      "DirectionZRange": {"help": "槽「DirectionZRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 DirectionZ 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。"},
       "OffsetX": {"help": "槽「OffsetX」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
       "OffsetY": {"help": "槽「OffsetY」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
       "OffsetZ": {"help": "槽「OffsetZ」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
@@ -880,12 +880,12 @@
     },
     "LifeExpression": {
       "expressionBits": {"help": "位 i = 第 i 个槽有表达式；表达式块只含置位的槽，按槽号升序。出生时抽样的字段（尺寸、颜色、旋转、播放速度等）只影响之后出生的粒子。整数槽；Range 槽 = 上限。re4.exe 的加载器只读 3 个赋值方式，每两个槽共用一个。"},
-      "AppearFrame": {"help": "槽「AppearFrame」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。整数槽：按浮点运算后截断。"},
-      "AppearFrameRange": {"help": "槽「AppearFrameRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 AppearFrame 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。整数槽：按浮点运算后截断。"},
-      "KeepFrame": {"help": "槽「KeepFrame」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。整数槽：按浮点运算后截断。"},
-      "KeepFrameRange": {"help": "槽「KeepFrameRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 KeepFrame 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。整数槽：按浮点运算后截断。"},
-      "VanishFrame": {"help": "槽「VanishFrame」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。整数槽：按浮点运算后截断。"},
-      "VanishFrameRange": {"help": "槽「VanishFrameRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 VanishFrame 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。整数槽：按浮点运算后截断。"}
+      "Appear": {"help": "槽「Appear」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。整数槽：按浮点运算后截断。"},
+      "AppearRange": {"help": "槽「AppearRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 Appear 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。整数槽：按浮点运算后截断。"},
+      "Keep": {"help": "槽「Keep」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。整数槽：按浮点运算后截断。"},
+      "KeepRange": {"help": "槽「KeepRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 Keep 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。整数槽：按浮点运算后截断。"},
+      "Vanish": {"help": "槽「Vanish」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。整数槽：按浮点运算后截断。"},
+      "VanishRange": {"help": "槽「VanishRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 Vanish 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。整数槽：按浮点运算后截断。"}
     },
     "EmitterShape3DExpression": {
       "expressionBits": {"help": "位 i = 第 i 个槽有表达式；表达式块只含置位的槽，按槽号升序。出生时抽样的字段（尺寸、颜色、旋转、播放速度等）只影响之后出生的粒子。三个 RangeDivide 槽为整数。"},
@@ -905,8 +905,8 @@
       "SpeedRange": {"help": "槽「SpeedRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 Speed 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。"},
       "SpeedCoef": {"help": "槽「SpeedCoef」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
       "SpeedCoefRange": {"help": "槽「SpeedCoefRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 SpeedCoef 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。"},
-      "GravityRate": {"help": "槽「GravityRate」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
-      "GravityRateRange": {"help": "槽「GravityRateRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 GravityRate 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。"},
+      "Gravity": {"help": "槽「Gravity」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
+      "GravityRange": {"help": "槽「GravityRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 Gravity 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。"},
       "Angle": {"help": "槽「Angle」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。角度槽：文件值换成度参与运算，表达式要输出度。"},
       "AngleRange": {"help": "槽「AngleRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 Angle 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。角度槽：文件值换成度参与运算，表达式要输出度。"},
       "OffsetX": {"help": "槽「OffsetX」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
@@ -954,7 +954,7 @@
       "VelocityBlend": {"help": "槽「VelocityBlend」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
       "OscillationRange": {"help": "槽「OscillationRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
       "OscillationTime": {"help": "槽「OscillationTime」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
-      "Coefficient": {"help": "槽「Coefficient」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
+      "CoefficientScalar": {"help": "槽「CoefficientScalar」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
       "CoefficientRange": {"help": "槽「CoefficientRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
       "Range": {"help": "槽「Range」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是  区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。"},
       "Detail": {"help": "槽「Detail」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
@@ -1023,12 +1023,12 @@
       "ColorRangeAlpha": {"help": "槽「ColorRangeAlpha」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。颜色槽逐字节运算：Add / Subtract 饱和到 0–255，Multiply = c·e/255；颜色槽保留宿主 alpha，alpha 槽只改 alpha。"},
       "ColorRate": {"help": "槽「ColorRate」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这一槽的含义随宿主混合方式变化（ColorRate / EmissionRate / ContrastRate…，Intensity / BackIntensity / OuterIntensity…）。"},
       "Intensity": {"help": "槽「Intensity」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这一槽的含义随宿主混合方式变化（ColorRate / EmissionRate / ContrastRate…，Intensity / BackIntensity / OuterIntensity…）。"},
-      "RotationX": {"help": "槽「RotationX」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。角度槽：文件值换成度参与运算，表达式要输出度。"},
-      "RotationXRange": {"help": "槽「RotationXRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 RotationX 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。角度槽：文件值换成度参与运算，表达式要输出度。"},
-      "RotationY": {"help": "槽「RotationY」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。角度槽：文件值换成度参与运算，表达式要输出度。"},
-      "RotationYRange": {"help": "槽「RotationYRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 RotationY 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。角度槽：文件值换成度参与运算，表达式要输出度。"},
-      "RotationZ": {"help": "槽「RotationZ」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。角度槽：文件值换成度参与运算，表达式要输出度。"},
-      "RotationZRange": {"help": "槽「RotationZRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 RotationZ 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。角度槽：文件值换成度参与运算，表达式要输出度。"},
+      "RotatetionX": {"help": "槽「RotatetionX」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。角度槽：文件值换成度参与运算，表达式要输出度。"},
+      "RotationXRange": {"help": "槽「RotationXRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 RotatetionX 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。角度槽：文件值换成度参与运算，表达式要输出度。"},
+      "RotatetionY": {"help": "槽「RotatetionY」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。角度槽：文件值换成度参与运算，表达式要输出度。"},
+      "RotationYRange": {"help": "槽「RotationYRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 RotatetionY 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。角度槽：文件值换成度参与运算，表达式要输出度。"},
+      "RotatetionZ": {"help": "槽「RotatetionZ」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。角度槽：文件值换成度参与运算，表达式要输出度。"},
+      "RotationZRange": {"help": "槽「RotationZRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 RotatetionZ 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。角度槽：文件值换成度参与运算，表达式要输出度。"},
       "SizeScalar": {"help": "槽「SizeScalar」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},
       "SizeScalarRange": {"help": "槽「SizeScalarRange」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。这是 SizeScalar 区间对的第二个成员（中心±范围 的范围，或 最小~最大 的上限）。"},
       "Width": {"help": "槽「Width」的赋值方式：Add 表达式+文件值、Subtract 文件值−表达式、Multiply 相乘、Divide 文件值÷表达式（不查零）、Assign 直接用表达式。每帧从文件值重算，不累积；求值失败时写 0。只有 expressionBits 对应位置位时才有表达式。"},

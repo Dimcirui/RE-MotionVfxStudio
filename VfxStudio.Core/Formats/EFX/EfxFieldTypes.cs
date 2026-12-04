@@ -14,9 +14,9 @@ public partial class EFXAttributeVectorFieldParameter : EFXAttribute
 	public Vector3 Parameter;
 	public float Lacunarity;
 	public float Gain;
-	public float VelocityBlend;
-	public float OscillationRange;
-	public float OscillationTime;
+	public float Blend;
+	public float LfoRange;
+	public float LfoTime;
 	public Vector3 Rotation;
     public Vector3 Scale;
     public via.Range Coefficient;
@@ -36,7 +36,7 @@ public partial class EFXAttributeVectorFieldParameterClip : EFXAttribute, IClipA
     public EFXAttributeVectorFieldParameterClip() : base(EfxAttributeType.VectorFieldParameterClip) { }
 
 	[RszClassInstance] public BitSet clipBits = new BitSet(13);
-    uint unkn1;
+    uint UserData;
 	[RszClassInstance] public EfxClipData clipData = new();
 }
 
@@ -49,7 +49,7 @@ public partial class EFXAttributeVectorFieldParameterExpression : EFXAttribute, 
 	public EFXAttributeVectorFieldParameterExpression() : base(EfxAttributeType.VectorFieldParameterExpression) { }
 
 	// re4.exe 槽位（A 类：引擎没有槽位名，按 applier 写回的宿主字段命名，bit i = 槽位 i）。运算 = op(文件原值, 表达式)，每帧重算；Rotation 按角度；Range/Detail 槽是解析器别名推断，写的位置与 Frequency/Amplitude 相同。
-	[RszClassInstance] public BitSet expressionBits = new BitSet(20) { BitNames = [ nameof(Frequency), nameof(Amplitude), nameof(Lacunarity), nameof(Gain), nameof(VelocityBlend), nameof(OscillationRange), nameof(OscillationTime), nameof(Coefficient), nameof(CoefficientRange), nameof(Range), nameof(Detail), nameof(RotationX), nameof(RotationY), nameof(RotationZ), nameof(ScaleX), nameof(ScaleY), nameof(ScaleZ), nameof(EdgeOffset), nameof(Falloff), nameof(SmoothBlend) ] };
+	[RszClassInstance] public BitSet expressionBits = new BitSet(20) { BitNames = [ nameof(Frequency), nameof(Amplitude), nameof(Lacunarity), nameof(Gain), nameof(VelocityBlend), nameof(OscillationRange), nameof(OscillationTime), nameof(CoefficientScalar), nameof(CoefficientRange), nameof(Range), nameof(Detail), nameof(RotationX), nameof(RotationY), nameof(RotationZ), nameof(ScaleX), nameof(ScaleY), nameof(ScaleZ), nameof(EdgeOffset), nameof(Falloff), nameof(SmoothBlend) ] };
 	public ExpressionAssignType Frequency;
 	public ExpressionAssignType Amplitude;
 	public ExpressionAssignType Lacunarity;
@@ -57,7 +57,7 @@ public partial class EFXAttributeVectorFieldParameterExpression : EFXAttribute, 
 	public ExpressionAssignType VelocityBlend;
 	public ExpressionAssignType OscillationRange;
 	public ExpressionAssignType OscillationTime;
-	public ExpressionAssignType Coefficient;
+	public ExpressionAssignType CoefficientScalar;
 	public ExpressionAssignType CoefficientRange;
 	public ExpressionAssignType Range;
 	public ExpressionAssignType Detail;

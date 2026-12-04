@@ -9,7 +9,7 @@ public partial class EFXAttributeTypePolygon : EFXAttribute
 {
 	public EFXAttributeTypePolygon() : base(EfxAttributeType.TypePolygon) { }
 
-	public uint Flags;
+	public uint BlendTypeParamsFlags;
 	public via.Color Color;
 	public via.Color ColorRange;
     public float ColorRate;
@@ -17,11 +17,11 @@ public partial class EFXAttributeTypePolygon : EFXAttribute
 
 	public float EdgeBlendRange;
 
-    [RszVersion(EfxVersion.RE4, EndAt = nameof(Flags2))]
+    [RszVersion(EfxVersion.RE4, EndAt = nameof(Flags))]
     public float AlphaRate;
 	// 世界朝向的四边形（re4.exe 3d6f5e0 用欧拉角 + RotationOrder 构造四元数），不朝相机。
 	// Flags2 0x40 = 朝向跟随运动方向（以 OrientDirectionUpVector 选上方向），0x80 = 锁定（中等置信）。
-	public uint Flags2;
+	public uint Flags;
     // [RszVersion("!=", EfxVersion.RE8, EndAt = nameof(RotationZ))]
 	public RotationOrder RotationOrder;
     public CenterSpread RotationX;
@@ -48,7 +48,7 @@ public partial class EFXAttributeTypePolygonClip : EFXAttribute, IClipAttribute
     public EFXAttributeTypePolygonClip() : base(EfxAttributeType.TypePolygonClip) { }
 
 	[RszClassInstance] public BitSet clipBits = new BitSet(9);
-    public uint unkn1;
+    public uint UserData;
 	[RszClassInstance] public EfxClipData clipData = new();
 }
 
@@ -61,18 +61,18 @@ public partial class EFXAttributeTypePolygonExpression : ReeLib.Efx.EFXAttribute
     public EFXAttributeTypePolygonExpression() : base(EfxAttributeType.TypePolygonExpression) { }
 
 	// re4.exe 槽位名（B 类：引擎按名字登记槽位，bit i = 槽位 i）。运算 = op(文件原值, 表达式)，每帧重算；旋转槽按角度。 引擎别名：ColorRate = ColorRate/EmissionRate/ContrastRate/InnerIntensity/MultiplyColorRate，Intensity = BackIntensity/OuterIntensity/MultiplyBlackRate；*Range 在引擎里有的写作 *_Random。
-	[RszClassInstance] public BitSet expressionBits = new BitSet(19) { BitNames = [ nameof(Color), nameof(ColorAlpha), nameof(ColorRange), nameof(ColorRangeAlpha), nameof(ColorRate), nameof(Intensity), nameof(RotationX), nameof(RotationXRange), nameof(RotationY), nameof(RotationYRange), nameof(RotationZ), nameof(RotationZRange), nameof(SizeScalar), nameof(SizeScalarRange), nameof(Width), nameof(WidthRange), nameof(Height), nameof(HeightRange), nameof(AlphaRate) ] };
+	[RszClassInstance] public BitSet expressionBits = new BitSet(19) { BitNames = [ nameof(Color), nameof(ColorAlpha), nameof(ColorRange), nameof(ColorRangeAlpha), nameof(ColorRate), nameof(Intensity), nameof(RotatetionX), nameof(RotationXRange), nameof(RotatetionY), nameof(RotationYRange), nameof(RotatetionZ), nameof(RotationZRange), nameof(SizeScalar), nameof(SizeScalarRange), nameof(Width), nameof(WidthRange), nameof(Height), nameof(HeightRange), nameof(AlphaRate) ] };
     public ExpressionAssignType Color;
     public ExpressionAssignType ColorAlpha;
     public ExpressionAssignType ColorRange;
     public ExpressionAssignType ColorRangeAlpha;
     public ExpressionAssignType ColorRate;
     public ExpressionAssignType Intensity;
-    public ExpressionAssignType RotationX;
+    public ExpressionAssignType RotatetionX;
     public ExpressionAssignType RotationXRange;
-    public ExpressionAssignType RotationY;
+    public ExpressionAssignType RotatetionY;
     public ExpressionAssignType RotationYRange;
-    public ExpressionAssignType RotationZ;
+    public ExpressionAssignType RotatetionZ;
     public ExpressionAssignType RotationZRange;
     public ExpressionAssignType SizeScalar;
     public ExpressionAssignType SizeScalarRange;
@@ -114,7 +114,7 @@ public partial class EFXAttributeTypePolygonTrail : EFXAttribute
 {
 	public EFXAttributeTypePolygonTrail() : base(EfxAttributeType.TypePolygonTrail) { }
 
-	public uint Flags;
+	public uint BlendTypeParamsFlags;
 	public via.Color Color;
 	public via.Color ColorRange;
 	public float ColorRate;
@@ -127,7 +127,7 @@ public partial class EFXAttributeTypePolygonTrail : EFXAttribute
 	// 位 3 = 定长：路径按等弧长重采样，最长弧 ≈ Length × 缩放 × StretchDistance，不读 IntervalFrame；
 	// 位 3 关 = 每 IntervalFrame 帧压一个样本。0x60 = 用 HeadColor/Place1/Place2 给顶点上色。名字不是引擎名（旧名 re4_unkn）。
     [RszVersion(EfxVersion.RE4)]
-	public uint TrailFlags;
+	public uint Flags;
 	// 传给头部着色器参数构造，解析器名 ShadowMultiplier（旧名 sb_unkn0）。
     [RszVersion(EfxVersion.RERT)]
 	public float ShadowMultiplier;
@@ -139,7 +139,7 @@ public partial class EFXAttributeTypePolygonTrail : EFXAttribute
 	public uint NumVerticalDivision;
 	public uint NumSplineDivision;
 	public uint IntervalFrame;
-	public via.Color HeadColor;
+	public via.Color Head;
 	public via.Color Place1;
     public via.Color Place2;
 	public float Place1Ratio;
@@ -206,7 +206,7 @@ public partial class EFXAttributeTypeGpuPolygon : EFXAttribute
 
 
     //TODO Fix this for older games
-    public uint BlendFlags;
+    public uint BlendTypeParamsFlags;
 	[RszVersionExact(EfxVersion.RE3, EfxVersion.RE8, EfxVersion.RERT)]
 	public uint unkn1;
 	[RszVersionExact(EfxVersion.RE8, EfxVersion.RERT)]

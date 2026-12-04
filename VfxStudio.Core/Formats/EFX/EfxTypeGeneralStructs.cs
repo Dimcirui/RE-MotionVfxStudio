@@ -53,10 +53,10 @@ public partial class EFXAttributeTypeNoDrawExpression : EFXAttribute, IExpressio
 	} };
     public ExpressionAssignType color;
 	[RszVersion('>', EfxVersion.RE3)]
-    public ExpressionAssignType colorRand;
+    public ExpressionAssignType ColorRange;
     public ExpressionAssignType alpha;
 	[RszVersion('>', EfxVersion.RE3)]
-    public ExpressionAssignType alphaRand;
+    public ExpressionAssignType AlphaRange;
     public ExpressionAssignType SizeX;
     public ExpressionAssignType SizeXRange;
     public ExpressionAssignType SizeY;
@@ -83,11 +83,11 @@ public partial class EFXAttributeUnitCulling : EFXAttribute
 {
 	public EFXAttributeUnitCulling() : base(EfxAttributeType.UnitCulling) { }
 
-	public uint Flags;
+	public uint Attribute;
 	public Vector3 Center;
 	// Size 在引擎里另有别名 Radius（同一槽）。名字取自 MonsterHunterWilds.exe 文本解析器（vtable e0fe6e0）。
 	public Vector3 Size;
-	public Vector3 LocalRotation;
+	public Vector3 Rotation;
     [RszVersion(EfxVersion.RE8)]
 	public float Distance;
 }
@@ -101,8 +101,8 @@ public partial class EFXAttributeUnitCullingExpression : EFXAttribute, IExpressi
 	public EFXAttributeUnitCullingExpression() : base(EfxAttributeType.UnitCullingExpression) { }
 
 	[RszClassInstance] public BitSet expressionBits = new BitSet(11) { BitNameDict = new() {
-        [7] = nameof(cullingRadius),
-        [11] = nameof(cullingDistance),
+        [7] = nameof(Radius),
+        [11] = nameof(Distance),
     } };
     public ExpressionAssignType CenterX;
     public ExpressionAssignType CenterY;
@@ -110,10 +110,10 @@ public partial class EFXAttributeUnitCullingExpression : EFXAttribute, IExpressi
     public ExpressionAssignType SizeX;
     public ExpressionAssignType SizeY;
     public ExpressionAssignType SizeZ;
-    public ExpressionAssignType cullingRadius;
+    public ExpressionAssignType Radius;
     public ExpressionAssignType LocalRotationX;
     public ExpressionAssignType LocalRotationY;
     public ExpressionAssignType LocalRotationZ;
-    public ExpressionAssignType cullingDistance;
+    public ExpressionAssignType Distance;
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }

@@ -79,7 +79,7 @@ internal static class EmbeddedActionTests
             check(JsonNode.DeepEquals(embedded["entries"]![1]!["target"], Target(1)), "Tree supplies complete nested owner targets");
             check(doc["entries"]![0]!["target"]!["embeddedPath"]!.AsArray().Count == 0, "Root targets remain compatible with empty paths");
             var parentInspection = Inspect(new() { ["kind"] = "action", ["index"] = 0, ["attributeIndex"] = 0 });
-            check(!parentInspection["fields"]!.AsArray().Single(f => f!["path"]!.GetValue<string>() == "efxrSize")!["editable"]!.GetValue<bool>(), "PlayEmitter payload length is derived and read-only");
+            check(!parentInspection["fields"]!.AsArray().Single(f => f!["path"]!.GetValue<string>() == "StreamSize")!["editable"]!.GetValue<bool>(), "PlayEmitter payload length is derived and read-only");
 
             var ribbon = Target(1, 5); var life = Target(1, 6); var rgb = Target(1, 13);
             check(Value(ribbon.DeepClone().AsObject(), "SizeScalar.s").Length > 0 && Value(life.DeepClone().AsObject(), "KeepFrame.min").Length > 0,

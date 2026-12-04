@@ -31,7 +31,7 @@ public partial class EFXAttributeDepthOperator : ReeLib.Efx.EFXAttribute
     public via.Range TimeStuck;
     public via.Range DripSpeed;
     public via.Range DripLength;
-    public float DripThreshold;  // REasy: parameters4
+    public float Parameters4;  // REasy: parameters4
     public via.Range DripSpeedCoef;
 }
 
@@ -108,14 +108,14 @@ public partial class EFXAttributeProceduralDistortion : ReeLib.Efx.EFXAttribute
 	public uint Flags;
 	public float UScale;
 	public float VScale;
-	public float WaveFrequency;
-	public float WaveAmplitude;
-	public float WaveAmplitudeCoef;
+	public float VerticalFrequency;
+	public float VerticalAmplitude;
+	public float VerticalTimer;
 
     [RszVersion(EfxVersion.RE8, EndAt = nameof(RadialOscillationAmplitudeNoiseAmplitude))]
-	public float WaveOffset;
-	public float WaveTimer;
-	public float SpinInit;
+	public float HorizontalFrequency;
+	public float HorizontalAmplitude;
+	public float HorizontalTimer;
 	public float SpinMax;
 	public float SpinTimer;
 	public float SpinTimerCoef;
@@ -133,8 +133,8 @@ public partial class EFXAttributeProceduralDistortionDelayFrame : EFXAttribute
 {
 	public EFXAttributeProceduralDistortionDelayFrame() : base(EfxAttributeType.ProceduralDistortionDelayFrame) { }
 
-	public uint frameDelay;
-	public UndeterminedFieldType unkn;
+	public int DelayFrameS;
+	public int DelayFrameR;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.ProceduralDistortionClip, EfxVersion.RE4, EfxVersion.DD2)]
@@ -146,7 +146,7 @@ public partial class EFXAttributeProceduralDistortionClip : EFXAttribute, IClipA
     public EFXAttributeProceduralDistortionClip() : base(EfxAttributeType.ProceduralDistortionClip) { }
 
 	[RszClassInstance] public BitSet clipBits = new BitSet(7);
-    public UndeterminedFieldType unkn1;
+    public uint UserData;
 	[RszClassInstance] public EfxClipData clipData = new();
 }
 
@@ -209,8 +209,8 @@ public partial class EFXAttributeWindInfluence3DDelayFrame : EFXAttribute
 {
 	public EFXAttributeWindInfluence3DDelayFrame() : base(EfxAttributeType.WindInfluence3DDelayFrame) { }
 
-	public uint frameDelay;
-	public uint unkn2;
+	public int DelayFrameS;
+	public int DelayFrameR;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.DepthOcclusion, EfxVersion.RE8)]
@@ -218,7 +218,7 @@ public partial class EFXAttributeDepthOcclusion : EFXAttribute
 {
 	public EFXAttributeDepthOcclusion() : base(EfxAttributeType.DepthOcclusion) { }
 
-	public uint Flags;
+	public uint Attribute;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.PlaneCollider, EfxVersion.RE8, EfxVersion.RE4)]
@@ -329,34 +329,34 @@ public partial class EFXAttributeAttractor : EFXAttribute, IBoneRelationAttribut
 	// 打开时这个 Vector3 才会作为世界/固定参考系目标点分量生效（bit1=0 时改任意值都测不出
 	// 效果）；bit1=1 时和下面的 AttractPositionLocal 矢量相加，共同决定最终吸引目标点。
 	// 改名加 World 后缀跟 Local 分量对称，见 tools/vendor-patches/README.md #0007。
-	public Vector3 AttractPositionWorld;
+	public Vector3 AttractPosition;
 
 	// MHWs-EFX-Editor 本地补丁：vendor 原声明是 `via.Range ForceScale` 全部 + `via.Range
 	// ReversalForceScale` 的前半（`.s`/`.r`+`.s`），三个字段边界切错了位置——这连续 12 字节
 	// 实际是一个 Vector3。实机测试单独改 X/Y/Z 任意一维都能让粒子群朝对应坐标轴偏移吸引
 	// 目标点，效果和 AttractPositionWorld 相同、可矢量叠加，而且**恒常开**（不受 Flags
 	// 门控），跟随发射器局部变换。见 0007 patch。
-	public Vector3 AttractPositionLocal;
+	public Vector3 AttractOffset;
 
 	// MHWs-EFX-Editor 本地补丁：原 ReversalForceScale.r。实机振荡周期测试确认是弹簧力常数
 	// （数值越大，120 帧生命周期内粒子往返吸引点的振荡次数越多）；"Reversal" 前缀是 vendor
 	// 原错误分组遗留，这个值本身没有"反向"含义。跟下面 ForceBiRand 不能合并成一个
 	// via.Range——两者版本可用性不同（这个恒可用，那个只在 DD2+），合并会在 RE7RT/RE4 文件
 	// 上错误多读/少读字节，故拆成两个独立 float。
-	public float ForceStatic;
+	public float ForceScale;
 
-	[RszVersion(EfxVersion.DD2, EndAt = nameof(ForceResist))]//TODO Verify older game fields
+	[RszVersion(EfxVersion.DD2, EndAt = nameof(ReversalForceScaleRandom))]//TODO Verify older game fields
 	// MHWs-EFX-Editor 本地补丁：原 ReversalDistance.s。实机确认公式是双向对称随机
 	// `[ForceStatic - x, ForceStatic + x]`，不是标准 via.Range 的 Static+Random
 	// `[Static, Static+Random]`——取 x 和 -x 效果完全相同，只有取绝对值参与计算才能解释。
 	// 详见 docs/PITFALLS.md #29、model.is_static_birand_node()。
-	public float ForceBiRand;
+	public float ForceScaleRandom;
 	// 原 ReversalDistance.r，语义未知——"ReversalDistance" 这个分组名已经证明是错的，这个
 	// float 自己也不属于任何一对，先不强行归类，占位 ReversalForceScale。
 	public float ReversalForceScale;
-	public float ForceResist;
+	public float ReversalForceScaleRandom;
 
-	[RszVersion(EfxVersion.MHWilds, EndAt = nameof(ShapeRotation))]
+	[RszVersion(EfxVersion.MHWilds, EndAt = nameof(AttractShapeRotation))]
 	// MHWs-EFX-Editor 本地补丁：全语料 1105 个实例的取值分布证实这两个字段是 float，不是
 	// 未定型的裸 int——非零取值按 IEEE754 位模式解出来全是干净的十进制数（原 unknWild1: 0.1/
 	// 0.2/0.3/0.8/1.0/8.0/10.0；unknWild10 仅在 Flags==8 时非零，落在 -0.68~2.0 弧度），
@@ -364,7 +364,7 @@ public partial class EFXAttributeAttractor : EFXAttribute, IBoneRelationAttribut
 	// 原 unknWild1 已实机确认是阻尼/阻力系数（0.5=运动明显变慢，1.0=看不出运动），MHWilds 下
 	// 老字段 ForceResist 实测全语料 1104/1105 恒为 0（已废弃），这个字段接管了它的角色，
 	// 故按其真实作用重命名为 ForceResistWilds；unknWild10 语义仍未知，字段名不动。
-	public float ForceResistWilds;
+	public float ReversalDistance;
 	public float ReversalDistanceRandom;
 
 	// MHWs-EFX-Editor 本地补丁：原 unknWild3 是一个 via.Range，但 `.s`/`.r` 是两个互不相关的
@@ -375,25 +375,25 @@ public partial class EFXAttributeAttractor : EFXAttribute, IBoneRelationAttribut
 	// 不同振荡相位叠加出的拖影）。用户推导：疑似让 XYZ 分量各自独立收缩的力，负值会让粒子
 	// 经过吸引点附近后直接沿某个 XYZ 方向高速飞出——这是推导结论，不是逐条单独实机验证过，
 	// 按此定名 AttractAxisBias，具体模型仍有待用不同 ES3D 形状/吸引点位置继续验证。
-	public float AttractAxisBias;
+	public float ForceResist;
 	// 原 unknWild3.r：实机确认是吸引力的最大作用距离阈值，粒子与目标点距离超过这个值就完全
 	// 不受力；-1 是"无限制"哨兵值（语料里 84% 取 -1；此前"非 -1 就全体静止"的现象正是因为
 	// 超出了有限阈值导致完全无力）。
-	public float MaxAttractDistance;
+	public float InfluenceRadius;
 
 	// MHWs-EFX-Editor 本地补丁：原 unknWild4/unknWild5/unknWild6 三个 via.Range 共 6 个
 	// float，真实边界比 vendor 声明的晚 4 字节（同一种错位模式，见 ForceStatic/ForceBiRand
 	// 那对的说明），重新切成"1 个独立 float + 2 对 via.Range + 1 个独立 float"：
 	// 原 unknWild4.s：实机确认——粒子与目标点距离在这个半径以内（含球面）时进入一个特殊区域，
 	// 使用下面 ZoneVelocityMultiplier 的乘数逻辑，而不是正常的弹簧力。
-	public float MultZoneRadius;
+	public float AttenuationRadius;
 	// 原 unknWild4.r + unknWild5.s：区域内逐帧对粒子速度做乘数——Static≈1 时区域效果被完全
 	// 忽略（等价于不受影响的正常弹簧力），<1 明显减速，>1 明显加速。是否遵守标准
 	// Static+Random 公式（vs ForceBiRand 那种双向对称）尚未验证。
-	public via.Range ZoneVelocityMultiplier;
+	public via.Range AttenuationRate;
 	// 原 unknWild5.r + unknWild6.s：疑似吸引效果的生成延迟，Static=基准延迟、Random=随机
 	// 浮动，公式未验证，单位未知。
-	public via.Range SpawnDelay;
+	public via.Range DelayFrame;
 	// MHWs-EFX-Editor 本地补丁：原 `unknWild6.r`~`endwilds`（1 个独立 float + 3 个 via.Range +
 	// 1 个独立 float，共 8 个 float）实机测试确认是跟 `MultZoneRadius` 定义的区域配套的一套
 	// "形状"参数，边界同样比 vendor 声明的晚半格——真实的三对 Range 是
@@ -413,10 +413,10 @@ public partial class EFXAttributeAttractor : EFXAttribute, IBoneRelationAttribut
 	// 还没有最终定论，命名先按结构对齐 ES3D，不代表已经确认是"形状"本身。另外语料里
 	// `Flags=8` 从不单独出现（只见于 8/24/26，即总带着数值 16 那一位），疑似 16 是这套参数的
 	// 形状类型开关（类似 `ShapeType`），待验证。
-	public via.Range ShapeRangeX;
-	public via.Range ShapeRangeY;
-	public via.Range ShapeRangeZ;
-	public Vector3 ShapeRotation;
+	public via.Range AttractShapeSizeX;
+	public via.Range AttractShapeSizeY;
+	public via.Range AttractShapeSizeZ;
+	public Vector3 AttractShapeRotation;
 
 	[RszInlineWString(ByteSize = true)] public string? boneName;
 
@@ -434,7 +434,7 @@ public partial class EFXAttributeAttractorClip : EFXAttribute, IClipAttribute
 	public EFXAttributeAttractorClip() : base(EfxAttributeType.AttractorClip) { }
 
 	[RszClassInstance] public BitSet clipBits = new BitSet(7);
-	public uint unkn1;
+	public uint UserData;
 	[RszClassInstance] public EfxClipData clipData = new();
 }
 
@@ -533,7 +533,7 @@ public partial class EFXAttributeEmitMask : EFXAttribute
 {
 	public EFXAttributeEmitMask() : base(EfxAttributeType.EmitMask) { }
 
-	public uint mask;
+	public uint MaskBit;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.IgnorePlayerColor, EfxVersion.RE2, EfxVersion.DMC5, EfxVersion.RERT)]
@@ -547,7 +547,7 @@ public partial class EFXAttributeLuminanceBleed : EFXAttribute
 {
 	public EFXAttributeLuminanceBleed() : base(EfxAttributeType.LuminanceBleed) { }
 
-    public LuminanceBleedType BleedType;
+    public LuminanceBleedType Type;
 	[RszVersion(EfxVersion.RE3)]
     public LuminanceBleedSamplingType SamplingType;
     public float Bleed;
@@ -632,7 +632,7 @@ public partial class EFXAttributeTexelChannelOperator : EFXAttribute
 	public float AmbientColorIntensity;
 	public float EmissiveRate;
 	// 引擎名（re4.exe 与 MonsterHunterWilds.exe 的文本解析器）是 EmissionPower。
-	public float EmissionPower;
+	public float EmissivePower;
 	public float Opacity;
 	public float HueIntensityCurve;
 	public uint UseIntEnvelope;
@@ -670,13 +670,13 @@ public partial class EFXAttributeVanishArea3DExpression : EFXAttribute, IExpress
 	public EFXAttributeVanishArea3DExpression() : base(EfxAttributeType.VanishArea3DExpression) { }
 
 	// re4.exe 槽位（A 类：引擎没有槽位名，按 applier 写回的宿主字段命名，bit i = 槽位 i）。运算 = op(文件原值, 表达式)，每帧重算；AreaAngle 按角度。
-	[RszClassInstance] public BitSet expressionBits = new BitSet(14) { BitNames = [ nameof(AreaOffsetX), nameof(AreaOffsetY), nameof(AreaOffsetZ), nameof(AreaPositionX), nameof(AreaPositionY), nameof(AreaPositionZ), nameof(AreaScaleX), nameof(AreaScaleY), nameof(AreaScaleZ), nameof(AreaAngleX), nameof(AreaAngleY), nameof(AreaAngleZ), nameof(VanishFrame), nameof(VanishFrameRange) ] };
+	[RszClassInstance] public BitSet expressionBits = new BitSet(14) { BitNames = [ nameof(AreaOffsetX), nameof(AreaOffsetY), nameof(AreaOffsetZ), nameof(AreaPosX), nameof(AreaPosY), nameof(AreaPosZ), nameof(AreaScaleX), nameof(AreaScaleY), nameof(AreaScaleZ), nameof(AreaAngleX), nameof(AreaAngleY), nameof(AreaAngleZ), nameof(VanishFrame), nameof(VanishFrameRange) ] };
 	public ExpressionAssignType AreaOffsetX;
 	public ExpressionAssignType AreaOffsetY;
 	public ExpressionAssignType AreaOffsetZ;
-	public ExpressionAssignType AreaPositionX;
-	public ExpressionAssignType AreaPositionY;
-	public ExpressionAssignType AreaPositionZ;
+	public ExpressionAssignType AreaPosX;
+	public ExpressionAssignType AreaPosY;
+	public ExpressionAssignType AreaPosZ;
 	public ExpressionAssignType AreaScaleX;
 	public ExpressionAssignType AreaScaleY;
 	public ExpressionAssignType AreaScaleZ;
@@ -697,7 +697,7 @@ public partial class EFXAttributeTexelChannelOperatorClip : EFXAttribute, IClipA
     public EFXAttributeTexelChannelOperatorClip() : base(EfxAttributeType.TexelChannelOperatorClip) { }
 
 	[RszClassInstance] public BitSet clipBits = new BitSet(2);
-    uint unkn1;
+    uint UserData;
 	[RszClassInstance] public EfxClipData clipData = new();
 }
 
@@ -763,16 +763,16 @@ public partial class EFXAttributeRgbCommonExpression : EFXAttribute, IExpression
 		[9] = "Alpha1",
 		[10] = "Alpha2",
 	} };
-	public ExpressionAssignType particleColor;
+	public ExpressionAssignType GreenChColor;
 	public ExpressionAssignType GreenChAlpha;
-	public ExpressionAssignType colorIntensityGreen;
-	public ExpressionAssignType colorSaturate;
+	public ExpressionAssignType GreenChIntensity;
+	public ExpressionAssignType GreenChSaturate;
 	public ExpressionAssignType GreenChCurve;
-	public ExpressionAssignType particleColor2;
+	public ExpressionAssignType RedChColor;
 	public ExpressionAssignType RedChAlpha;
-	public ExpressionAssignType colorIntensityRed;
-	public ExpressionAssignType alpha1;
-	public ExpressionAssignType alpha2;
+	public ExpressionAssignType RedChIntensity;
+	public ExpressionAssignType RedChAlphaToB;
+	public ExpressionAssignType Alpha;
 	public ExpressionAssignType GreenChAppearFrameMin;
 	public ExpressionAssignType GreenChAppearFrameMax;
 	public ExpressionAssignType GreenChKeepFrameMin;
@@ -846,16 +846,16 @@ public partial class EFXAttributeRgbWaterExpression : EFXAttribute, IExpressionA
 		[9] = "Alpha1",
 		[10] = "Alpha2",
 	} };
-	public ExpressionAssignType particleColor;
+	public ExpressionAssignType SpecularColor;
 	public ExpressionAssignType SpecularAlpha;
-	public ExpressionAssignType colorIntensityGreen;
-	public ExpressionAssignType colorSaturate;
+	public ExpressionAssignType SpecularIntensity;
+	public ExpressionAssignType SpecularCurve;
 	public ExpressionAssignType SheetColor;
-	public ExpressionAssignType particleColor2;
+	public ExpressionAssignType SheetAlpha;
 	public ExpressionAssignType SheetIntensity;
-	public ExpressionAssignType colorIntensityRed;
-	public ExpressionAssignType alpha1;
-	public ExpressionAssignType alpha2;
+	public ExpressionAssignType GtoB;
+	public ExpressionAssignType Alpha;
+	public ExpressionAssignType SpecularAppearFrameMin;
 	public ExpressionAssignType SpecularAppearFrameMax;
 	public ExpressionAssignType SpecularKeepFrameMin;
 	public ExpressionAssignType SpecularKeepFrameMax;
@@ -899,7 +899,7 @@ public partial class EFXAttributeAssignCSV : EFXAttribute
 
     public bool RandomizeIndexOrder;
     public bool UseTableRange;
-    public via.RangeI mTableRange;
+    public via.RangeI TableRange;
     [RszInlineWString(ByteSize = true)] public string? efcsvPostionListPath;
     [RszInlineWString(ByteSize = true)] public string? efcsvRotationListPath;
     [RszInlineWString(ByteSize = true)] public string? efcsvVelocityListPath;
@@ -978,7 +978,7 @@ public partial class EFXAttributeRepeatArea : EFXAttribute
 	public EFXAttributeRepeatArea() : base(EfxAttributeType.RepeatArea) { }
 
 	// 名字取自 MonsterHunterWilds.exe 文本解析器（vtable e106ba0）。
-	public uint Flags;
+	public uint Pack;
 	public Vector3 Size;
 	public float FadeoutStart;
 }
@@ -997,12 +997,12 @@ public partial class EFXAttributeLayout : EFXAttribute
 {
 	public EFXAttributeLayout() : base(EfxAttributeType.Layout) { }
 
-	public uint flags1;
-	public uint flags2;
+	public uint Flags;
+	public uint ParticleLength;
 	public int RibbonControlPointMaxNum;
 
 	// note: not 100% on the flag bits but most Wilds files seem to work with this
-	[RszConditional("((flags1 & (8 | 4 | 16)) != 0)", EndAt = nameof(layoutDataFloats))]
+	[RszConditional("((Flags & (8 | 4 | 16)) != 0)", EndAt = nameof(layoutDataFloats))]
 	[RszInlineWString(ByteSize = true)]
 	public string? layoutName;
 	[RszFixedSizeArray]

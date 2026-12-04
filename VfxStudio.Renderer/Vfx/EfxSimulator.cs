@@ -403,10 +403,10 @@ public sealed class EfxSimulator
                     st.RangeYMin = es.RangeY.inner; st.RangeYMax = es.RangeY.outer;
                     st.RangeZMin = es.RangeZ.inner; st.RangeZMax = es.RangeZ.outer;
                     st.ShapeUseExtension = es.UseExtension;
-                    st.ShapeHorizontalStart = es.ScaleHorizontal.start;
-                    st.ShapeHorizontalSpan = es.ScaleHorizontal.span;
-                    st.ShapeVerticalStart = es.ScaleVertical.start;
-                    st.ShapeVerticalSpan = es.ScaleVertical.span;
+                    st.ShapeHorizontalStart = es.BoxScaleX.start;
+                    st.ShapeHorizontalSpan = es.BoxScaleX.span;
+                    st.ShapeVerticalStart = es.BoxScaleZ.start;
+                    st.ShapeVerticalSpan = es.BoxScaleZ.span;
                     st.ShapeDivideHorizontal = (int)Math.Min(es.RangeDivideHorizontalNum, 4096u);
                     st.ShapeDivideVertical = (int)Math.Min(es.RangeDivideVerticalNum, 4096u);
                     break;
@@ -579,18 +579,38 @@ public sealed class EfxSimulator
                     // Ports ribbonlength.py: fixed-length directional streak
                     st.BodyKind = EfxRenderBodyKind.RibbonLength;
                     st.BaseColor0 = ColorToVec4(rl.Color, rl.ColorRange);
-                    st.BaseColor1 = ColorToVec4(rl.HeadColor, rl.ColorPlace1);
+                    st.BaseColor1 = ColorToVec4(rl.ColorPlaceHead, rl.ColorPlacePlace1);
                     st.BaseAlpha = rl.AlphaRate > 0f ? rl.AlphaRate : 1.0f;
                     float sc = SampleRangeOrDefault(rng, rl.SizeScalar.center, rl.SizeScalar.spread, 1.0f);
                     st.RibbonLengthVal = Math.Clamp(SampleRangeOrDefault(rng, rl.Length.center, rl.Length.spread, 0.7f) * sc, 0.08f, 3.0f);
-                    st.RibbonWidth0 = Math.Clamp(SampleRangeOrDefault(rng, rl.WidthSize.center, rl.WidthSize.spread, 0.16f) * sc, 0.02f, 1.2f);
+                    st.RibbonWidth0 = Math.Clamp(SampleRangeOrDefault(rng, rl.Width.center, rl.Width.spread, 0.16f) * sc, 0.02f, 1.2f);
                     st.RibbonWidth1 = st.RibbonWidth0 * 0.35f;
                     Vector3 dir = new Vector3(
-                        rng.SamplePlusMinus(rl.DirX.center, rl.DirX.spread),
-                        rng.SamplePlusMinus(rl.DirY.center, rl.DirY.spread),
-                        rng.SamplePlusMinus(rl.DirZ.center, rl.DirZ.spread));
+                        rng.SamplePlusMinus(rl.DirectionX.center, rl.DirectionX.spread),
+                        rng.SamplePlusMinus(rl.DirectionY.center, rl.DirectionY.spread),
+                        rng.SamplePlusMinus(rl.DirectionZ.center, rl.DirectionZ.spread));
                     st.RibbonDirVal = dir.LengthSquared() > 1e-6f ? Vector3.Normalize(dir) : Vector3.UnitY;
                     st.MaxTrailPoints = Math.Clamp((int)rl.ShapeDivision, 2, 16);
+                    break;
+                }
+
+                case EFXAttributeTypeRibbonLengthV2 rl2:
+                {
+                    // MHWilds layout of the same streak.
+                    st.BodyKind = EfxRenderBodyKind.RibbonLength;
+                    st.BaseColor0 = ColorToVec4(rl2.Color, rl2.ColorRange);
+                    st.BaseColor1 = ColorToVec4(rl2.ColorPlaceHead, rl2.ColorPlacePlace1);
+                    st.BaseAlpha = rl2.AlphaRate > 0f ? rl2.AlphaRate : 1.0f;
+                    float sc = SampleRangeOrDefault(rng, rl2.SizeScalar.s, rl2.SizeScalar.r, 1.0f);
+                    st.RibbonLengthVal = Math.Clamp(SampleRangeOrDefault(rng, rl2.Length.s, rl2.Length.r, 0.7f) * sc, 0.08f, 3.0f);
+                    st.RibbonWidth0 = Math.Clamp(SampleRangeOrDefault(rng, rl2.Width.s, rl2.Width.r, 0.16f) * sc, 0.02f, 1.2f);
+                    st.RibbonWidth1 = st.RibbonWidth0 * 0.35f;
+                    Vector3 dir = new Vector3(
+                        rng.SamplePlusMinus(rl2.DirectionX.s, rl2.DirectionX.r),
+                        rng.SamplePlusMinus(rl2.DirectionY.s, rl2.DirectionY.r),
+                        rng.SamplePlusMinus(rl2.DirectionZ.s, rl2.DirectionZ.r));
+                    st.RibbonDirVal = dir.LengthSquared() > 1e-6f ? Vector3.Normalize(dir) : Vector3.UnitY;
+                    st.MaxTrailPoints = Math.Clamp(rl2.ShapeDivision, 2, 16);
                     break;
                 }
 
@@ -603,12 +623,12 @@ public sealed class EfxSimulator
                     st.BaseAlpha = grl.AlphaRate > 0f ? grl.AlphaRate : 1.0f;
                     float sc = SampleRangeOrDefault(rng, grl.SizeScalar.s, grl.SizeScalar.r, 1.0f);
                     st.RibbonLengthVal = Math.Clamp(SampleRangeOrDefault(rng, grl.Length.s, grl.Length.r, 0.7f) * sc, 0.08f, 3.0f);
-                    st.RibbonWidth0 = Math.Clamp(SampleRangeOrDefault(rng, grl.WidthSize.s, grl.WidthSize.r, 0.14f) * sc, 0.02f, 1.2f);
+                    st.RibbonWidth0 = Math.Clamp(SampleRangeOrDefault(rng, grl.Width.s, grl.Width.r, 0.14f) * sc, 0.02f, 1.2f);
                     st.RibbonWidth1 = st.RibbonWidth0 * 0.35f;
                     Vector3 dir = new Vector3(
-                        rng.SamplePlusMinus(grl.DirX.s, grl.DirX.r),
-                        rng.SamplePlusMinus(grl.DirY.s, grl.DirY.r),
-                        rng.SamplePlusMinus(grl.DirZ.s, grl.DirZ.r));
+                        rng.SamplePlusMinus(grl.DirectionX.s, grl.DirectionX.r),
+                        rng.SamplePlusMinus(grl.DirectionY.s, grl.DirectionY.r),
+                        rng.SamplePlusMinus(grl.DirectionZ.s, grl.DirectionZ.r));
                     st.RibbonDirVal = dir.LengthSquared() > 1e-6f ? Vector3.Normalize(dir) : Vector3.UnitY;
                     st.MaxTrailPoints = Math.Clamp((int)grl.ShapeDivision, 2, 16);
                     break;
@@ -618,11 +638,24 @@ public sealed class EfxSimulator
                 {
                     st.BodyKind = EfxRenderBodyKind.RibbonFollow;
                     st.BaseColor0 = ColorToVec4(rf.Color, rf.ColorRange);
-                    st.BaseColor1 = ColorToVec4(rf.HeadColor, rf.ColorPlace1);
+                    st.BaseColor1 = ColorToVec4(rf.ColorPlaceHead, rf.ColorPlacePlace1);
                     st.BaseAlpha = rf.AlphaRate > 0f ? rf.AlphaRate : 1.0f;
                     float sc = SampleRangeOrDefault(rng, rf.SizeScalar.center, rf.SizeScalar.spread, 1.0f);
                     st.MaxTrailPoints = 16;
-                    st.RibbonWidth0 = Math.Clamp(SampleRangeOrDefault(rng, rf.WidthSize.center, rf.WidthSize.spread, 0.2f) * sc, 0.03f, 1.2f);
+                    st.RibbonWidth0 = Math.Clamp(SampleRangeOrDefault(rng, rf.Width.center, rf.Width.spread, 0.2f) * sc, 0.03f, 1.2f);
+                    st.RibbonWidth1 = st.RibbonWidth0 * 0.2f;
+                    break;
+                }
+
+                case EFXAttributeTypeRibbonFollowV2 rf2:
+                {
+                    st.BodyKind = EfxRenderBodyKind.RibbonFollow;
+                    st.BaseColor0 = ColorToVec4(rf2.Color, rf2.ColorRange);
+                    st.BaseColor1 = ColorToVec4(rf2.ColorPlaceHead, rf2.ColorPlacePlace1);
+                    st.BaseAlpha = rf2.AlphaRate > 0f ? rf2.AlphaRate : 1.0f;
+                    float sc = SampleRangeOrDefault(rng, rf2.SizeScalar.s, rf2.SizeScalar.r, 1.0f);
+                    st.MaxTrailPoints = 16;
+                    st.RibbonWidth0 = Math.Clamp(SampleRangeOrDefault(rng, rf2.Width.s, rf2.Width.r, 0.2f) * sc, 0.03f, 1.2f);
                     st.RibbonWidth1 = st.RibbonWidth0 * 0.2f;
                     break;
                 }
@@ -631,11 +664,11 @@ public sealed class EfxSimulator
                 {
                     st.BodyKind = EfxRenderBodyKind.RibbonFollow;
                     st.BaseColor0 = ColorToVec4(rfm.Color, rfm.ColorRange);
-                    st.BaseColor1 = ColorToVec4(rfm.HeadColor, rfm.ColorPlace1);
+                    st.BaseColor1 = ColorToVec4(rfm.RibbonColorPlaceHead, rfm.RibbonColorPlacePlace1);
                     st.BaseAlpha = rfm.AlphaRate > 0f ? rfm.AlphaRate : 1.0f;
                     float sc = SampleRangeOrDefault(rng, rfm.SizeScalar.s, rfm.SizeScalar.r, 1.0f);
                     st.MaxTrailPoints = 16;
-                    st.RibbonWidth0 = Math.Clamp(SampleRangeOrDefault(rng, rfm.WidthSize.s, rfm.WidthSize.r, 0.2f) * sc, 0.03f, 1.2f);
+                    st.RibbonWidth0 = Math.Clamp(SampleRangeOrDefault(rng, rfm.Width.s, rfm.Width.r, 0.2f) * sc, 0.03f, 1.2f);
                     st.RibbonWidth1 = st.RibbonWidth0 * 0.2f;
                     break;
                 }
@@ -665,6 +698,18 @@ public sealed class EfxSimulator
                     break;
                 }
 
+                case EFXAttributeTypeRibbonChainV2 rc2:
+                {
+                    st.BodyKind = EfxRenderBodyKind.RibbonFollow;
+                    st.BaseColor0 = ColorToVec4(rc2.Color, rc2.ColorRange);
+                    st.BaseColor1 = st.BaseColor0;
+                    st.BaseAlpha = 1.0f;
+                    st.MaxTrailPoints = 16;
+                    st.RibbonWidth0 = 0.20f;
+                    st.RibbonWidth1 = 0.05f;
+                    break;
+                }
+
                 case EFXAttributeTypeRibbonTrail rt:
                 {
                     st.BodyKind = EfxRenderBodyKind.RibbonFollow;
@@ -672,7 +717,7 @@ public sealed class EfxSimulator
                     st.BaseColor1 = st.BaseColor0;
                     st.BaseAlpha = rt.AlphaRate > 0f ? rt.AlphaRate : 1.0f;
                     st.MaxTrailPoints = Math.Clamp((int)(rt.Division > 2 ? rt.Division : 16), 4, 24);
-                    st.RibbonWidth0 = Math.Clamp(SampleRangeOrDefault(rng, rt.WidthSize.center, rt.WidthSize.spread, 0.22f), 0.03f, 1.2f);
+                    st.RibbonWidth0 = Math.Clamp(SampleRangeOrDefault(rng, rt.Width.center, rt.Width.spread, 0.22f), 0.03f, 1.2f);
                     st.RibbonWidth1 = st.RibbonWidth0 * 0.2f;
                     break;
                 }
@@ -682,7 +727,7 @@ public sealed class EfxSimulator
                     // Ports polygontrail.py: blade trail along Axis * Length
                     st.BodyKind = EfxRenderBodyKind.PolygonTrail;
                     st.BaseColor0 = ColorToVec4(pt.Color, pt.ColorRange);
-                    st.BaseColor1 = ColorToVec4(pt.HeadColor, pt.Place1);
+                    st.BaseColor1 = ColorToVec4(pt.Head, pt.Place1);
                     st.BaseAlpha = pt.AlphaRate > 0f ? pt.AlphaRate : 1.0f;
                     st.RibbonLengthVal = Math.Clamp(SampleRangeOrDefault(rng, pt.Length.center, pt.Length.spread, 0.85f), 0.10f, 3.0f);
                     st.RibbonWidth0 = Math.Clamp(st.RibbonLengthVal * 0.15f, 0.04f, 0.6f);

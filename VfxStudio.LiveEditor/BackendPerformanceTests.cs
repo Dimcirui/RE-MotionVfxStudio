@@ -137,7 +137,7 @@ internal static class BackendPerformanceTests
             CheckFresh(Target(),Inspect(Target()),"rejected edit");
             var parentTarget=new JsonObject{["kind"]="action",["index"]=0,["attributeIndex"]=0};
             // A derived payload length is rejected. It must not poison subsequent reads.
-            Request("set",new(){["target"]=parentTarget,["path"]="efxrSize",["value"]="1"},false);
+            Request("set",new(){["target"]=parentTarget,["path"]="StreamSize",["value"]="1"},false);
             CheckFresh(Target(),Inspect(Target()),"derived metadata rejection");
             // Exercise a real rollback after the model has changed and serialized,
             // not merely an invalid value rejected before Mutate begins.

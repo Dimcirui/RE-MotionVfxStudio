@@ -56,8 +56,8 @@ public partial class EFXAttributeFluidSimulator2D : ReeLib.Efx.EFXAttribute
     public byte unkn0_2;
     public byte unkn0_3;
     public byte unkn0_4;
-    public uint unkn1;
-    public uint unkn2;
+    public int GridResolutionS;
+    public int GridResolutionR;
     public int VisualResolutionScale;
     public int JacobiIterationCount;
 
@@ -66,10 +66,10 @@ public partial class EFXAttributeFluidSimulator2D : ReeLib.Efx.EFXAttribute
     public float PostEdgeDropoff;
     public float TurbulenceScale;
 
-    public uint unkn9;
-    public uint unkn10;
-    public uint unkn11;
-    public uint unkn12;
+    public int TurbulenceSequenceNoS;
+    public int TurbulenceSequenceNoR;
+    public int TurbulencePatternNoS;
+    public int TurbulencePatternNoR;
 
     public float TurbulencePlaySpeedS;
     public float TurbulencePlaySpeedR;
@@ -78,10 +78,10 @@ public partial class EFXAttributeFluidSimulator2D : ReeLib.Efx.EFXAttribute
     public float DensityAlphaMin;
     public float DensityAlphaMax;
 
-    public uint unkn19;
-    public uint unkn20;
-    public uint unkn21;
-    public uint unkn22;
+    public int DensitySequenceNoS;
+    public int DensitySequenceNoR;
+    public int DensityPatternNoS;
+    public int DensityPatternNoR;
     [RszVersion(EfxVersion.RE4, EndAt = nameof(DensityPlaySpeedR))]
     public float DensityPlaySpeedS;
     public float DensityPlaySpeedR;
@@ -100,12 +100,12 @@ public partial class EFXAttributeFluidSimulator2D : ReeLib.Efx.EFXAttribute
     public int unkn1_28_re3;
     public int unkn1_29_re3;
     public float ProjectionTimeScale;
-    public float unkn1_31;
-    public float unkn1_32;
-    public float unkn1_33;
+    public int ProjectionSequenceNoS;
+    public int ProjectionSequenceNoR;
+    public int ProjectionPatternNoS;
 
     [RszVersion("<", EfxVersion.DD2)]
-    public float unkn1_34_v1;
+    public int ProjectionPatternNoR;
     [RszVersion(EfxVersion.DD2)] // else
     public uint unkn1_34_v2;
     public float ProjectionPlaySpeedS;
@@ -115,10 +115,10 @@ public partial class EFXAttributeFluidSimulator2D : ReeLib.Efx.EFXAttribute
     public float TurbulenceNoiseVScrollSpeed;
     public float SourceDencityVScrollSpeed;
     public float TurbulenceUVScale;
-    public float re4_unk2_4;
-    public float re4_unk2_5;
-    public float re4_unk2_6;
-    public float re4_unk2_7;
+    public int EmitterDensityMaskSequenceNoS;
+    public int EmitterDensityMaskSequenceNoR;
+    public int EmitterDensityMaskPatternNoS;
+    public int EmitterDensityMaskPatternNoR;
     public float EmitterDensityMaskPlaySpeedS;
     public float EmitterDensityMaskPlaySpeedR;
     public float EmitterDensityMaskUVScale;
@@ -129,9 +129,9 @@ public partial class EFXAttributeFluidSimulator2D : ReeLib.Efx.EFXAttribute
     public float unkn1_36_v2;
 
     public float EmitterDensityMaskIntensity;
-    public float unkn1_38;
+    public int EmitterDelayFrameS;
     [RszVersion(EfxVersion.RE8)]
-    public float unkn1_39_re8;
+    public int EmitterDelayFrameR;
     [RszVersion("<", EfxVersion.RE8)] // else
     public int unkn1_39_re3;
     public float VelocityLimit;
@@ -157,20 +157,20 @@ public partial class EFXAttributeFluidSimulator2D : ReeLib.Efx.EFXAttribute
     public float MotionBlurThresholdUVSpeed;
     public int ColorMapRampKeyNum;
 
-    public uint extraByteCount;
-    public uint path1Size;
-    public uint path2Size;
-    public uint path3Size;
-    public uint path4Size;
+    public uint ChildrenLength;
+    public uint TurbulenceNoisePathLength;
+    public uint SourceDensityMapPathLength;
+    public uint DensityColorMapPathLength;
+    public uint ProjectionDiffuseMapPathLength;
     [RszVersion(nameof(Version), "<=", EfxVersion.RE3, "||", nameof(Version), ">=", EfxVersion.RE4)]
-    public uint path5Size;
-    [RszInlineWString(nameof(path1Size))] public string? uvsPath1; // turbulence
-    [RszInlineWString(nameof(path2Size))] public string? uvsPath2; // source density map
-    [RszInlineWString(nameof(path3Size))] public string? uvsPath3;
-    [RszInlineWString(nameof(path4Size))] public string? uvsPath4; // density colormap
-    [RszVersion(nameof(Version), "<=", EfxVersion.RE3, "||", nameof(Version), ">=", EfxVersion.RE4), RszInlineWString(nameof(path5Size))]
+    public uint EmitterDensityMaskPathLength;
+    [RszInlineWString(nameof(TurbulenceNoisePathLength))] public string? uvsPath1; // turbulence
+    [RszInlineWString(nameof(SourceDensityMapPathLength))] public string? uvsPath2; // source density map
+    [RszInlineWString(nameof(DensityColorMapPathLength))] public string? uvsPath3;
+    [RszInlineWString(nameof(ProjectionDiffuseMapPathLength))] public string? uvsPath4; // density colormap
+    [RszVersion(nameof(Version), "<=", EfxVersion.RE3, "||", nameof(Version), ">=", EfxVersion.RE4), RszInlineWString(nameof(EmitterDensityMaskPathLength))]
     public string? uvsPath5; // projection diffuse map
-    [RszFixedSizeArray(nameof(extraByteCount))] public byte[]? extraBytes;
+    [RszFixedSizeArray(nameof(ChildrenLength))] public byte[]? extraBytes;
 
     // may be an array - count in ColorMapRampKeyNum?
     [RszVersion(EfxVersion.DD2), RszFixedSizeArray(nameof(ColorMapRampKeyNum))]
@@ -310,14 +310,14 @@ public partial class EFXAttributeFluidParticle2DSimulator : ReeLib.Efx.EFXAttrib
     public int MotionBlurIteration;
     public float MotionBlurScale;
     public float MotionBlurThresholdUVSpeed;
-    public int dataCount;
+    public int ColorMapRampKeyNum;
     [RszInlineWString(ByteSize = true)] public string? str1;
     [RszInlineWString(ByteSize = true)] public string? str2;
     [RszInlineWString(ByteSize = true)] public string? str3;
     [RszInlineWString(ByteSize = true)] public string? str4;
     [RszInlineWString(ByteSize = true)] public string? str5;
 
-    [RszFixedSizeArray(nameof(dataCount))] public HashValue[]? data;
+    [RszFixedSizeArray(nameof(ColorMapRampKeyNum))] public HashValue[]? data;
 
     // MHWs-EFX-Editor 本地补丁：这个类型在 MHWilds 下确实会消费一个 BoneRelations 槽位（全语料
     // 9175 个文件实测：不把它当消费者时，220 个作用域的索引流整体错位、导致 1158 处

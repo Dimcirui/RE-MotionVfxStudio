@@ -62,9 +62,20 @@ internal static class ExpressionInspector
         return expressions.Select((expression, index) => Describe(expression, index, bits[index], attribute)).ToArray();
     }
 
+    // 位 i 对应本版本的第 i 个 ExpressionAssignType 槽位（RE4 与 Wilds 语料、REasy 布局都如此），所以通道名取槽位字段名。
+    // 手写的 BitNames 不分版本，有些还是改名前的旧猜测，只在没有槽位字段的类型上用。
+    private static string? SlotName(IExpressionAttribute owner, int bit)
+    {
+        if (owner is not EFXAttribute attribute) return null;
+        return EfxTools.GetFieldInfo(attribute.GetType(), attribute.Version)
+            .Where(field => field.type == typeof(ExpressionAssignType))
+            .Select(field => field.name)
+            .ElementAtOrDefault(bit);
+    }
+
     private static ExpressionCurveInfo Describe(EFXExpressionObject expression, int index, int bit, IExpressionAttribute owner)
     {
-        string channel = owner.ExpressionBits.BitNames?.ElementAtOrDefault(bit) ?? $"通道 {bit}";
+        string channel = SlotName(owner, bit) ?? owner.ExpressionBits.BitNames?.ElementAtOrDefault(bit) ?? $"通道 {bit}";
         string assignment = owner.GetType().GetField(channel)?.GetValue(owner)?.ToString() ?? "";
         try
         {

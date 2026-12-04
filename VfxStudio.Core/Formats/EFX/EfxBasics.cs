@@ -17,10 +17,10 @@ public partial class EFXAttributeSpawn : EFXAttribute
 	[RszVersion("<=", EfxVersion.RE3)]
 	public via.RangeI LoopNumDmc5;
 
+	// 开关在 DD2 之前是 4 字节（语料里只有 0 / 1），DD2 起是 1 字节 bool；早期版本按 bool 读，后面补 3 个零字节。
 	[RszVersion('>', EfxVersion.RE3, EndAt = nameof(UseSpawnFrame))]
-	[RszVersion('<', EfxVersion.DD2)]
-	public uint UseSpawnFrameInt;
-	[RszVersion(EfxVersion.DD2)] public bool UseSpawnFrame;
+	[RszPaddingAfter(3, nameof(Version), "<", EfxVersion.DD2)]
+	public bool UseSpawnFrame;
 
 	public MinExtraI SpawnFrame;
 
@@ -30,21 +30,17 @@ public partial class EFXAttributeSpawn : EFXAttribute
 	public MinMaxI EmitterDelayFrame;
 
 	// RE4 起就有这一段（re4.exe 加载器 3d15720 读 UniqueID + 0x58 字节，tick 3d14c20 使用），字段顺序与 DD2 相同；
-	// RE4 的开关是 4 字节，DD2 起是 1 字节 bool，所以 RE4 用 *Int 版本（同 UseSpawnFrameInt 的约定）。
+	// RE4 的开关是 4 字节，DD2 起是 1 字节 bool（同 UseSpawnFrame 的处理）。
 	// RingBufferMode：仅 GPU 类型，写入位置在粒子池内循环、覆盖最旧粒子。
 	// UseLoopNumRatio：LoopNum 改为 r + s·t，t 由 SpawnExpression 给出。
 	// Interpolate：开启按距离发射（DistancePerSpawn 米一个），并把本帧粒子沿发射器路径摊开。
 	// RevivalNum：额外的轮数 = r + randint[0, s]，{0,0} = 无限；RevivalInterval：下一轮前等待的帧数 = r + randint[0, s]。
 	[RszVersion(EfxVersion.RE4, EndAt = nameof(RevivalInterval))]
-	[RszVersion('<', EfxVersion.DD2)] public uint RingBufferModeInt;
-	[RszVersion(EfxVersion.DD2)] public bool RingBufferMode;
-	[RszVersion('<', EfxVersion.DD2)] public uint UseLoopNumRatioInt;
-	[RszVersion(EfxVersion.DD2)] public bool UseLoopNumRatio;
-	[RszVersion('<', EfxVersion.DD2)] public uint InterpolateInt;
-	[RszVersion(EfxVersion.DD2)] public bool Interpolate;
+	[RszPaddingAfter(3, nameof(Version), "<", EfxVersion.DD2)] public bool RingBufferMode;
+	[RszPaddingAfter(3, nameof(Version), "<", EfxVersion.DD2)] public bool UseLoopNumRatio;
+	[RszPaddingAfter(3, nameof(Version), "<", EfxVersion.DD2)] public bool Interpolate;
 	public float DistancePerSpawn;
-	[RszVersion('<', EfxVersion.DD2)] public uint UseRevivalInt;
-	[RszVersion(EfxVersion.DD2)] public bool UseRevival;
+	[RszPaddingAfter(3, nameof(Version), "<", EfxVersion.DD2)] public bool UseRevival;
 	public MinExtraI RevivalNum;
 	public MinExtraI RevivalInterval;
 
@@ -174,17 +170,17 @@ public partial class EFXAttributeLifeExpression : EFXAttribute, IExpressionAttri
 	// AppearFrame、AppearFrameRange、KeepFrame、KeepFrameRange、VanishFrame、VanishFrameRange（Range = 区间的 max，整数）。
 	// RE4 文件里只有 3 个运算类型，每对槽位共用一个；RE7 / DD2 起每个槽位各有一个。
 	[RszClassInstance] public BitSet expressionBits = new BitSet(6) { BitNames = [
-		nameof(AppearFrame), nameof(AppearFrameRange), nameof(KeepFrame), nameof(KeepFrameRange), nameof(VanishFrame), nameof(VanishFrameRange) ] };
+		nameof(Appear), nameof(AppearRange), nameof(Keep), nameof(KeepRange), nameof(Vanish), nameof(VanishRange) ] };
 
-	public ExpressionAssignType AppearFrame;
+	public ExpressionAssignType Appear;
 	[RszVersion(nameof(Version), ">=", EfxVersion.DD2, "||", nameof(Version), "==", EfxVersion.RE7)]
-	public ExpressionAssignType AppearFrameRange;
-	public ExpressionAssignType KeepFrame;
+	public ExpressionAssignType AppearRange;
+	public ExpressionAssignType Keep;
 	[RszVersion(nameof(Version), ">=", EfxVersion.DD2, "||", nameof(Version), "==", EfxVersion.RE7)]
-	public ExpressionAssignType KeepFrameRange;
-	public ExpressionAssignType VanishFrame;
+	public ExpressionAssignType KeepRange;
+	public ExpressionAssignType Vanish;
 	[RszVersion(nameof(Version), ">=", EfxVersion.DD2, "||", nameof(Version), "==", EfxVersion.RE7)]
-	public ExpressionAssignType VanishFrameRange;
+	public ExpressionAssignType VanishRange;
 
 	[RszClassInstance, RszConstructorParams(nameof(Version))] public EFXExpressionList? expressions;
 }
@@ -580,13 +576,13 @@ public sealed partial class EFXAttributePlayEmitter : EFXAttribute, IDisposable
 {
 	public EFXAttributePlayEmitter() : base(EfxAttributeType.PlayEmitter) { }
 
-	public uint efxrSize;
+	public uint StreamSize;
 	[RszIgnore] public EfxFile? efxrData;
 
     protected override bool DoRead(FileHandler handler)
     {
-		handler.Read(ref efxrSize);
-		var end = handler.Position + efxrSize;
+		handler.Read(ref StreamSize);
+		var end = handler.Position + StreamSize;
 		efxrData = new EfxFile(handler.WithOffset(handler.Position));
 		efxrData.Embedded = true;
 		efxrData.Read();

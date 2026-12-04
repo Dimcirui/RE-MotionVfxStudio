@@ -109,12 +109,12 @@ public partial class EFXAttributeTypeLightning3D : EFXAttribute, IBoneRelationAt
 	public EFXAttributeTypeLightning3D() : base(EfxAttributeType.TypeLightning3D) { }
 
 	public uint BlendTypeParamsFlags;
-	public via.Color color0;
-	public via.Color color1;
-	public float BlendTypeParamsColorRate;
-	public float BlendTypeParamsIntensity;
-	public float BlendTypeParamsEdgeBlendRange;
-	public float BlendTypeParamsAlphaRate;
+	public via.Color Color;
+	public via.Color ColorRange;
+	public float ColorRate;
+	public float Intensity;
+	public float EdgeBlendRange;
+	public float AlphaRate;
 	[RszVersion(EfxVersion.RERT)]
 	// 176 => SubSectionDivideNumS is float, else int; it's not a flag bit because both 168 and 8 on their own are ints
 	public ByteSet Flags;
@@ -180,20 +180,20 @@ public partial class EFXAttributeTypeLightning3D : EFXAttribute, IBoneRelationAt
 	public float TextureRepeatNum;
 	public float FadeByTwistMin;
 	public float FadeByTwistMax;
-	public float InitialShapeRangeXS;
-	public float InitialShapeRangeXR;
-	public float InitialShapeRangeYS;
+	public float RangeXS;
+	public float RangeXR;
+	public float RangeYS;
 	[RszVersion(EfxVersion.DD2)]
-	public float InitialShapeRangeYR;
-	public float InitialShapeRangeZS;
-	public float InitialShapeRangeZR;
-	public int InitialShapeShapeType;
-	public float InitialShapeRangeDivideNum;
-	public float InitialShapeDivideAxis;
-	public float InitialShapeLocalRotationX;
-	public float InitialShapeLocalRotationY;
+	public float RangeYR;
+	public float RangeZS;
+	public float RangeZR;
+	public int ShapeType;
+	public float RangeDivideNum;
+	public float DivideAxis;
+	public float LocalRotationX;
+	public float LocalRotationY;
 
-	public float InitialShapeLocalRotationZ;
+	public float LocalRotationZ;
 	public float InitialShapeRotationOrder;
 	[RszInlineWString(ByteSize = true)] public string? boneName;
 
@@ -212,9 +212,9 @@ public partial class EFXAttributeTypeLightning3DExpression : EFXAttribute, IExpr
 	// NOTE: may need to add a dynamic size constructor call for pre-DD2 if it was ever present there
 	[RszClassInstance] public BitSet expressionBits = new BitSet(48) { BitNameDict = new () {
 		[1] = nameof(color),
-		[7] = nameof(terminalPosX),
-		[8] = nameof(terminalPosY),
-		[9] = nameof(terminalPosZ),
+		[7] = nameof(InitialPositionX),
+		[8] = nameof(InitialPositionY),
+		[9] = nameof(InitialPositionZ),
 	} };
 	public ExpressionAssignType color;
 	public ExpressionAssignType ColorAlpha;
@@ -222,9 +222,9 @@ public partial class EFXAttributeTypeLightning3DExpression : EFXAttribute, IExpr
 	public ExpressionAssignType ColorRangeAlpha;
 	public ExpressionAssignType ColorRateEmissionRateContrastRateInnerIntensityMultiplyColorRate;
 	public ExpressionAssignType BackIntensityOuterIntensityMultiplyBlackRate;
-	public ExpressionAssignType terminalPosX;
-	public ExpressionAssignType terminalPosY;
-	public ExpressionAssignType terminalPosZ;
+	public ExpressionAssignType InitialPositionX;
+	public ExpressionAssignType InitialPositionY;
+	public ExpressionAssignType InitialPositionZ;
 	public ExpressionAssignType InitialWidth;
 	public ExpressionAssignType InitialWidthRange;
 	public ExpressionAssignType BetweenWidth;
@@ -277,8 +277,8 @@ public partial class EFXAttributeTypeLightning3DMaterial : EFXAttribute
 	public EFXAttributeTypeLightning3DMaterial() : base(EfxAttributeType.TypeLightning3DMaterial) { }
 
 	public uint Flags;
-	public via.Color color0;
-	public via.Color color1;
+	public via.Color Color;
+	public via.Color ColorRange;
 	public float RingRadiusS;
 	public float RingRadiusR;
 	public float RingStartAngleS;
@@ -288,10 +288,10 @@ public partial class EFXAttributeTypeLightning3DMaterial : EFXAttribute
 
     public float RingCircleRangeR;
 	public int DivisionBufferNum;
-	public uint unkn2_6;
-	public uint unkn2_7;
-	public uint unkn2_8;
-	public uint unkn2_9;
+	public int SectionDivideNumS;
+	public int SectionDivideNumR;
+	public int SubSectionDivideNumS;
+	public int SubSectionDivideNumR;
 	public float SectionSinScaleS;
 	public float SectionSinScaleR;
 	public float SectionCosScaleS;
@@ -325,7 +325,7 @@ public partial class EFXAttributeTypeLightning3DMaterial : EFXAttribute
 	public float AddVelocityR;
 	public float AddVelocityCoefS;
 	public float AddVelocityCoefR;
-	public uint dd2_extra1;
+	public uint LocalRotationOrder;
 	public float RotationXS;
 	public float RotationXR;
 	public float RotationYS;
@@ -374,15 +374,15 @@ public partial class EFXAttributeTypeLightning3DMaterialClip : EFXAttribute
 	public int KeyNum;
 	public int InterpolatorNum;
 	public int PropertySize;
-	public uint subSize1;
+	public uint KeySize;
 	public int InterpolatorSize;
 	public int ParameterNum;
-	public uint subSize2;
+	public uint UpdateIndexCount;
 
-	[RszFixedSizeArray(nameof(subSize2), "* 2")] public int[]? sub1;
-	[RszFixedSizeArray(nameof(subSize1), "/ 4")] public int[]? sub2;
-	[RszFixedSizeArray(nameof(subSize2), "* 4")] public int[]? sub3;
-	[RszFixedSizeArray(nameof(subSize2))] public int[]? sub4;
+	[RszFixedSizeArray(nameof(UpdateIndexCount), "* 2")] public int[]? sub1;
+	[RszFixedSizeArray(nameof(KeySize), "/ 4")] public int[]? sub2;
+	[RszFixedSizeArray(nameof(UpdateIndexCount), "* 4")] public int[]? sub3;
+	[RszFixedSizeArray(nameof(UpdateIndexCount))] public int[]? sub4;
 }
 
 [RszGenerate, RszAutoReadWrite, RszVersionedObject(typeof(EfxVersion)), EfxStruct(EfxAttributeType.TypeLightning3DMaterialExpression, EfxVersion.DD2)]
@@ -395,13 +395,13 @@ public partial class EFXAttributeTypeLightning3DMaterialExpression : EFXAttribut
 
 	public BitSet ExpressionBits => expressionBits;
 	[RszClassInstance] public BitSet expressionBits = new BitSet(44) { BitNameDict = new () {
-		[1] = nameof(terminalPosX),
-		[2] = nameof(terminalPosY),
-		[3] = nameof(terminalPosZ),
+		[1] = nameof(InitialPositionX),
+		[2] = nameof(InitialPositionY),
+		[3] = nameof(InitialPositionZ),
 	} };
-	public ExpressionAssignType terminalPosX;
-	public ExpressionAssignType terminalPosY;
-	public ExpressionAssignType terminalPosZ;
+	public ExpressionAssignType InitialPositionX;
+	public ExpressionAssignType InitialPositionY;
+	public ExpressionAssignType InitialPositionZ;
 	public ExpressionAssignType InitialWidth;
 	public ExpressionAssignType InitialWidthRange;
 	public ExpressionAssignType BetweenWidth;
@@ -454,12 +454,12 @@ public partial class EFXAttributeTypeGpuLightning3D : EFXAttribute
 	public EFXAttributeTypeGpuLightning3D() : base(EfxAttributeType.TypeGpuLightning3D) { }
 
 	public uint BlendTypeParamsFlags;
-	public via.Color color1;
-	public via.Color color2;
-	public float BlendTypeParamsColorRate;
-	public float BlendTypeParamsIntensity;
-	public float BlendTypeParamsEdgeBlendRange;
-	public float BlendTypeParamsAlphaRate;
+	public via.Color Color;
+	public via.Color ColorRange;
+	public float ColorRate;
+	public float Intensity;
+	public float EdgeBlendRange;
+	public float AlphaRate;
 	public float Flags;
 	public int ParticleNum;
 	public int DivideNum;
@@ -493,8 +493,8 @@ public partial class EFXAttributeTypeGpuLightning3D : EFXAttribute
 	public float EdgeFadePosition;
 	public float EdgeFadeRate;
 	public float TextureRepeatNum;
-	public uint unkn38;
-	public uint unkn39;
+	public int DispDivisionNumS;
+	public int DispDivisionNumR;
 	public float MoveFrameS;
 	public float MoveFrameR;
 	public int LightningPoolNum;

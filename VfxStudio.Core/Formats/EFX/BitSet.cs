@@ -73,7 +73,7 @@ public class BitSet : BaseModel
     public bool HasBit(string bitName)
     {
         for (int i = 0; i < BitNames?.Length; ++i) {
-            if (BitNames[i] == bitName) return HasBit(i + 1);
+            if (BitNames[i] == bitName) return HasBit(i);
         }
         return false;
     }

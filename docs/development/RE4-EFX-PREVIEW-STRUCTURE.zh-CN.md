@@ -21,7 +21,7 @@ Action 的 PlayEmitter 里内嵌的 entry 也可以编辑。在节点图里单�
 
 Action 节点也可以单击打开，属性面板顶部显示“编辑 Action：Action 0”。RE4 语料里 536 个 Action 每个只有一个属性：PlayEmitter（475 个）或 PlayEfx（61 个）。
 
-- **PlayEmitter** 自己没有可编辑的参数，读出来的字段全是内嵌文件的内容（damage_0000 的一个 PlayEmitter 有 994 个字段，只有 efxrSize、type、UniqueID 等 5 个是它自己的，且都只读）。属性面板不列这些字段，改为列出内嵌的 entry，按钮直接打开对应的内嵌 entry。
+- **PlayEmitter** 自己没有可编辑的参数，读出来的字段全是内嵌文件的内容（damage_0000 的一个 PlayEmitter 有 994 个字段，只有 StreamSize、type、UniqueID 等 5 个是它自己的，且都只读）。属性面板不列这些字段，改为列出内嵌的 entry，按钮直接打开对应的内嵌 entry。
 - **PlayEfx** 的字段（外部 EFX 路径等）照常列出、编辑。
 - **属性目录**：Action 只能加 PlayEmitter 和 PlayEfx，按 RE4 里的使用次数排序；其他属性标为“entry 专用（entryOnly）”，不能加。entry 上的 PlayEmitter / PlayEfx 仍是“Action 专用”。
 - **结构操作**：属性的删除、复制粘贴可用，例如把 PlayEmitter 换成 PlayEfx。删除 PlayEmitter 会连同内嵌的 entry 一起删掉，可以撤销。

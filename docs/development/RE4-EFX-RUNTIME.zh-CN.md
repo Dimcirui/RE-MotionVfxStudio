@@ -456,15 +456,15 @@ M_emitter = S(LocalScale) · R(LocalRotation, RotationOrder) · T(LocalPosition)
 | `ParticleInterval` | u32 | 粒子池分组数：加载器存 q = MaxParticles / ParticleInterval（为 0 时 q = 1），构造时进 E+0x104。q > 1 时池子分成 ParticleInterval 组、每组 q 个连续槽位，只有组头（槽号 % q == 0）从本批认领；组内下一个槽位在前一个槽位存活且已过出生帧后才认领，所以一组每 tick 接上一个粒子 | 已确认 | 3d15720、3d06440、3d15e60；Re4Native `exp_particle_interval.py` 原生运行；语料中 ParticleInterval 全部等于 MaxParticles（q = 1，不分组） |
 | `SpawnNum` | MinMaxI | 每批粒子数，每批重抽 | 已确认 | SP 3d14f5f |
 | `IntervalFrame` | MinMaxI | 批间隔帧数（16 位），每批重抽；周期 `max(I,1)` | 已确认 | SP |
-| `UseSpawnFrameInt` | u32 布尔 | 停止条件改为按帧（`SpawnFrame`）而不是按批（`LoopNum`） | 已确认 | SP |
+| `UseSpawnFrame` | u32 布尔 | 停止条件改为按帧（`SpawnFrame`）而不是按批（`LoopNum`） | 已确认 | SP |
 | `SpawnFrame` | MinExtraI | 仅上项开启时：可出生的帧数；{0,0} = 永远 | 已确认 | SP |
 | `LoopNum` | MinExtraI | 每轮批数；**{0,0} = 无限** | 已确认 | SP 3d14b60；语料 {1,0} 61%、{0,0} 22% |
 | `EmitterDelayFrame` | MinMaxI | 初始延迟帧数（16 位），只在（重）启动时 | 已确认 | SP |
-| `RingBufferModeInt` | u32 布尔 | 仅 GPU：写入游标在池内循环，覆盖最旧粒子 | 已确认 | SP 3e1a7d3 |
-| `UseLoopNumRatioInt` | u32 布尔 | 轮内批数改为 `min + extra·t`，t 由 SpawnExpression 槽 6 给出并夹在 [0,1] | 已确认 | SP, EXP |
-| `InterpolateInt` | u32 布尔 | 开启按距离发射，并把本帧粒子沿发射器路径摊开 | 已确认 | SP 3d15c90 |
+| `RingBufferMode` | u32 布尔 | 仅 GPU：写入游标在池内循环，覆盖最旧粒子 | 已确认 | SP 3e1a7d3 |
+| `UseLoopNumRatio` | u32 布尔 | 轮内批数改为 `min + extra·t`，t 由 SpawnExpression 槽 6 给出并夹在 [0,1] | 已确认 | SP, EXP |
+| `Interpolate` | u32 布尔 | 开启按距离发射，并把本帧粒子沿发射器路径摊开 | 已确认 | SP 3d15c90 |
 | `DistancePerSpawn` | float，米 | 按距离发射的间距；不得为 0 | 已确认 | SP |
-| `UseRevivalInt` | u32 布尔 | 开启复活（多轮） | 已确认 | SP |
+| `UseRevival` | u32 布尔 | 开启复活（多轮） | 已确认 | SP |
 | `RevivalNum` | MinExtraI | 额外轮数；{0,0} = 无限 | 已确认 | SP |
 | `RevivalInterval` | MinExtraI | 一轮最后一批之后、下一轮第一批之前等待的帧数 | 已确认 | SP |
 
@@ -474,8 +474,8 @@ RE4 文件里没有 TrySpawnAllParticles、InitializeFull、SpawnChanceFrame、O
 
 ```
 启动（tick 1）：
-  L    = UseSpawnFrameInt ? roll(SpawnFrame) : roll(LoopNum)     // {0,0} → −1，永不递减（ctx+0x168 |= 0x80000）
-  R    = UseRevivalInt ? roll(RevivalNum) : 0                     // {0,0} → −1
+  L    = UseSpawnFrame ? roll(SpawnFrame) : roll(LoopNum)     // {0,0} → −1，永不递减（ctx+0x168 |= 0x80000）
+  R    = UseRevival ? roll(RevivalNum) : 0                     // {0,0} → −1
   c    = roll(EmitterDelayFrame); wait = 0
 每 tick：
   if wait > 0:                    不出生
@@ -487,9 +487,9 @@ RE4 文件里没有 TrySpawnAllParticles、InitializeFull、SpawnChanceFrame、O
         if Interpolate: count = max(count, 距离发射数)
         I = roll(IntervalFrame); c = I
         if 本批前有非零延迟: E+8 |= 2; ctx+0x108 = 0                  // 发射器时间清零
-        if !UseSpawnFrameInt: L -= 1     // 低帧率补发时按补发批数递减：n = 3 的一个 tick 出 3 批、L 减 3（Re4Native 原生运行）
+        if !UseSpawnFrame: L -= 1     // 低帧率补发时按补发批数递减：n = 3 的一个 tick 出 3 批、L 减 3（Re4Native 原生运行）
         // 批数还乘 LOD 因子（ctx+0x100 所指对象 +8 的 float）；为 0 时退化成每批 1 个粒子
-  if UseSpawnFrameInt 且不在延迟中: L -= step
+  if UseSpawnFrame 且不在延迟中: L -= step
   if L == 0 且 R != 0（无符号，−1 也算）:
       L = 重抽; wait = roll(RevivalInterval); c = 0; if R != −1: R -= 1
   if wait > 0: wait -= step（在 tick 末尾）
@@ -1519,7 +1519,7 @@ PtBehavior 把一个引擎脚本类（`behaviorString`，如 `via.effect.script.
 |---|---|---|---|---|
 | Transform3DExpression（13） | A | 9：LocalPosition XYZ、LocalRotation XYZ（度）、LocalScale XYZ | 写 animated，随后重组矩阵；RotationOrder 无槽 | EXP 3d46bc0 |
 | Transform2DExpression（8） | A | 5 | LocalRotation 为度 | EXP |
-| SpawnExpression（17） | A | 7：SpawnNum(+Range)、IntervalFrame(+Range)、EmitterDelayFrame(+Range)、LoopNumRatio | Range 槽 = max 并夹到 ≥ min；EmitterDelayFrame 两槽的 cur 都取 y（引擎缺陷）且只在首帧运行；LoopNumRatio 仅 UseLoopNumRatioInt 时求值，忽略赋值类型（强制 Assign、cur 0），夹 [0,1] | EXP 3d48df0 |
+| SpawnExpression（17） | A | 7：SpawnNum(+Range)、IntervalFrame(+Range)、EmitterDelayFrame(+Range)、LoopNumRatio | Range 槽 = max 并夹到 ≥ min；EmitterDelayFrame 两槽的 cur 都取 y（引擎缺陷）且只在首帧运行；LoopNumRatio 仅 UseLoopNumRatio 时求值，忽略赋值类型（强制 Assign、cur 0），夹 [0,1] | EXP 3d48df0 |
 | Velocity3DExpression（82） | A | 19：Speed、SpeedCoef、GravityRate、DirX/Y/Z（各带 Range）、OffsetXYZ、SizeXYZ、VelocityType | 加载器多 32 字节头，槽数不是 (size−12)/4；VelocityType 为整数（<5）；全局字节 `[..+0xeb1]` 置位时 Dir 槽走另一函数 | EXP 3d4af30 |
 | Velocity2DExpression（79） | A | 13 | Angle 为度 | EXP |
 | LifeExpression（92） | A | 6：Appear/Keep/Vanish 各 (值, Range)，Range = max | 文件只有 3 个赋值类型，每两个槽共用一个；整数，无 min/max 修正 | EXP 3d4c700 |

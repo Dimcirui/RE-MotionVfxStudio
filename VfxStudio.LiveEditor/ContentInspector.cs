@@ -162,7 +162,7 @@ internal static class ContentInspector
                 if (field.Name == "Version" || (owner == typeof(EFXAttribute) && field.Name is "type" or "UniqueID") ||
                     (instance is EFXEntryBase && field.Name is "index" or "nameHash")) reason = "Structural identity or derived metadata.";
                 if (instance is EfxHeader && field.Name != "dimensionType") reason = "File identity or derived structure count; managed by the serializer.";
-                if (instance is ReeLib.Efx.Structs.Basic.EFXAttributePlayEmitter && field.Name == "efxrSize")
+                if (instance is ReeLib.Efx.Structs.Basic.EFXAttributePlayEmitter && field.Name == "StreamSize")
                     reason = "Embedded EFX byte length; recalculated from its serialized content.";
                 if (field.GetCustomAttributes().Any(a => a is RszArraySizeFieldAttribute or RszStringLengthFieldAttribute or RszByteSizeFieldAttribute))
                     reason = "Derived length/count; the serializer calculates it from content.";
